@@ -28,6 +28,7 @@ Do not edit the files in `suites/`. Programs write them:
 | `uv run scripts/write_cases.py` | Writes `shacl-cases` from the files in `sources/shacl-cases`. It has `--check` too |
 | `uv run scripts/check_cases.py` | Finds the answers of `shacl-cases` again, with a small validator and rules engine written apart |
 | `uv run scripts/break_reports.py` | Does the comparison of reports see every mistake? |
+| `uv run scripts/ask_the_core.py <the command conformance>` | Does the judge of `conformance-core` say the same about each of these reports? Build the command there with `cargo build --release --features command` |
 
 `scripts/reports.py` compares reports too, apart from `conformance-core`. A mistake in one of them then shows as a difference.
 

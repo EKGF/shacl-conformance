@@ -97,7 +97,6 @@ async fn the_suite_for_the_compact_syntax_is_whole() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "conformance-core does not have the kinds for validation yet"]
 async fn the_suite_for_shacl_10_is_whole() {
     let suite = ShaclSuite::w3c_shacl10().unwrap();
     is_whole(&suite, "w3c-shacl10", 121).await;
@@ -111,7 +110,6 @@ async fn the_suite_for_shacl_10_is_whole() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "conformance-core does not have the kinds for validation yet"]
 async fn the_suite_for_shacl_12_is_whole() {
     let suite = ShaclSuite::w3c_shacl12().unwrap();
     is_whole(&suite, "w3c-shacl12", 605).await;
@@ -154,7 +152,6 @@ async fn the_suite_for_shacl_12_is_whole() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "conformance-core does not have the kinds for validation yet"]
 async fn the_suite_with_our_own_cases_is_whole() {
     let suite = ShaclSuite::shacl_cases().unwrap();
     is_whole(&suite, "shacl-cases", 99).await;
@@ -169,7 +166,6 @@ async fn the_suite_with_our_own_cases_is_whole() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "conformance-core does not have the kinds for validation yet"]
 async fn the_suite_for_the_advanced_features_is_whole() {
     let suite = ShaclSuite::dash_shacl().unwrap();
     is_whole(&suite, "dash-shacl", 13).await;

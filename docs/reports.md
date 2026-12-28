@@ -27,7 +27,8 @@ Two products can write the same report in different ways: other names for blank 
 
 By the W3C's rule, a blank node in one report equals any blank node in the other. So a product that reports the wrong one can pass. We ask
 for more where a product can give it: it sends the data and shapes that it read together with the report, with the same labels. Then the
-blank nodes are compared by what the input says about them.
+blank nodes are compared by what the input says about them. If the input is missing, or is another one than that of the suite, any blank node
+will do, and the result says that nobody checked it.
 
 If only the right blank node or only `sh:conforms` is right, the result says so. It does not count as passed.
 
@@ -36,3 +37,6 @@ If only the right blank node or only `sh:conforms` is right, the result says so.
 `scripts/break_reports.py` takes each of the 473 expected reports and makes one mistake at a time in it: a result too many, another
 path, another severity and so on. That gives 6,240 wrong reports, and the comparison refuses all of them. It accepts the reports as they
 are, and with messages, details and facts that don't count.
+
+`scripts/ask_the_core.py` gives the same reports to the runner of `conformance-core`, as the answers of a product. The judge there was written
+apart from the comparison here, and both say the same about each report.

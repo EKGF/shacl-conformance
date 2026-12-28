@@ -30,7 +30,7 @@ class Outcome:
     is_same: bool
     # Both say the same about conformance.
     is_same_answer: bool
-    # The blank nodes are those of the input. None if one of the reports came without its input.
+    # The blank nodes are those of the input. None if one of the reports came without its input, or with another one: then nobody can say.
     is_same_place: bool | None
 
     @property
@@ -85,6 +85,12 @@ class Report:
             node = rest[0]
         return found
 
+    def input_as_text(self) -> str:
+        """The same text for the same input, whatever its labels are."""
+        data = ox.Dataset(ox.Quad(*fact) for fact in self.input)
+        data.canonicalize(ox.CanonicalizationAlgorithm.UNSTABLE)
+        return '\n'.join(sorted(map(str, data)))
+
     def places(self) -> dict:
         """A name for each blank node of the input, made from what the input says about it."""
         blank = {term for subject, _, value in self.input for term in (subject, value) if isinstance(term, ox.BlankNode)}
@@ -137,7 +143,7 @@ def compare(expected: bytes, actual: bytes) -> Outcome:
     # The rule of the W3C drops this from the report of the product only. Then no product could ever be right.
     extra = {'conformanceDisallows'} if wanted.all(wanted.root, SH + 'conformanceDisallows') else set()
     place = None
-    if wanted.input and given.input:
+    if wanted.input and given.input and wanted.input_as_text() == given.input_as_text():
         place = wanted.view(messages, extra, wanted.places()) == given.view(messages, extra, given.places())
     return Outcome(is_same=wanted.view(messages, extra, None) == given.view(messages, extra, None),
                    is_same_answer=wanted.answer() == given.answer(), is_same_place=place)
