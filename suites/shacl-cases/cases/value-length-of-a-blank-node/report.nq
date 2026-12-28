@@ -1,0 +1,20 @@
+<http://example.org/Shape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:shapes> .
+<http://example.org/Shape> <http://www.w3.org/ns/shacl#property> <http://example.org/ValueShape> <urn:conformance:shapes> .
+<http://example.org/Shape> <http://www.w3.org/ns/shacl#targetSubjectsOf> <http://example.org/value> <urn:conformance:shapes> .
+<http://example.org/ValueShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> <urn:conformance:shapes> .
+<http://example.org/ValueShape> <http://www.w3.org/ns/shacl#minLength> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:conformance:shapes> .
+<http://example.org/ValueShape> <http://www.w3.org/ns/shacl#path> <http://example.org/value> <urn:conformance:shapes> .
+<http://example.org/right-1> <http://example.org/value> "" <urn:conformance:data> .
+<http://example.org/right-2> <http://example.org/value> <http://example.org/a> <urn:conformance:data> .
+<http://example.org/right-3> <http://example.org/value> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:conformance:data> .
+<http://example.org/wrong-1> <http://example.org/value> _:c14n0 <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n1 <http://www.w3.org/ns/shacl#focusNode> <http://example.org/wrong-1> .
+_:c14n1 <http://www.w3.org/ns/shacl#resultPath> <http://example.org/value> .
+_:c14n1 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n1 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> .
+_:c14n1 <http://www.w3.org/ns/shacl#sourceShape> <http://example.org/ValueShape> .
+_:c14n1 <http://www.w3.org/ns/shacl#value> _:c14n0 .
+_:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:c14n2 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:c14n2 <http://www.w3.org/ns/shacl#result> _:c14n1 .

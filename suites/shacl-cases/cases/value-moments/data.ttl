@@ -1,0 +1,17 @@
+# Moments in different time zones are compared as moments.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#MinExclusiveConstraintComponent
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#OperatorMapping
+# https://www.w3.org/TR/shacl12-core/#MinExclusiveConstraintComponent
+# https://www.w3.org/TR/sparql12-query/#OperatorMapping
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:right-1 ex:value "2025-12-31T23:30:00-01:00"^^xsd:dateTime .
+ex:right-2 ex:value "2026-01-01T00:00:00.5Z"^^xsd:dateTime .
+ex:wrong-1 ex:value "2026-01-01T00:30:00+01:00"^^xsd:dateTime .
+ex:wrong-2 ex:value "2026-01-01T01:00:00+01:00"^^xsd:dateTime .
+ex:wrong-3 ex:value "2025-12-31T24:00:00Z"^^xsd:dateTime .
+ex:wrong-4 ex:value "2027-01-01T00:00:00Z" .

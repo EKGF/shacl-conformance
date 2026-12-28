@@ -1,0 +1,6 @@
+<http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#TestInstance> <http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#target> "1a 2a 3a " .
+<http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#TestInstance> <http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#target> "1a 2a 3b " .
+<http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#TestInstance> <http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#target> "1a 2a 3c " .
+<http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#TestInstance> <http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#target> "1b 2a 3a " .
+<http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#TestInstance> <http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#target> "1b 2a 3b " .
+<http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#TestInstance> <http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#target> "1b 2a 3c " .

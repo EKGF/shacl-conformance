@@ -1,0 +1,15 @@
+# Rules can make new subclasses and new focus nodes.
+# https://www.w3.org/TR/shacl12-inference-rules/#rules-execution
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Subclass a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?a <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?b } WHERE { ?a <http://example.org/sortOf> ?b }
+""" .
+ex:AnimalShape a sh:NodeShape ; sh:targetClass ex:Animal ; sh:rule ex:Breathe .
+ex:Breathe a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { $this <http://example.org/breathes> true } WHERE { $this a ?class }
+""" .

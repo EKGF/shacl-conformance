@@ -1,0 +1,16 @@
+# sh:in asks for the same term, not for the same value.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#InConstraintComponent
+# https://www.w3.org/TR/shacl12-core/#InConstraintComponent
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Shape a sh:NodeShape ;
+    sh:targetSubjectsOf ex:value ;
+    sh:property ex:ValueShape .
+
+ex:ValueShape a sh:PropertyShape ;
+    sh:path ex:value ;
+    sh:in ( 1 "a"@en ex:a ) .

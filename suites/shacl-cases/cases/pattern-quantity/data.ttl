@@ -1,0 +1,16 @@
+# Exactly two, and four or more.
+# https://www.w3.org/TR/2010/REC-xpath-functions-20101214/#regex-syntax
+# https://www.w3.org/TR/2004/REC-xmlschema-2-20041028/#regexs
+# https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#regex-syntax
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:right-1 ex:value "AB1234" .
+ex:right-2 ex:value "AB12345678" .
+ex:wrong-1 ex:value "A1234" .
+ex:wrong-2 ex:value "ABC1234" .
+ex:wrong-3 ex:value "AB123" .
+ex:wrong-4 ex:value "ab1234" .

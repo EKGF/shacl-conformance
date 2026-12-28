@@ -1,0 +1,14 @@
+# A datatype that SPARQL doesn't know is compared by its IRI only.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#DatatypeConstraintComponent
+# https://www.w3.org/TR/shacl12-core/#DatatypeConstraintComponent
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:right-1 ex:value "red"^^ex:colour .
+ex:right-2 ex:value ""^^ex:colour .
+ex:wrong-1 ex:value "red" .
+ex:wrong-2 ex:value "red"^^ex:color .
+ex:wrong-3 ex:value ex:colour .

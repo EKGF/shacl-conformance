@@ -1,0 +1,27 @@
+Tests of TopQuadrant for SHACL Advanced Features
+================================================
+
+Original:
+    https://github.com/TopQuadrant/shacl/tree/865b549464de62ce11b9652c1eff09f51bf6cf05/src/test/resources/sh/tests
+    of 2026-12-14
+
+The original has this notice:
+
+TopBraid SHACL API
+==================
+
+Original commit content: Copyright 2015-2017 TopQuadrant Inc.
+
+It has the Apache License, version 2.0. LICENSE.txt has the full text.
+
+Copies of the original
+----------------------
+The files in tests/ and vocabulary/ are exact copies. Do not change them.
+
+Works derived from the original
+-------------------------------
+A program made the files in derived/ and index.json from the originals. Each
+file in derived/ holds one expected result in N-Quads. index.json says from
+which file, and has the name and version of the program.
+
+TopQuadrant did not make this folder and does not endorse it.

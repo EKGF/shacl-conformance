@@ -153,6 +153,33 @@ async fn the_suite_for_shacl_12_is_whole() {
     }
 }
 
+#[tokio::test(flavor = "multi_thread")]
+#[ignore = "conformance-core does not have the kinds for validation yet"]
+async fn the_suite_with_our_own_cases_is_whole() {
+    let suite = ShaclSuite::shacl_cases().unwrap();
+    is_whole(&suite, "shacl-cases", 99).await;
+    let expected: [(Part, &[(&str, usize)]); 3] = [
+        (Part::Core10, &[("conforms", 1), ("violates", 66)]),
+        (Part::Core12, &[("conforms", 1), ("violates", 79)]),
+        (Part::InferenceRules12, &[("derive", 19)]),
+    ];
+    for (part, numbers) in expected {
+        has(&suite, part, numbers).await;
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+#[ignore = "conformance-core does not have the kinds for validation yet"]
+async fn the_suite_for_the_advanced_features_is_whole() {
+    let suite = ShaclSuite::dash_shacl().unwrap();
+    is_whole(&suite, "dash-shacl", 13).await;
+    let advanced = [("derive", 7), ("violates", 2)];
+    has(&suite, Part::AdvancedFeatures10, &advanced).await;
+    let core = [("conforms", 1), ("violates", 3)];
+    has(&suite, Part::Core10, &core).await;
+    has(&suite, Part::Core12, &core).await;
+}
+
 #[test]
 fn every_part_has_its_own_profile() {
     let profiles: BTreeSet<_> = Part::ALL

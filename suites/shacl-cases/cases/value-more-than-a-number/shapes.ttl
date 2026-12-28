@@ -1,0 +1,18 @@
+# Numbers of all types are compared by their value, and what can't be compared is wrong.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#MinExclusiveConstraintComponent
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#OperatorMapping
+# https://www.w3.org/TR/shacl12-core/#MinExclusiveConstraintComponent
+# https://www.w3.org/TR/sparql12-query/#OperatorMapping
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Shape a sh:NodeShape ;
+    sh:targetSubjectsOf ex:value ;
+    sh:property ex:ValueShape .
+
+ex:ValueShape a sh:PropertyShape ;
+    sh:path ex:value ;
+    sh:minExclusive 1 .

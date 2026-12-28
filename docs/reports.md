@@ -1,6 +1,6 @@
 ---
 title: How reports are compared
-nav_order: 3
+nav_order: 5
 permalink: /reports/
 description: Which parts of a validation report count, by the rule of the W3C, and what counts besides.
 ---
@@ -33,6 +33,6 @@ If only the right blank node or only `sh:conforms` is right, the result says so.
 
 ## Is the comparison itself right?
 
-`scripts/break_reports.py` takes each of the 387 expected reports and makes one mistake at a time in it: a result too many, another
-path, another severity and so on. That gives 4,993 wrong reports, and the comparison refuses all of them. It accepts the reports as they
+`scripts/break_reports.py` takes each of the 473 expected reports and makes one mistake at a time in it: a result too many, another
+path, another severity and so on. That gives 6,240 wrong reports, and the comparison refuses all of them. It accepts the reports as they
 are, and with messages, details and facts that don't count.

@@ -1,0 +1,15 @@
+# [a-z-[aeiou]] is a letter without the vowels.
+# https://www.w3.org/TR/2004/REC-xmlschema-2-20041028/#dt-subchargroup
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Shape a sh:NodeShape ;
+    sh:targetSubjectsOf ex:value ;
+    sh:property ex:ValueShape .
+
+ex:ValueShape a sh:PropertyShape ;
+    sh:path ex:value ;
+    sh:pattern "^[a-z-[aeiou]]$" .

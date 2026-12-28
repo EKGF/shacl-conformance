@@ -1,0 +1,6 @@
+<http://datashapes.org/shasf/tests/rules/triple/person#JohnDoe-Address> <http://schema.org/postalCode> "12345"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://datashapes.org/shasf/tests/rules/triple/person#JohnDoe-Address> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/PostalAddress> .
+<http://datashapes.org/shasf/tests/rules/triple/person#JohnDoe> <http://schema.org/address> <http://datashapes.org/shasf/tests/rules/triple/person#JohnDoe-Address> .
+<http://datashapes.org/shasf/tests/rules/triple/person#JohnDoe> <http://schema.org/familyName> "Doe" .
+<http://datashapes.org/shasf/tests/rules/triple/person#JohnDoe> <http://schema.org/givenName> "John" .
+<http://datashapes.org/shasf/tests/rules/triple/person#JohnDoe> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .

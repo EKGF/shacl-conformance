@@ -24,14 +24,18 @@ Do not edit the files in `suites/`. Programs write them:
 | --- | --- |
 | `uv run scripts/update_w3c.py <clone of w3c/data-shapes>` | Writes the three suites, from the commit in `sources/w3c.toml`. With `--check` it changes nothing, and fails if something differs |
 | `uv run scripts/check_expected.py <clone of w3c/data-shapes>` | Do the expected results hold together? |
+| `uv run scripts/update_dash.py <clone of TopQuadrant/shacl>` | Writes `dash-shacl`, from the commit in `sources/dash.toml`. It has `--check` too |
+| `uv run scripts/write_cases.py` | Writes `shacl-cases` from the files in `sources/shacl-cases`. It has `--check` too |
+| `uv run scripts/check_cases.py` | Finds the answers of `shacl-cases` again, with a small validator and rules engine written apart |
 | `uv run scripts/break_reports.py` | Does the comparison of reports see every mistake? |
 
 `scripts/reports.py` compares reports too, apart from `conformance-core`. A mistake in one of them then shows as a difference.
 
 ## Rules
 
-- A case says what is right by the specification, and never what a product does.
-- Never change a file of the W3C. If a test is wrong, add an erratum with evidence to `sources/errata.toml`.
+- A case says what is right by the specification, and never what a product does. Name the sections in `follows`. If the text leaves a choice,
+  don't make a case of it.
+- Never change a file of the W3C or of DASH. If a test is wrong, add an erratum with evidence to `sources/errata.toml`.
 - Results of other products don't belong here.
 - Suites keep a checksum of each document. So Git never changes line ends here; see `.gitattributes`.
 

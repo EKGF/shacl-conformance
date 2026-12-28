@@ -1,0 +1,140 @@
+# Lists as values. `lists` has the first node of each good list and its number of members, which are the texts "0", "1" and so on.
+# Each `broken` list has another mistake. The definition of a SHACL list says that none of them is a list.
+
+[broken]
+turtle = '''
+ex:open       rdf:first "a" ; rdf:rest ex:nothing .
+ex:no-rest    rdf:first "a" .
+ex:no-first   rdf:rest rdf:nil .
+ex:two-firsts rdf:first "a", "b" ; rdf:rest rdf:nil .
+ex:two-rests  rdf:first "a" ; rdf:rest rdf:nil, ex:good .
+ex:bad-end    rdf:first "a" ; rdf:rest "the end" .
+ex:itself     rdf:first "a" ; rdf:rest ex:itself .
+ex:circle     rdf:first "a" ; rdf:rest ex:circle-2 .
+ex:circle-2   rdf:first "b" ; rdf:rest ex:circle .
+ex:to-circle  rdf:first "c" ; rdf:rest ex:circle .
+ex:to-open    rdf:first "c" ; rdf:rest ex:open .
+'''
+values = ['ex:open', 'ex:no-rest', 'ex:no-first', 'ex:two-firsts', 'ex:two-rests', 'ex:bad-end', 'ex:itself', 'ex:circle',
+          'ex:to-circle', 'ex:to-open', 'ex:unknown', '"a text"']
+
+[[case]]
+id = "list-long-at-least"
+title = "A list of 2,500 members has at least 2,500, and one of 2,499 has not"
+versions = ["1.2"]
+shape = "sh:minListLength 2500"
+component = "MinListLength"
+lists = { "ex:long" = 2500, "ex:short" = 2499 }
+right = ['ex:long']
+wrong = ['ex:short', 'rdf:nil']
+follows = ["shacl:MinListLengthConstraintComponent"]
+
+[[case]]
+id = "list-long-at-most"
+title = "A list of 2,501 members has more than 2,500"
+versions = ["1.2"]
+shape = "sh:maxListLength 2500"
+component = "MaxListLength"
+lists = { "ex:long" = 2500, "ex:longer" = 2501 }
+right = ['ex:long', 'rdf:nil']
+wrong = ['ex:longer']
+follows = ["shacl:MaxListLengthConstraintComponent"]
+
+[[case]]
+id = "list-long-unique"
+title = "The first and the last of 2,500 members are the same"
+versions = ["1.2"]
+shape = "sh:uniqueMembers true"
+component = "UniqueMembers"
+lists = { "ex:long" = 2500 }
+turtle = '''
+ex:twice rdf:first "2499" ; rdf:rest ex:long .
+'''
+right = ['ex:long', 'rdf:nil']
+wrong = ['ex:twice']
+follows = ["shacl:UniqueMembersConstraintComponent"]
+
+[[case]]
+id = "list-long-members"
+title = "One wrong member at the end of a long list gives one result, with the list as its value"
+versions = ["1.2"]
+shape = "sh:memberShape [ sh:minLength 1 ]"
+component = "MemberShape"
+lists = { "ex:long" = 2500 }
+turtle = '''
+ex:wrong rdf:first "" ; rdf:rest ex:long .
+ex:wrong-twice rdf:first "" ; rdf:rest ex:wrong .
+'''
+right = ['ex:long', 'rdf:nil']
+wrong = ['ex:wrong', 'ex:wrong-twice']
+follows = ["shacl:MemberShapeConstraintComponent"]
+
+[[case]]
+id = "list-long-choice"
+title = "sh:in with 2,500 members"
+shape = "sh:in ex:choice"
+component = "In"
+shape_lists = { "ex:choice" = 2500 }
+right = ['"0"', '"2499"']
+wrong = ['"2500"', '2499']
+follows = ["shacl:InConstraintComponent"]
+
+[[case]]
+id = "list-broken-at-least"
+title = "What is not a list is wrong, also if no member is asked for"
+versions = ["1.2"]
+shape = "sh:minListLength 0"
+component = "MinListLength"
+lists = { "ex:good" = 2 }
+broken = true
+right = ['ex:good', 'rdf:nil']
+follows = ["shacl:MinListLengthConstraintComponent", "shacl:dfn-shacl-list"]
+
+[[case]]
+id = "list-broken-at-most"
+title = "What is not a list is wrong, also if it has few members"
+versions = ["1.2"]
+shape = "sh:maxListLength 100"
+component = "MaxListLength"
+lists = { "ex:good" = 2 }
+broken = true
+right = ['ex:good', 'rdf:nil']
+follows = ["shacl:MaxListLengthConstraintComponent", "shacl:dfn-shacl-list"]
+
+[[case]]
+id = "list-broken-unique"
+title = "What is not a list is wrong, also if members may be the same"
+versions = ["1.2"]
+shape = "sh:uniqueMembers false"
+component = "UniqueMembers"
+lists = { "ex:good" = 2 }
+turtle = '''
+ex:twice rdf:first "1" ; rdf:rest ex:good .
+'''
+broken = true
+right = ['ex:good', 'ex:twice', 'rdf:nil']
+follows = ["shacl:UniqueMembersConstraintComponent", "shacl:dfn-shacl-list"]
+
+[[case]]
+id = "list-broken-members"
+title = "What is not a list is wrong, also if every member is right"
+versions = ["1.2"]
+shape = "sh:memberShape [ sh:nodeKind sh:Literal ]"
+component = "MemberShape"
+lists = { "ex:good" = 2 }
+broken = true
+right = ['ex:good', 'rdf:nil']
+follows = ["shacl:MemberShapeConstraintComponent", "shacl:dfn-shacl-list"]
+
+[[case]]
+id = "list-broken-nil"
+title = "If rdf:nil has a member, no list is a list"
+versions = ["1.2"]
+shape = "sh:minListLength 0"
+component = "MinListLength"
+lists = { "ex:good" = 2 }
+turtle = '''
+rdf:nil rdf:first "a" .
+'''
+wrong = ['ex:good', 'rdf:nil']
+follows = ["shacl:MinListLengthConstraintComponent", "shacl:dfn-shacl-list"]

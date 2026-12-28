@@ -1,0 +1,23 @@
+{title}
+{line}
+
+Original:
+    {page}
+    of {date}
+
+The original has this notice:
+
+{original}
+It has the Apache License, version 2.0. LICENSE.txt has the full text.
+
+Copies of the original
+----------------------
+The files in tests/ and vocabulary/ are exact copies. Do not change them.
+
+Works derived from the original
+-------------------------------
+A program made the files in derived/ and index.json from the originals. Each
+file in derived/ holds one expected result in N-Quads. index.json says from
+which file, and has the name and version of the program.
+
+TopQuadrant did not make this folder and does not endorse it.

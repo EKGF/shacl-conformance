@@ -1,0 +1,14 @@
+# The length of an IRI is that of the whole IRI.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#MinLengthConstraintComponent
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-str
+# https://www.w3.org/TR/shacl12-core/#MinLengthConstraintComponent
+# https://www.w3.org/TR/sparql12-query/#func-str
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:right-1 ex:value ex:ab .
+ex:wrong-1 ex:value ex:a .
+ex:wrong-2 ex:value "ex:ab" .

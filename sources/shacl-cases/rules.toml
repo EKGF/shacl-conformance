@@ -1,0 +1,205 @@
+# In which order do rules run? In most cases each rule leaves its mark on ex:log only if no mark is there yet:
+#
+#     CONSTRUCT { ex:log ex:mark ex:<rule> } WHERE { ex:log a ex:Log . FILTER NOT EXISTS { ex:log ex:mark ?mark } }
+#
+# So exactly the rules that run first leave one. `marks` has the properties of each rule, `first` the rules whose mark is expected.
+
+[[case]]
+id = "rule-order-large-numbers"
+title = "Orders are exact numbers: as doubles these two would be the same"
+marks = { late = "sh:order 9007199254740993", early = "sh:order 9007199254740992" }
+first = ["early"]
+follows = ["rules:order"]
+
+[[case]]
+id = "rule-order-long-fractions"
+title = "Orders are exact decimals"
+marks = { late = "sh:order 0.10000000000000001", early = "sh:order 0.1" }
+first = ["early"]
+follows = ["rules:order"]
+
+[[case]]
+id = "rule-order-of-nothing"
+title = "No order is order 0, however one writes 0"
+marks = { none = "", zero = "sh:order 0", decimal = 'sh:order 0.0', negative = 'sh:order "-0.0"^^xsd:decimal', long = 'sh:order "+000.000"^^xsd:decimal' }
+first = ["none", "zero", "decimal", "negative", "long"]
+follows = ["rules:order"]
+
+[[case]]
+id = "rule-order-below-zero"
+title = "A negative order comes before no order"
+marks = { none = "", half = "sh:order -0.5", one = "sh:order -1" }
+first = ["one"]
+follows = ["rules:order"]
+
+[[case]]
+id = "rule-order-as-numbers"
+title = "Orders are numbers, not texts: 9 comes before 10"
+marks = { nine = "sh:order 9", ten = "sh:order 10", hundred = "sh:order 100.0" }
+first = ["nine"]
+follows = ["rules:order"]
+
+[[case]]
+id = "rule-order-of-a-shape"
+title = "The order of a shape says nothing about its rules"
+turtle = '''
+ex:FirstShape a sh:NodeShape ; sh:targetNode ex:log ; sh:order 1 ; sh:rule ex:one .
+ex:SecondShape a sh:NodeShape ; sh:targetNode ex:log ; sh:order 2 ; sh:rule ex:two .
+'''
+marks = { one = "", two = "" }
+first = ["one", "two"]
+follows = ["rules:order"]
+
+[[case]]
+id = "rule-layer-equal-numbers"
+title = "1, 1.0 and 01 are the same layer"
+marks = { integer = "sh:layer 1", decimal = "sh:layer 1.0", long = 'sh:layer "01"^^xsd:integer' }
+first = ["integer", "decimal", "long"]
+follows = ["rules:layer"]
+
+[[case]]
+id = "rule-layer-of-nothing"
+title = "No layer is layer 0"
+marks = { none = "", zero = "sh:layer 0.0", half = "sh:layer 0.5" }
+first = ["none", "zero"]
+follows = ["rules:layer"]
+
+[[case]]
+id = "rule-layer-large-numbers"
+title = "Layers are exact numbers: as doubles these two would be the same"
+marks = { late = "sh:layer 9007199254740993", early = "sh:layer 9007199254740992" }
+first = ["early"]
+follows = ["rules:layer"]
+
+[[case]]
+id = "rule-layer-before-order"
+title = "The layer decides first, and then the order"
+marks = { low-order = "sh:layer 1 ; sh:order -100", low-layer = "sh:layer -1 ; sh:order 100" }
+first = ["low-layer"]
+follows = ["rules:layer", "rules:order", "rules:rules-execution"]
+
+[[case]]
+id = "rule-once-before-order"
+title = "A run-once rule comes before the others of its layer, whatever its order"
+marks = { low-order = "sh:order -100", once = "sh:order 100 ; sh:runOnce true" }
+first = ["once"]
+follows = ["rules:runOnce", "rules:rules-execution"]
+
+[[case]]
+id = "rule-once-in-order"
+title = "Run-once rules have an order among themselves"
+marks = { late = "sh:order 2 ; sh:runOnce true", early = "sh:order 1 ; sh:runOnce true" }
+first = ["early"]
+follows = ["rules:runOnce", "rules:rules-execution"]
+
+[[case]]
+id = "rule-once-after-a-lower-layer"
+title = "Run-once does not go before a lower layer"
+marks = { once = "sh:runOnce true ; sh:layer 1", usual = "" }
+first = ["usual"]
+follows = ["rules:runOnce", "rules:rules-execution"]
+
+[[case]]
+id = "rule-once-not-true"
+title = "sh:runOnce false is the same as nothing"
+marks = { usual = "", not-once = "sh:runOnce false" }
+first = ["usual", "not-once"]
+follows = ["rules:runOnce"]
+
+[[case]]
+id = "rule-deactivated"
+title = "A deactivated rule leaves no mark, although its order is the lowest"
+marks = { off = "sh:order -1 ; sh:deactivated true", on = "sh:deactivated false" }
+first = ["on"]
+follows = ["rules:rules-execution"]
+
+[[case]]
+id = "rule-layer-runs-to-its-end"
+title = "A layer adds all of its facts before the next one starts, however many rounds that takes"
+data = '''
+ex:a ex:next ex:b . ex:b ex:next ex:c . ex:c ex:next ex:d . ex:d ex:next ex:e . ex:e ex:next ex:f .
+ex:island ex:next ex:reef .
+ex:a a ex:Reached .
+'''
+turtle = '''
+ex:Unreached a sh:SPARQLRule ; sh:layer 1 ; sh:construct """
+CONSTRUCT { ?place a <http://example.org/Unreached> }
+WHERE { ?place <http://example.org/next> ?any . FILTER NOT EXISTS { ?place a <http://example.org/Reached> } }
+""" .
+ex:Reach a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?to a <http://example.org/Reached> }
+WHERE { ?from a <http://example.org/Reached> ; <http://example.org/next> ?to }
+""" .
+'''
+facts = '''
+ex:b a ex:Reached . ex:c a ex:Reached . ex:d a ex:Reached . ex:e a ex:Reached . ex:f a ex:Reached .
+ex:island a ex:Unreached .
+'''
+follows = ["rules:layer", "rules:rules-execution"]
+
+[[case]]
+id = "rule-order-runs-in-rounds"
+title = "Within a layer, a later order sees only one round of an earlier one. What it added then stays"
+data = '''
+ex:a ex:next ex:b . ex:b ex:next ex:c . ex:c ex:next ex:d .
+ex:a a ex:Reached .
+'''
+turtle = '''
+ex:Unreached a sh:SPARQLRule ; sh:order 1 ; sh:construct """
+CONSTRUCT { ?place a <http://example.org/Unreached> }
+WHERE { ?any <http://example.org/next> ?place . FILTER NOT EXISTS { ?place a <http://example.org/Reached> } }
+""" .
+ex:Reach a sh:SPARQLRule ; sh:order 0 ; sh:construct """
+CONSTRUCT { ?to a <http://example.org/Reached> }
+WHERE { ?from a <http://example.org/Reached> ; <http://example.org/next> ?to }
+""" .
+'''
+facts = '''
+ex:b a ex:Reached . ex:c a ex:Reached . ex:d a ex:Reached .
+ex:c a ex:Unreached . ex:d a ex:Unreached .
+'''
+follows = ["rules:order", "rules:rules-execution"]
+
+[[case]]
+id = "rule-once-is-not-repeated"
+title = "A run-once rule doesn't see what the other rules of its layer add"
+data = '''
+ex:a ex:next ex:b . ex:b ex:next ex:c .
+ex:a a ex:Reached .
+'''
+turtle = '''
+ex:Reach a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?to a <http://example.org/Reached> }
+WHERE { ?from a <http://example.org/Reached> ; <http://example.org/next> ?to }
+""" .
+ex:Copy a sh:SPARQLRule ; sh:runOnce true ; sh:construct """
+CONSTRUCT { ?place a <http://example.org/Early> } WHERE { ?place a <http://example.org/Reached> }
+""" .
+'''
+facts = '''
+ex:b a ex:Reached . ex:c a ex:Reached .
+ex:a a ex:Early .
+'''
+follows = ["rules:runOnce", "rules:rules-execution"]
+
+[[case]]
+id = "rule-new-focus-nodes"
+title = "Rules can make new subclasses and new focus nodes"
+data = '''
+ex:rex a ex:Dog .
+ex:Dog ex:sortOf ex:Animal .
+'''
+turtle = '''
+ex:Subclass a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?a <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?b } WHERE { ?a <http://example.org/sortOf> ?b }
+""" .
+ex:AnimalShape a sh:NodeShape ; sh:targetClass ex:Animal ; sh:rule ex:Breathe .
+ex:Breathe a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { $this <http://example.org/breathes> true } WHERE { $this a ?class }
+""" .
+'''
+facts = '''
+ex:Dog rdfs:subClassOf ex:Animal .
+ex:rex ex:breathes true .
+'''
+follows = ["rules:rules-execution"]

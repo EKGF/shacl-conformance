@@ -1,7 +1,7 @@
 # shacl-conformance
 
-**Test whether your product checks data the way SHACL says: with the tests of the W3C for SHACL 1.0, for the drafts of 1.2 and for the
-compact syntax.**
+**Test whether your product checks data the way SHACL says: with the tests of the W3C, those of the DASH library, and small cases of our
+own.**
 
 "Every person has exactly one date of birth." SHACL is the W3C's standard for rules of that sort. This crate has shapes and data with the
 right reports. You connect your product through one trait of [`conformance-core`](https://github.com/EKGF/conformance-core). It asks the
@@ -16,6 +16,8 @@ Your product depends on this crate, as a development dependency. This crate depe
 | `ShaclSuite::w3c_shacl10()` | 121 tests for SHACL 1.0 |
 | `ShaclSuite::w3c_shacl12()` | 605 tests for the drafts of SHACL 1.2 |
 | `ShaclSuite::w3c_compact_syntax()` | 32 texts in the compact syntax, each with the same shapes in Turtle |
+| `ShaclSuite::shacl_cases()` | 99 small cases of our own: patterns, comparison of values, lists, and the order of rules |
+| `ShaclSuite::dash_shacl()` | 13 tests of the DASH library: nine for SHACL Advanced Features, and four for Core |
 
 `checks(part)` selects the checks for one part of SHACL, such as `Part::Core10` or `Part::InferenceRules12`. So a product that has only
 SHACL Core is not asked about SPARQL.
@@ -69,5 +71,6 @@ failed. [The tests of the W3C](https://ekgf.org/shacl-conformance/w3c/) says why
 
 ## Licence
 
-The code: [MIT](https://github.com/EKGF/shacl-conformance/blob/main/LICENSE). The tests of the W3C and the files made from them: the W3C
-Software and Document License of 2023, see `NOTICE.txt` and `LICENSE.txt` in their folders in `suites/`.
+The code and our own cases: [MIT](https://github.com/EKGF/shacl-conformance/blob/main/LICENSE). The tests of the DASH library: Apache License
+2.0. The tests of the W3C and the files made from them: the W3C
+Software and Document License of 2023. See `NOTICE.txt` and `LICENSE.txt` in their folders in `suites/`.

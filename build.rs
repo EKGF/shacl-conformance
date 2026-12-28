@@ -10,10 +10,12 @@ use std::{
 };
 
 /// The folder of each suite and the name of its table.
-const SUITES: [(&str, &str); 3] = [
+const SUITES: [(&str, &str); 5] = [
     ("w3c-shacl10", "W3C_SHACL10"),
     ("w3c-shacl12", "W3C_SHACL12"),
     ("w3c-shacl-compact", "W3C_COMPACT_SYNTAX"),
+    ("shacl-cases", "SHACL_CASES"),
+    ("dash-shacl", "DASH_SHACL"),
 ];
 
 fn main() -> io::Result<()> {

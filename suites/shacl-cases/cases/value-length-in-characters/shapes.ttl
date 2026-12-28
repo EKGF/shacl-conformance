@@ -1,0 +1,18 @@
+# The length counts characters, not bytes: an emoji is one, and an e with an accent of its own is two.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#MaxLengthConstraintComponent
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-strlen
+# https://www.w3.org/TR/shacl12-core/#MaxLengthConstraintComponent
+# https://www.w3.org/TR/sparql12-query/#func-strlen
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Shape a sh:NodeShape ;
+    sh:targetSubjectsOf ex:value ;
+    sh:property ex:ValueShape .
+
+ex:ValueShape a sh:PropertyShape ;
+    sh:path ex:value ;
+    sh:maxLength 1 .

@@ -1,0 +1,340 @@
+# Which texts match a pattern? SHACL leaves that to SPARQL, SPARQL to XPath, and XPath to XML Schema with some additions.
+# `matches` and `others` are plain texts. The first must match the pattern, the second must not.
+# `follows` names the sections that give the answer. See scripts/write_cases.py for the short names.
+
+[[case]]
+id = "pattern-anywhere"
+title = "A pattern can match anywhere in the text"
+pattern = 'b'
+matches = ["b", "abc"]
+others = ["", "ac", "B"]
+follows = ["shacl:PatternConstraintComponent", "xpath:regex-syntax"]
+
+[[case]]
+id = "pattern-empty"
+title = "The empty pattern matches every text"
+pattern = ''
+matches = ["", "a"]
+follows = ["shacl:PatternConstraintComponent", "xpath:regex-syntax"]
+
+[[case]]
+id = "pattern-end-is-the-end"
+title = "$ is the end of the text, not the place before a last line end"
+pattern = '^a$'
+matches = ["a"]
+others = ["a\n", "\na", "aa", "b\na"]
+follows = ["xpath:regex-syntax"]
+
+[[case]]
+id = "pattern-anchor-in-a-branch"
+title = "^ and $ can stand in one branch only"
+pattern = '^a|b$'
+matches = ["ax", "xb"]
+others = ["xa", "bx"]
+follows = ["xpath:regex-syntax"]
+
+[[case]]
+id = "pattern-quantity"
+title = "Exactly two, and four or more"
+pattern = '^[A-Z]{2}\d{4,}$'
+matches = ["AB1234", "AB12345678"]
+others = ["A1234", "ABC1234", "AB123", "ab1234"]
+follows = ["xpath:regex-syntax", "xsd:regexs"]
+
+[[case]]
+id = "pattern-reluctant"
+title = "A question mark after a quantity changes nothing about whether there is a match"
+pattern = '^a+?$'
+matches = ["a", "aaa"]
+others = ["", "ab"]
+follows = ["xpath:regex-syntax"]
+
+[[case]]
+id = "pattern-escaped-dollar"
+title = "An escaped $ is a plain character"
+pattern = '^\$\^\.$'
+matches = ["$^."]
+others = ["$^a", ""]
+follows = ["xpath:regex-syntax"]
+
+[[case]]
+id = "pattern-character-outside-the-first-plane"
+title = "An emoji is one character"
+pattern = '^.$'
+matches = ["😀", "é"]
+others = ["😀😀", ""]
+follows = ["xsd:dt-charclass", "xsd:dt-ccesN"]
+
+[[case]]
+id = "pattern-subtraction"
+title = "[a-z-[aeiou]] is a letter without the vowels"
+pattern = '^[a-z-[aeiou]]$'
+matches = ["b", "z"]
+others = ["a", "u", "B", "-", "["]
+follows = ["xsd:dt-subchargroup"]
+
+[[case]]
+id = "pattern-subtraction-from-a-negative-group"
+title = "[^0-9-[a]] is neither a digit nor an a"
+pattern = '^[^0-9-[a]]$'
+matches = ["b", "-", "É"]
+others = ["a", "5"]
+follows = ["xsd:dt-subchargroup"]
+
+[[case]]
+id = "pattern-subtraction-in-a-subtraction"
+title = "What is taken away from the taken away stays"
+pattern = '^[a-z-[b-y-[m]]]$'
+matches = ["a", "m", "z"]
+others = ["b", "l", "n", "y"]
+follows = ["xsd:dt-subchargroup"]
+
+[[case]]
+id = "pattern-no-intersection"
+title = "&& in brackets is only the character &"
+pattern = '^[a&&b]$'
+matches = ["a", "b", "&"]
+others = ["", "c", "&&"]
+follows = ["xsd:dt-charrange"]
+
+[[case]]
+id = "pattern-other-plain-characters"
+title = "~ and # in brackets are plain characters"
+pattern = '^[a~~#-]$'
+matches = ["a", "~", "#", "-"]
+others = ["b", "$"]
+follows = ["xsd:dt-charrange"]
+
+[[case]]
+id = "pattern-hyphen-first"
+title = "A hyphen at the start of a group is a plain character"
+pattern = '^[-a]$'
+matches = ["-", "a"]
+others = ["b", ","]
+follows = ["xsd:dt-charrange"]
+
+[[case]]
+id = "pattern-hyphen-last"
+title = "A hyphen at the end of a group is a plain character"
+pattern = '^[\da-]$'
+matches = ["-", "a", "7"]
+others = ["b", "."]
+follows = ["xsd:dt-charrange"]
+
+[[case]]
+id = "pattern-hyphen-escaped"
+title = "An escaped hyphen makes no range"
+pattern = '^[a\-z]$'
+matches = ["-", "a", "z"]
+others = ["b", "\\"]
+follows = ["xsd:dt-cces1"]
+
+[[case]]
+id = "pattern-digits-of-all-scripts"
+title = "\\d is a decimal digit of any script"
+pattern = '^\d$'
+matches = ["7", "٣", "७"]
+others = ["a", "²", "Ⅳ"]
+follows = ["xsd:dt-ccesN"]
+
+[[case]]
+id = "pattern-word-characters"
+title = "\\w is everything but punctuation, separators and other characters: with +, and without _"
+pattern = '^\w$'
+matches = ["a", "é", "7", "+", "€"]
+others = ["_", "-", " ", "."]
+follows = ["xsd:dt-ccesN"]
+
+[[case]]
+id = "pattern-space"
+title = "\\s is four characters, and a no-break space is none of them"
+pattern = '^\s$'
+matches = [" ", "\t", "\n", "\r"]
+others = ["\u00A0", "\u2003", "a"]
+follows = ["xsd:dt-ccesN"]
+
+[[case]]
+id = "pattern-names"
+title = "\\i and \\c are the characters of names in XML"
+pattern = '^\i\c*$'
+matches = ["a", "_x", "a:b-1.é"]
+others = ["1a", "-a", "a b", ""]
+follows = ["xsd:dt-ccesN"]
+
+[[case]]
+id = "pattern-categories"
+title = "\\p{Lu} is a capital, and \\P{L} is no letter"
+pattern = '^\p{Lu}\P{L}$'
+matches = ["A1", "É-"]
+others = ["a1", "AB", "1A"]
+follows = ["xsd:nt-catEsc"]
+
+[[case]]
+id = "pattern-block"
+title = "\\p{IsBasicLatin} is a block of Unicode"
+pattern = '^\p{IsBasicLatin}+$'
+matches = ["abc", "~"]
+others = ["é", "abcé"]
+follows = ["xsd:nt-IsBlock"]
+
+[[case]]
+id = "pattern-back-reference"
+title = "\\1 is the text that the first group matched"
+pattern = '''^(['"])a\1$'''
+matches = ["'a'", '"a"']
+others = ["'a\"", "'a", "a"]
+follows = ["xpath:regex-syntax"]
+
+[[case]]
+id = "pattern-back-reference-and-a-digit"
+title = "With two groups, \\11 is the first group and then a 1"
+pattern = '^(a)(b)\11$'
+matches = ["aba1"]
+others = ["abaa", "aba", "ab11"]
+follows = ["xpath:regex-syntax"]
+
+[[case]]
+id = "pattern-group-without-a-number"
+title = "(?: ) makes a group that doesn't count for back-references"
+versions = ["1.2"]
+pattern = '^(?:a)(b)\1$'
+matches = ["abb"]
+others = ["aba", "ab"]
+follows = ["xpath:captured-subexpressions"]
+
+[[case]]
+id = "pattern-dot"
+title = "The dot is no line end"
+pattern = '^a.b$'
+matches = ["axb", "a\tb"]
+others = ["a\nb", "ab"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-dot-and-carriage-return"
+title = "The dot is no carriage return"
+# XPath 2.0 says that it is one, and XML Schema that it isn't. So nothing is asked for SHACL 1.0.
+versions = ["1.2"]
+pattern = '^a.b$'
+matches = ["axb"]
+others = ["a\rb"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-s"
+title = "With s, the dot is every character"
+pattern = '^a.b$'
+flags = "s"
+matches = ["axb", "a\nb", "a\rb"]
+others = ["ab", "a\r\nb"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-m"
+title = "With m, ^ and $ are the ends of a line"
+pattern = '^b$'
+flags = "m"
+matches = ["b", "a\nb", "a\nb\nc"]
+others = ["ab", "a\nbc", "a\rb"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-i"
+title = "With i, capitals and small letters are the same, and the Kelvin sign is a k"
+pattern = '^k$'
+flags = "i"
+matches = ["k", "K", "\u212A"]
+others = ["x"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-i-and-subtraction"
+title = "With i, both cases are taken away"
+pattern = '^[A-Z-[IO]]$'
+flags = "i"
+matches = ["A", "b"]
+others = ["I", "O", "i", "o"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-i-and-a-negative-group"
+title = "With i, a negative group leaves out both cases"
+pattern = '^[^Q]$'
+flags = "i"
+matches = ["r", "R"]
+others = ["q", "Q"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-i-and-a-category"
+title = "\\p{Lu} stays a capital with i"
+pattern = '^\p{Lu}$'
+flags = "i"
+matches = ["A"]
+others = ["a"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-i-and-a-back-reference"
+title = "With i, a back-reference does not look at capitals"
+pattern = '^([md])[aeiou]\1$'
+flags = "i"
+matches = ["Mum", "mom", "Dad", "DUD"]
+others = ["Mud", "dam"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-x"
+title = "With x, spaces in the pattern don't count"
+pattern = "^hello\n world$"
+flags = "x"
+matches = ["helloworld"]
+others = ["hello world", "hello\n world"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-x-in-brackets"
+title = "With x, a space in brackets counts"
+pattern = '^hello[ ]world$'
+flags = "x"
+matches = ["hello world"]
+others = ["helloworld"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-x-has-no-comments"
+title = "With x, # starts no comment"
+pattern = '^#a$'
+flags = "x"
+matches = ["#a"]
+others = ["", "a", "#"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flags-together"
+title = "Flags can stand in any order, and twice"
+pattern = '^ A . B $'
+flags = "xsix"
+matches = ["a\nb", "AxB"]
+others = ["ab", " A x B "]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-q"
+title = "With q, every character is a plain one"
+versions = ["1.2"]
+pattern = 'a.b*['
+flags = "q"
+matches = ["a.b*[", "xa.b*[y"]
+others = ["acb*[", "a.b["]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flags-q-and-i"
+title = "q and i work together"
+versions = ["1.2"]
+pattern = 'a.b'
+flags = "iq"
+matches = ["a.b", "A.B"]
+others = ["acb", "ACB"]
+follows = ["xpath:flags"]

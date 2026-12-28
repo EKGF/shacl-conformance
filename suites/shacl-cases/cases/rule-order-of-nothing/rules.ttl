@@ -1,0 +1,28 @@
+# No order is order 0, however one writes 0.
+# https://www.w3.org/TR/shacl12-inference-rules/#order
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:none a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?log <http://example.org/mark> <http://example.org/none> }
+WHERE { ?log a <http://example.org/Log> . FILTER NOT EXISTS { ?log <http://example.org/mark> ?mark } }
+""" .
+ex:zero a sh:SPARQLRule ; sh:order 0 ; sh:construct """
+CONSTRUCT { ?log <http://example.org/mark> <http://example.org/zero> }
+WHERE { ?log a <http://example.org/Log> . FILTER NOT EXISTS { ?log <http://example.org/mark> ?mark } }
+""" .
+ex:decimal a sh:SPARQLRule ; sh:order 0.0 ; sh:construct """
+CONSTRUCT { ?log <http://example.org/mark> <http://example.org/decimal> }
+WHERE { ?log a <http://example.org/Log> . FILTER NOT EXISTS { ?log <http://example.org/mark> ?mark } }
+""" .
+ex:negative a sh:SPARQLRule ; sh:order "-0.0"^^xsd:decimal ; sh:construct """
+CONSTRUCT { ?log <http://example.org/mark> <http://example.org/negative> }
+WHERE { ?log a <http://example.org/Log> . FILTER NOT EXISTS { ?log <http://example.org/mark> ?mark } }
+""" .
+ex:long a sh:SPARQLRule ; sh:order "+000.000"^^xsd:decimal ; sh:construct """
+CONSTRUCT { ?log <http://example.org/mark> <http://example.org/long> }
+WHERE { ?log a <http://example.org/Log> . FILTER NOT EXISTS { ?log <http://example.org/mark> ?mark } }
+""" .

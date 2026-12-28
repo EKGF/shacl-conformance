@@ -1,0 +1,5 @@
+<http://example.org/log> <http://example.org/mark> <http://example.org/decimal> .
+<http://example.org/log> <http://example.org/mark> <http://example.org/long> .
+<http://example.org/log> <http://example.org/mark> <http://example.org/negative> .
+<http://example.org/log> <http://example.org/mark> <http://example.org/none> .
+<http://example.org/log> <http://example.org/mark> <http://example.org/zero> .

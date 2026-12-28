@@ -1,0 +1,17 @@
+# A layer adds all of its facts before the next one starts, however many rounds that takes.
+# https://www.w3.org/TR/shacl12-inference-rules/#layer
+# https://www.w3.org/TR/shacl12-inference-rules/#rules-execution
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Unreached a sh:SPARQLRule ; sh:layer 1 ; sh:construct """
+CONSTRUCT { ?place a <http://example.org/Unreached> }
+WHERE { ?place <http://example.org/next> ?any . FILTER NOT EXISTS { ?place a <http://example.org/Reached> } }
+""" .
+ex:Reach a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?to a <http://example.org/Reached> }
+WHERE { ?from a <http://example.org/Reached> ; <http://example.org/next> ?to }
+""" .

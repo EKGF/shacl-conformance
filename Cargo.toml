@@ -1,12 +1,12 @@
 [package]
 name = "shacl-conformance"
-description = "Conformance suites for SHACL: the tests of the W3C for SHACL 1.0, the drafts of 1.2 and the compact syntax"
+description = "Conformance suites for SHACL: the tests of the W3C for 1.0, the drafts of 1.2 and the compact syntax, those of TopQuadrant, and our own"
 version = "0.0.0"
 edition = "2024"
 rust-version = "1.99.1"
-# The code is MIT (LICENSE). The package also holds tests of the W3C under its Software and Document License of 2023, see LICENSE.txt in
-# each folder of suites/. That licence has no name of its own in SPDX: it is the one of 2015 with another name for the W3C.
-license = "MIT AND W3C-20150513"
+# The code and our own cases are MIT (LICENSE). The package also holds tests of TopQuadrant under the Apache License 2.0, and tests of the
+# W3C under its Software and Document License of 2023, see LICENSE.txt in each folder of suites/. That licence of the W3C has no name of its own in SPDX: it is the one of 2015 with another name for the W3C.
+license = "MIT AND W3C-20150513 AND Apache-2.0"
 repository = "https://github.com/EKGF/shacl-conformance"
 homepage = "https://ekgf.org/shacl-conformance/"
 readme = "README.md"

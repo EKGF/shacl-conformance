@@ -74,3 +74,10 @@ class Graph:
                     found.append(fact)
                     todo.append(fact.object)
         return found
+
+
+def canonical(facts: list[ox.Quad]) -> bytes:
+    """Facts as sorted N-Quads. The labels of the reader differ in each run; canonical labels don't."""
+    data = ox.Dataset(facts)
+    data.canonicalize(ox.CanonicalizationAlgorithm.UNSTABLE)
+    return ''.join(sorted(ox.serialize([fact], format=ox.RdfFormat.N_QUADS).decode() for fact in data)).encode()

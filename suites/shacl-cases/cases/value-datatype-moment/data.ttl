@@ -1,0 +1,18 @@
+# 30 February is no moment, and the time zone may be missing.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#DatatypeConstraintComponent
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#operandDataTypes
+# https://www.w3.org/TR/2004/REC-xmlschema-2-20041028/#dateTime
+# https://www.w3.org/TR/shacl12-core/#DatatypeConstraintComponent
+# https://www.w3.org/TR/sparql12-query/#operandDataTypes
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:right-1 ex:value "2026-02-28T12:00:00"^^xsd:dateTime .
+ex:right-2 ex:value "2024-02-29T12:00:00.25+01:00"^^xsd:dateTime .
+ex:wrong-1 ex:value "2026-02-30T12:00:00"^^xsd:dateTime .
+ex:wrong-2 ex:value "2026-02-28"^^xsd:dateTime .
+ex:wrong-3 ex:value "2026-02-28T25:00:00"^^xsd:dateTime .
+ex:wrong-4 ex:value "2026-02-28"^^xsd:date .

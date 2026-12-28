@@ -1,0 +1,18 @@
+# The layer decides first, and then the order.
+# https://www.w3.org/TR/shacl12-inference-rules/#layer
+# https://www.w3.org/TR/shacl12-inference-rules/#order
+# https://www.w3.org/TR/shacl12-inference-rules/#rules-execution
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:low-order a sh:SPARQLRule ; sh:layer 1 ; sh:order -100 ; sh:construct """
+CONSTRUCT { ?log <http://example.org/mark> <http://example.org/low-order> }
+WHERE { ?log a <http://example.org/Log> . FILTER NOT EXISTS { ?log <http://example.org/mark> ?mark } }
+""" .
+ex:low-layer a sh:SPARQLRule ; sh:layer -1 ; sh:order 100 ; sh:construct """
+CONSTRUCT { ?log <http://example.org/mark> <http://example.org/low-layer> }
+WHERE { ?log a <http://example.org/Log> . FILTER NOT EXISTS { ?log <http://example.org/mark> ?mark } }
+""" .

@@ -1,0 +1,1024 @@
+{
+  "format": 1,
+  "suite": {
+    "id": "dash-shacl",
+    "title": "Tests of TopQuadrant for SHACL Advanced Features",
+    "source": "https://github.com/TopQuadrant/shacl/tree/865b549464de62ce11b9652c1eff09f51bf6cf05/src/test/resources/sh/tests",
+    "retrieved": "2026-12-28",
+    "licence": "https://spdx.org/licenses/Apache-2.0",
+    "archive": null
+  },
+  "cases": [
+    {
+      "id": "dash-core-property-closed-001",
+      "name": "core/property/closed-001",
+      "iri": "http://datashapes.org/sh/tests/core/property/closed-001.test#GraphValidationTestCase",
+      "title": "Test of sh:closed at property shape 001",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/core/property/closed-001.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/sh/tests/core/property/closed-001.test",
+          "declared_encoding": null,
+          "sha256": "82e00cf29a73e039c0e91cf51c7ea6a860cb006c75c4d737742f0efc3bedf711",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "derived/core/property/closed-001.report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "dd26095fa2f0d6f4e92b791517c4fee0af632285cf5881db7df15592191f83c2",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-report",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-core-property-closed-001/conforms",
+          "kind": "conforms",
+          "data": "test",
+          "shapes": "test",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-core-property-xone-001",
+      "name": "core/property/xone-001",
+      "iri": "http://datashapes.org/sh/tests/core/property/xone-001.test#GraphValidationTestCase",
+      "title": "Test of sh:xone at property shape 001",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/core/property/xone-001.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/sh/tests/core/property/xone-001.test",
+          "declared_encoding": null,
+          "sha256": "7b7e51d47193a262dd61fdd0e665bc4df4e8f707dc69b49e2d7f86e604e78e18",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "derived/core/property/xone-001.report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "91855f16351d9bb120a9f59bd225f151497942d20f75dcdb4b2adf35de1d13e5",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-report",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-core-property-xone-001/violates",
+          "kind": "violates",
+          "data": "test",
+          "shapes": "test",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-expression-booleans-001",
+      "name": "expression/booleans-001",
+      "iri": "http://datashapes.org/shasf/tests/expression/booleans-001.test#GraphValidationTestCase",
+      "title": "Test of filterShape-001",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/expression/booleans-001.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/shasf/tests/expression/booleans-001.test",
+          "declared_encoding": null,
+          "sha256": "0d55d25130dd447939188b335b9a797a62492c239a25129707438438553cafd4",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "derived/expression/booleans-001.report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8f28b74db72f7e5cc3d91c7417ad8df16cc5e1278759b51f359d33d4c7736a2d",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-report",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-expression-booleans-001/violates",
+          "kind": "violates",
+          "data": "test",
+          "shapes": "test",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-af"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-rules-sparql-classify-square",
+      "name": "rules/sparql/classify-square",
+      "iri": "http://datashapes.org/shasf/tests/rules/sparql/classify-square.test#InferencingTestCase",
+      "title": "Test of classify-square",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/rules/sparql/classify-square.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/shasf/tests/rules/sparql/classify-square.test",
+          "declared_encoding": null,
+          "sha256": "0164c66ce419d588527da041c21e916f547d45beabbc4d24392a678f21e758ff",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "derived/rules/sparql/classify-square.facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a4df71f1b013147c8cf3e5f060c66fa598786253401b5d246b21614e0dc0cc28",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-facts",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-rules-sparql-classify-square/derive",
+          "kind": "derive",
+          "data": "test",
+          "rules": "test",
+          "facts": "facts",
+          "profiles": [
+            "shacl10-af"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-rules-sparql-rectangle",
+      "name": "rules/sparql/rectangle",
+      "iri": "http://datashapes.org/shasf/tests/rules/sparql/rectangle.test#InferencingTestCase",
+      "title": "Test of rectangle",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/rules/sparql/rectangle.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/shasf/tests/rules/sparql/rectangle.test",
+          "declared_encoding": null,
+          "sha256": "1a3ed6ce0e638f0fd58b8f68ec49e1f22eb7bf47c098a39ba7d4915b5da0baf2",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "derived/rules/sparql/rectangle.facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "ec1994bfdafe4ab26a1fe49a55870e3d7bd73e848189c41b74ab84fe08ac2b9f",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-facts",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-rules-sparql-rectangle/derive",
+          "kind": "derive",
+          "data": "test",
+          "rules": "test",
+          "facts": "facts",
+          "profiles": [
+            "shacl10-af"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-rules-triple-functions-permutations",
+      "name": "rules/triple/functions-permutations",
+      "iri": "http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test#InferencingTestCase",
+      "title": "Test of functions-permutations",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/rules/triple/functions-permutations.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/shasf/tests/rules/triple/functions-permutations.test",
+          "declared_encoding": null,
+          "sha256": "b3a98b6c7de1ed9837f1f68a7c9bcaedc401a1d886ab57950aa5c930aa1bc828",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "derived/rules/triple/functions-permutations.facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a132e80c12a7867f24d25c72011c6049092187d13dd225ad6465c859b9152eb8",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-facts",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-rules-triple-functions-permutations/derive",
+          "kind": "derive",
+          "data": "test",
+          "rules": "test",
+          "facts": "facts",
+          "profiles": [
+            "shacl10-af"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-rules-triple-person2schema",
+      "name": "rules/triple/person2schema",
+      "iri": "http://datashapes.org/shasf/tests/rules/triple/person2schema.test#InferencingTestCase",
+      "title": "Test of person2schema",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/rules/triple/person2schema.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/shasf/tests/rules/triple/person2schema.test",
+          "declared_encoding": null,
+          "sha256": "e50b71a17274fbb2ca35a34a4c8d10873d7c9d28af933d0c730d4870d41d5440",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "person",
+          "path": "tests/rules/triple/person.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/shasf/tests/rules/triple/person",
+          "declared_encoding": null,
+          "sha256": "52ad8e78bef97a7a043fa712ef7cc5444e35c7104a065eee9236e98108e180ae",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "derived/rules/triple/person2schema.facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "759a4d68ae79fc1403f7923137c974d5a12a8186706aec5e958af5881f87a50d",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-facts",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://datashapes.org/schema",
+          "document": null,
+          "reason": "It has the terms of schema.org. The test does not need it."
+        },
+        {
+          "iri": "http://datashapes.org/shasf/tests/rules/triple/person",
+          "document": "person",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-rules-triple-person2schema/derive",
+          "kind": "derive",
+          "data": "test",
+          "rules": "test",
+          "facts": "facts",
+          "profiles": [
+            "shacl10-af"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-rules-triple-rectangle",
+      "name": "rules/triple/rectangle",
+      "iri": "http://datashapes.org/shasf/tests/rules/triple/rectangle.test#InferencingTestCase",
+      "title": "Test of a triple rule on rectangles",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/rules/triple/rectangle.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/shasf/tests/rules/triple/rectangle.test",
+          "declared_encoding": null,
+          "sha256": "0c2b41227048ea7fdc9b7e492a136884f59f6512c4774c63302d47dcda621ed1",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "derived/rules/triple/rectangle.facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "c59aceeef503c115c95c3c8de955463ec232987f4b767279f59f6af76dba52f3",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-facts",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-rules-triple-rectangle/derive",
+          "kind": "derive",
+          "data": "test",
+          "rules": "test",
+          "facts": "facts",
+          "profiles": [
+            "shacl10-af"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-rules-triple-schema2person",
+      "name": "rules/triple/schema2person",
+      "iri": "http://datashapes.org/shasf/tests/rules/triple/schema2person.test#InferencingTestCase",
+      "title": "Test of person2schema",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/rules/triple/schema2person.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/shasf/tests/rules/triple/schema2person.test",
+          "declared_encoding": null,
+          "sha256": "4cfd0aff3af69859509fa89680beeafcb53bdc42feccacdd088906e436a6a67d",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "person",
+          "path": "tests/rules/triple/person.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/shasf/tests/rules/triple/person",
+          "declared_encoding": null,
+          "sha256": "52ad8e78bef97a7a043fa712ef7cc5444e35c7104a065eee9236e98108e180ae",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "derived/rules/triple/schema2person.facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "23817bdd6b1c87f4e57b055069adf13c8913dfa8d3b07437b42692db46a13d8d",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-facts",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://datashapes.org/schema",
+          "document": null,
+          "reason": "It has the terms of schema.org. The test does not need it."
+        },
+        {
+          "iri": "http://datashapes.org/shasf/tests/rules/triple/person",
+          "document": "person",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-rules-triple-schema2person/derive",
+          "kind": "derive",
+          "data": "test",
+          "rules": "test",
+          "facts": "facts",
+          "profiles": [
+            "shacl10-af"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-rules-triple-square",
+      "name": "rules/triple/square",
+      "iri": "http://datashapes.org/shasf/tests/rules/triple/square.test#InferencingTestCase",
+      "title": "Test of classification using squares",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/rules/triple/square.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/shasf/tests/rules/triple/square.test",
+          "declared_encoding": null,
+          "sha256": "1a7739c44032aec7143c9dc8eace9220a4357d75e33e093c09fefe90b7ae8060",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "derived/rules/triple/square.facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d440e4feb0454537772ea42b493c40e6f64afeaf5a08c53c20b7c64776770bd7",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-facts",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-rules-triple-square/derive",
+          "kind": "derive",
+          "data": "test",
+          "rules": "test",
+          "facts": "facts",
+          "profiles": [
+            "shacl10-af"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-shapedefs-anon-shape-001",
+      "name": "shapedefs/anon-shape-001",
+      "iri": "http://datashapes.org/sh/tests/shapedefs/anon-shape-001.test#GraphValidationTestCase",
+      "title": "Test of anonymous shape definition 001",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/shapedefs/anon-shape-001.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/sh/tests/shapedefs/anon-shape-001.test",
+          "declared_encoding": null,
+          "sha256": "67ab840fca2c98145a6ab83b723467f697531d9b66fae0238d2d3f08b6c68649",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "derived/shapedefs/anon-shape-001.report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5d80145b2345c6983e9b9870c8d403cb891f0b1342ba55979b3dda44ff171db4",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-report",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-shapedefs-anon-shape-001/violates",
+          "kind": "violates",
+          "data": "test",
+          "shapes": "test",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-shapedefs-anon-shape-002",
+      "name": "shapedefs/anon-shape-002",
+      "iri": "http://datashapes.org/sh/tests/shapedefs/anon-shape-002.test#GraphValidationTestCase",
+      "title": "Test of anonymous shape definition 002",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/shapedefs/anon-shape-002.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/sh/tests/shapedefs/anon-shape-002.test",
+          "declared_encoding": null,
+          "sha256": "ce4651a3a773252b80cef99f49fc9211f9cc118971b639b88f1c68d049fd6e7a",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "derived/shapedefs/anon-shape-002.report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b3431cea857af70ec8564ddca9bba61f877001607cc5826da5aeb209de535fc9",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-report",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-shapedefs-anon-shape-002/violates",
+          "kind": "violates",
+          "data": "test",
+          "shapes": "test",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "dash-target-sparqlTarget-001",
+      "name": "target/sparqlTarget-001",
+      "iri": "http://datashapes.org/sh/tests/sparql/target/sparqlTarget-001.test#GraphValidationTestCase",
+      "title": "Test of sh:SPARQLTarget 001",
+      "origin": "product",
+      "documents": [
+        {
+          "name": "test",
+          "path": "tests/target/sparqlTarget-001.test.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/sh/tests/sparql/target/sparqlTarget-001.test",
+          "declared_encoding": null,
+          "sha256": "0170b891508d02028f35adbc942a025393422bb8504a3de8485e45c30424c986",
+          "derived_from": null
+        },
+        {
+          "name": "dash",
+          "path": "vocabulary/dash.ttl",
+          "media_type": "text/turtle",
+          "base": "http://datashapes.org/dash",
+          "declared_encoding": null,
+          "sha256": "bb44d3603e6dc0f8955a2e6dcc4609ad6a28984eca339114619a4b58360a55b4",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "derived/target/sparqlTarget-001.report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4ba07a2d16cf6d21fbcb02ffb64d93fa1b123535d2a4eb800b7d576232546d3d",
+          "derived_from": {
+            "document": "test",
+            "part": "expected-report",
+            "tool": "scripts/update_dash.py of shacl-conformance, with pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [
+        {
+          "iri": "http://datashapes.org/dash",
+          "document": "dash",
+          "reason": null
+        },
+        {
+          "iri": "http://topbraid.org/tosh",
+          "document": null,
+          "reason": "A vocabulary for the forms of TopBraid. The test does not need it."
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#",
+          "document": null,
+          "reason": "The vocabulary of SHACL. A product knows it already."
+        }
+      ],
+      "checks": [
+        {
+          "id": "dash-target-sparqlTarget-001/violates",
+          "kind": "violates",
+          "data": "test",
+          "shapes": "test",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-af"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

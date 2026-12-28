@@ -1,0 +1,36 @@
+# What is not a list is wrong, also if every member is right.
+# https://www.w3.org/TR/shacl12-core/#MemberShapeConstraintComponent
+# https://www.w3.org/TR/shacl12-core/#dfn-shacl-list
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:right-1 ex:value ex:good .
+ex:right-2 ex:value rdf:nil .
+ex:wrong-1 ex:value ex:open .
+ex:wrong-2 ex:value ex:no-rest .
+ex:wrong-3 ex:value ex:no-first .
+ex:wrong-4 ex:value ex:two-firsts .
+ex:wrong-5 ex:value ex:two-rests .
+ex:wrong-6 ex:value ex:bad-end .
+ex:wrong-7 ex:value ex:itself .
+ex:wrong-8 ex:value ex:circle .
+ex:wrong-9 ex:value ex:to-circle .
+ex:wrong-10 ex:value ex:to-open .
+ex:wrong-11 ex:value ex:unknown .
+ex:wrong-12 ex:value "a text" .
+ex:good rdf:first "0" ; rdf:rest ex:good-1 .
+ex:good-1 rdf:first "1" ; rdf:rest rdf:nil .
+ex:open       rdf:first "a" ; rdf:rest ex:nothing .
+ex:no-rest    rdf:first "a" .
+ex:no-first   rdf:rest rdf:nil .
+ex:two-firsts rdf:first "a", "b" ; rdf:rest rdf:nil .
+ex:two-rests  rdf:first "a" ; rdf:rest rdf:nil, ex:good .
+ex:bad-end    rdf:first "a" ; rdf:rest "the end" .
+ex:itself     rdf:first "a" ; rdf:rest ex:itself .
+ex:circle     rdf:first "a" ; rdf:rest ex:circle-2 .
+ex:circle-2   rdf:first "b" ; rdf:rest ex:circle .
+ex:to-circle  rdf:first "c" ; rdf:rest ex:circle .
+ex:to-open    rdf:first "c" ; rdf:rest ex:open .

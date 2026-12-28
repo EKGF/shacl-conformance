@@ -1,0 +1,1 @@
+<http://datashapes.org/shasf/tests/rules/sparql/rectangle.test#ExampleRectangle> <http://datashapes.org/shasf/tests/rules/sparql/rectangle.test#area> "56"^^<http://www.w3.org/2001/XMLSchema#integer> .

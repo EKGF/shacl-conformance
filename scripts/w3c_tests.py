@@ -12,7 +12,7 @@ from pathlib import Path
 import pyoxigraph as ox
 
 import suite_files
-from graphs import NIL, RDF, RDFS, SH, Graph
+from graphs import NIL, RDF, RDFS, SH, Graph, canonical
 
 PAGES = 'https://w3c.github.io/data-shapes/'
 MF = 'http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#'
@@ -97,13 +97,9 @@ class Test:
         if len(folders) > 1 and folders[-2] == folders[-1]:
             folders.pop()
         path = f'derived/{"/".join(folders)}.{name}.nq'
-        # The labels of the reader differ in each run. Canonical labels don't.
-        data = ox.Dataset(facts + self.input_of(facts, own))
-        data.canonicalize(ox.CanonicalizationAlgorithm.UNSTABLE)
-        lines = sorted(ox.serialize([fact], format=ox.RdfFormat.N_QUADS).decode() for fact in data)
         derived = {'document': source, 'part': f'expected-{name}', **TOOL}
         self.documents.append(self.tests.files.document(
-            name, path, suite_files.NQUADS, None, ''.join(lines).encode(), derived))
+            name, path, suite_files.NQUADS, None, canonical(facts + self.input_of(facts, own)), derived))
         return name
 
     def input_of(self, facts: list[ox.Quad], own: set) -> list[ox.Quad]:

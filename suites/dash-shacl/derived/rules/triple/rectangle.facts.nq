@@ -1,0 +1,1 @@
+<http://datashapes.org/shasf/tests/rules/triple/rectangle.test#ExampleRectangle> <http://datashapes.org/shasf/tests/rules/triple/rectangle.test#area> "56"^^<http://www.w3.org/2001/XMLSchema#integer> .

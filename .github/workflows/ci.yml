@@ -69,6 +69,14 @@ jobs:
             git -C "$RUNNER_TEMP/data-shapes" fetch --quiet --depth 1 https://github.com/w3c/data-shapes "$commit"
       - run: uv run scripts/update_w3c.py "$RUNNER_TEMP/data-shapes" --check
       - run: uv run scripts/check_expected.py "$RUNNER_TEMP/data-shapes"
+      - name: Get the tests of DASH
+        run: |
+          commit=$(sed -n 's/^commit = "\(.*\)"$/\1/p' sources/dash.toml)
+          git init --quiet "$RUNNER_TEMP/shacl" &&
+            git -C "$RUNNER_TEMP/shacl" fetch --quiet --depth 1 https://github.com/TopQuadrant/shacl "$commit"
+      - run: uv run scripts/update_dash.py "$RUNNER_TEMP/shacl" --check
+      - run: uv run scripts/write_cases.py --check
+      - run: uv run scripts/check_cases.py
       - run: uv run scripts/break_reports.py
   package:
     name: pack, and test the package

@@ -16,6 +16,14 @@ pub(crate) fn w3c_compact_syntax(path: &str) -> Option<Cow<'static, [u8]>> {
     find(&W3C_COMPACT_SYNTAX, path)
 }
 
+pub(crate) fn shacl_cases(path: &str) -> Option<Cow<'static, [u8]>> {
+    find(&SHACL_CASES, path)
+}
+
+pub(crate) fn dash_shacl(path: &str) -> Option<Cow<'static, [u8]>> {
+    find(&DASH_SHACL, path)
+}
+
 fn find(
     files: &[(&str, &'static [u8])],
     path: &str,

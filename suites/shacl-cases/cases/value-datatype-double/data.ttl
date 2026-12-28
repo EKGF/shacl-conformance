@@ -1,0 +1,20 @@
+# INF and NaN are doubles, inf is none.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#DatatypeConstraintComponent
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#operandDataTypes
+# https://www.w3.org/TR/2004/REC-xmlschema-2-20041028/#double
+# https://www.w3.org/TR/shacl12-core/#DatatypeConstraintComponent
+# https://www.w3.org/TR/sparql12-query/#operandDataTypes
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:right-1 ex:value 1.0e0 .
+ex:right-2 ex:value "1"^^xsd:double .
+ex:right-3 ex:value "INF"^^xsd:double .
+ex:right-4 ex:value "NaN"^^xsd:double .
+ex:wrong-1 ex:value "inf"^^xsd:double .
+ex:wrong-2 ex:value "nan"^^xsd:double .
+ex:wrong-3 ex:value "1"^^xsd:float .
+ex:wrong-4 ex:value 1.0 .

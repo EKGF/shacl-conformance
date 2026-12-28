@@ -1,0 +1,18 @@
+# The order of a shape says nothing about its rules.
+# https://www.w3.org/TR/shacl12-inference-rules/#order
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:FirstShape a sh:NodeShape ; sh:targetNode ex:log ; sh:order 1 ; sh:rule ex:one .
+ex:SecondShape a sh:NodeShape ; sh:targetNode ex:log ; sh:order 2 ; sh:rule ex:two .
+ex:one a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?log <http://example.org/mark> <http://example.org/one> }
+WHERE { ?log a <http://example.org/Log> . FILTER NOT EXISTS { ?log <http://example.org/mark> ?mark } }
+""" .
+ex:two a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?log <http://example.org/mark> <http://example.org/two> }
+WHERE { ?log a <http://example.org/Log> . FILTER NOT EXISTS { ?log <http://example.org/mark> ?mark } }
+""" .

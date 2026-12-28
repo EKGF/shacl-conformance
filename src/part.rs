@@ -10,6 +10,9 @@ pub enum Part {
     Core10,
     /// SHACL 1.0: constraints written in SPARQL.
     Sparql10,
+    /// SHACL Advanced Features, a note beside 1.0: targets in SPARQL,
+    /// functions, expressions and rules.
+    AdvancedFeatures10,
     /// The compact syntax for SHACL 1.0.
     CompactSyntax10,
     /// SHACL 1.2 Core, a draft.
@@ -33,9 +36,10 @@ pub enum Part {
 
 impl Part {
     /// All of them.
-    pub const ALL: [Self; 11] = [
+    pub const ALL: [Self; 12] = [
         Self::Core10,
         Self::Sparql10,
+        Self::AdvancedFeatures10,
         Self::CompactSyntax10,
         Self::Core12,
         Self::Sparql12,
@@ -53,6 +57,7 @@ impl Part {
         match self {
             Self::Core10 => Profile::SHACL10_CORE,
             Self::Sparql10 => Profile::SHACL10_SPARQL,
+            Self::AdvancedFeatures10 => Profile::SHACL10_AF,
             Self::CompactSyntax10 => Profile::SHACL10_COMPACT_SYNTAX,
             Self::Core12 => Profile::SHACL12_CORE,
             Self::Sparql12 => Profile::SHACL12_SPARQL,
