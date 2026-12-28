@@ -76,6 +76,7 @@ jobs:
             git -C "$RUNNER_TEMP/shacl" fetch --quiet --depth 1 https://github.com/TopQuadrant/shacl "$commit"
       - run: uv run scripts/update_dash.py "$RUNNER_TEMP/shacl" --check
       - run: uv run scripts/write_cases.py --check
+      - run: uv run scripts/check_labels.py
       - run: uv run scripts/check_cases.py
       - run: uv run scripts/break_reports.py
   package:

@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pyoxigraph as ox
 
-from graphs import PATHS, RDF, SH, Graph
+from graphs import PATHS, RDF, SH, Graph, terms
 from suite_files import ROOT
 from w3c_tests import FAILURE, MF, PAGES, Clone, Test, Tests
 
@@ -38,13 +38,6 @@ EXPLAINED = {
     'no nodes are expected': 28,
     'the same node more than once': 7,
 }
-
-
-def terms(term) -> Iterator:
-    yield term
-    if isinstance(term, ox.Triple):
-        for part in (term.subject, term.predicate, term.object):
-            yield from terms(part)
 
 
 class Vocabulary:

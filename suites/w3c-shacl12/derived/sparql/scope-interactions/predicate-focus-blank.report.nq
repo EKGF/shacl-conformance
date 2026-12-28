@@ -13,29 +13,29 @@
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/scope-interactions/predicate-focus-blank/predicate-focus-blank> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#action> _:c14n2 <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/scope-interactions/predicate-focus-blank/predicate-focus-blank> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#name> "predicate-focus-blank" <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/scope-interactions/predicate-focus-blank/predicate-focus-blank> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#requires> <http://www.w3.org/ns/shacl-test#SPARQLValidation> <urn:conformance:data> .
-<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/scope-interactions/predicate-focus-blank/predicate-focus-blank> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#result> _:c14n3 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/scope-interactions/predicate-focus-blank/predicate-focus-blank> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#result> _:c14n0 <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/scope-interactions/predicate-focus-blank/predicate-focus-blank> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#status> <http://www.w3.org/ns/shacl-test#approved> <urn:conformance:data> .
-_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
-_:c14n0 <http://www.w3.org/ns/shacl#focusNode> _:c14n1 .
-_:c14n0 <http://www.w3.org/ns/shacl#focusNode> _:c14n1 <urn:conformance:data> .
-_:c14n0 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
-_:c14n0 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
-_:c14n0 <http://www.w3.org/ns/shacl#sourceConstraint> <http://example.org/Constraint> .
-_:c14n0 <http://www.w3.org/ns/shacl#sourceConstraint> <http://example.org/Constraint> <urn:conformance:data> .
-_:c14n0 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
-_:c14n0 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> <urn:conformance:data> .
-_:c14n0 <http://www.w3.org/ns/shacl#sourceShape> <http://example.org/Shape> .
-_:c14n0 <http://www.w3.org/ns/shacl#sourceShape> <http://example.org/Shape> <urn:conformance:data> .
-_:c14n0 <http://www.w3.org/ns/shacl#value> _:c14n1 .
-_:c14n0 <http://www.w3.org/ns/shacl#value> _:c14n1 <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#result> _:c14n6 <urn:conformance:data> .
 _:c14n2 <http://www.w3.org/ns/shacl-test#dataGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/scope-interactions/predicate-focus-blank/manifest.ttl> <urn:conformance:data> .
 _:c14n2 <http://www.w3.org/ns/shacl-test#shapesGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/scope-interactions/predicate-focus-blank/shapes.ttl> <urn:conformance:data> .
 _:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
-_:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> <urn:conformance:data> .
 _:c14n3 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:c14n3 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
-_:c14n3 <http://www.w3.org/ns/shacl#result> _:c14n0 .
-_:c14n3 <http://www.w3.org/ns/shacl#result> _:c14n0 <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/ns/shacl#result> _:c14n5 .
 _:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/scope-interactions/predicate-focus-blank/predicate-focus-blank> <urn:conformance:data> .
 _:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n5 <http://www.w3.org/ns/shacl#focusNode> _:c14n1 .
+_:c14n5 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n5 <http://www.w3.org/ns/shacl#sourceConstraint> <http://example.org/Constraint> .
+_:c14n5 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:c14n5 <http://www.w3.org/ns/shacl#sourceShape> <http://example.org/Shape> .
+_:c14n5 <http://www.w3.org/ns/shacl#value> _:c14n1 .
+_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#focusNode> _:c14n1 <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceConstraint> <http://example.org/Constraint> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceShape> <http://example.org/Shape> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#value> _:c14n1 <urn:conformance:data> .

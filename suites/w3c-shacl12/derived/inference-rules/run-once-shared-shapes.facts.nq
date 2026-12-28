@@ -4,7 +4,7 @@
 <http://example.com/ns#CreateHeadRule> <http://www.w3.org/ns/shacl#construct> "\n\t\tCONSTRUCT {\n\t\t\t$this ex:head ?head .\n\t\t}\n\t\tWHERE {\n\t\t\tBIND (BNODE() AS ?head) .\n\t\t}\n\t\t" <urn:conformance:data> .
 <http://example.com/ns#CreateHeadRule> <http://www.w3.org/ns/shacl#prefixes> <http://example.com/ns#> <urn:conformance:data> .
 <http://example.com/ns#CreateHeadRule> <http://www.w3.org/ns/shacl#runOnce> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
-<http://example.com/ns#ExampleItem> <http://example.com/ns#head> _:c14n0 .
+<http://example.com/ns#ExampleItem> <http://example.com/ns#head> _:c14n1 .
 <http://example.com/ns#ExampleItem> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Item> <urn:conformance:data> .
 <http://example.com/ns#ItemShape1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:data> .
 <http://example.com/ns#ItemShape1> <http://www.w3.org/ns/shacl#rule> <http://example.com/ns#CreateHeadRule> <urn:conformance:data> .
@@ -17,12 +17,12 @@
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl-test#Infer> <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes> <http://www.w3.org/2000/01/rdf-schema#label> "Test that a run-once rule linked from two shapes with the same target is executed once per focus node" <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/shacl12-inference-rules/#run-once> <urn:conformance:data> .
-<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#action> _:c14n1 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#action> _:c14n0 <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#requires> <http://www.w3.org/ns/shacl-test#InferenceRules> <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#result> _:c14n2 <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#status> <http://www.w3.org/ns/shacl-test#approved> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl-test#dataGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes.ttl> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl-test#shapesGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes.ttl> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl-test#dataGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes.ttl> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl-test#shapesGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes.ttl> <urn:conformance:data> .
 _:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:c14n5 <urn:conformance:data> .
 _:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
 _:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/inference-rules/run-once-shared-shapes> <urn:conformance:data> .
@@ -30,8 +30,8 @@ _:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/199
 _:c14n4 <http://www.w3.org/ns/shacl#namespace> "http://example.com/ns#" <urn:conformance:data> .
 _:c14n4 <http://www.w3.org/ns/shacl#prefix> "ex" <urn:conformance:data> .
 _:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.com/ns#ExampleItem> <urn:conformance:data> .
-_:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c14n7 <urn:conformance:data> .
-_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:c14n0 <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c14n8 <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:c14n7 <urn:conformance:data> .
 _:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.com/ns#head> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c14n6 <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.com/ns#head> <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c14n6 <urn:conformance:data> .

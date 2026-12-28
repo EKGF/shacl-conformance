@@ -7,11 +7,11 @@
 <http://example.com/ns#LanguageConstraintComponentUsingSELECT> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ConstraintComponent> <urn:conformance:data> .
 <http://example.com/ns#LanguageConstraintComponentUsingSELECT> <http://www.w3.org/2000/01/rdf-schema#label> "Language constraint component" <urn:conformance:data> .
 <http://example.com/ns#LanguageConstraintComponentUsingSELECT> <http://www.w3.org/ns/shacl#labelTemplate> "Values are literals with language \"{$lang}\"" <urn:conformance:data> .
-<http://example.com/ns#LanguageConstraintComponentUsingSELECT> <http://www.w3.org/ns/shacl#parameter> _:c14n4 <urn:conformance:data> .
-<http://example.com/ns#LanguageConstraintComponentUsingSELECT> <http://www.w3.org/ns/shacl#propertyValidator> _:c14n0 <urn:conformance:data> .
+<http://example.com/ns#LanguageConstraintComponentUsingSELECT> <http://www.w3.org/ns/shacl#parameter> _:c14n5 <urn:conformance:data> .
+<http://example.com/ns#LanguageConstraintComponentUsingSELECT> <http://www.w3.org/ns/shacl#propertyValidator> _:c14n1 <urn:conformance:data> .
 <http://example.com/ns#LanguageExampleShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:data> .
-<http://example.com/ns#LanguageExampleShape> <http://www.w3.org/ns/shacl#property> _:c14n5 <urn:conformance:data> .
-<http://example.com/ns#LanguageExampleShape> <http://www.w3.org/ns/shacl#property> _:c14n6 <urn:conformance:data> .
+<http://example.com/ns#LanguageExampleShape> <http://www.w3.org/ns/shacl#property> _:c14n7 <urn:conformance:data> .
+<http://example.com/ns#LanguageExampleShape> <http://www.w3.org/ns/shacl#property> _:c14n9 <urn:conformance:data> .
 <http://example.com/ns#LanguageExampleShape> <http://www.w3.org/ns/shacl#targetClass> <http://example.com/ns#Country> <urn:conformance:data> .
 <http://example.com/ns#ValidCountry1> <http://example.com/ns#englishLabel> "Beijing"@en <urn:conformance:data> .
 <http://example.com/ns#ValidCountry1> <http://example.com/ns#germanLabel> "Peking"@de <urn:conformance:data> .
@@ -20,67 +20,67 @@
 <http://example.com/ns#englishLabel> <http://www.w3.org/2000/01/rdf-schema#domain> <http://example.com/ns#Country> <urn:conformance:data> .
 <http://example.com/ns#germanLabel> <http://www.w3.org/2000/01/rdf-schema#domain> <http://example.com/ns#Country> <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#Manifest> <urn:conformance:data> .
-<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001.ttl> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#entries> _:c14n2 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001.ttl> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#entries> _:c14n4 <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl-test#Validate> <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001> <http://www.w3.org/2000/01/rdf-schema#label> "Test of sh:propertyValidator with SELECT 001" <urn:conformance:data> .
-<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#action> _:c14n8 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#action> _:c14n11 <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#requires> <http://www.w3.org/ns/shacl-test#SPARQLValidation> <urn:conformance:data> .
-<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#result> _:c14n3 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#result> _:c14n2 <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#status> <http://www.w3.org/ns/shacl-test#approved> <urn:conformance:data> .
-_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#SPARQLSelectValidator> <urn:conformance:data> .
-_:c14n0 <http://www.w3.org/ns/shacl#message> "Values are literals with language \"{?lang}\"" <urn:conformance:data> .
-_:c14n0 <http://www.w3.org/ns/shacl#prefixes> <http://example.com/ns#> <urn:conformance:data> .
-_:c14n0 <http://www.w3.org/ns/shacl#select> "\n\t\t\tSELECT DISTINCT $this ?value\n\t\t\tWHERE {\n\t\t\t\t$this $PATH ?value .\n\t\t\t\tFILTER (!isLiteral(?value) || !langMatches(lang(?value), $lang))\n\t\t\t}\n\t\t\t" <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:c14n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#InvalidCountry1> .
-_:c14n1 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#InvalidCountry1> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#resultMessage> "Values are literals with language \"de\"" .
-_:c14n1 <http://www.w3.org/ns/shacl#resultMessage> "Values are literals with language \"de\"" <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#germanLabel> .
-_:c14n1 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#germanLabel> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
-_:c14n1 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://example.com/ns#LanguageConstraintComponentUsingSELECT> .
-_:c14n1 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://example.com/ns#LanguageConstraintComponentUsingSELECT> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#sourceShape> _:c14n6 .
-_:c14n1 <http://www.w3.org/ns/shacl#sourceShape> _:c14n6 <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#value> "Muenchen" .
-_:c14n1 <http://www.w3.org/ns/shacl#value> "Muenchen" <urn:conformance:data> .
-_:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001> <urn:conformance:data> .
-_:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n0 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#InvalidCountry1> .
+_:c14n0 <http://www.w3.org/ns/shacl#resultMessage> "Values are literals with language \"de\"" .
+_:c14n0 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#germanLabel> .
+_:c14n0 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n0 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://example.com/ns#LanguageConstraintComponentUsingSELECT> .
+_:c14n0 <http://www.w3.org/ns/shacl#sourceShape> _:c14n9 .
+_:c14n0 <http://www.w3.org/ns/shacl#value> "Muenchen" .
+_:c14n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#SPARQLSelectValidator> <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/ns/shacl#message> "Values are literals with language \"{?lang}\"" <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/ns/shacl#prefixes> <http://example.com/ns#> <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/ns/shacl#select> "\n\t\t\tSELECT DISTINCT $this ?value\n\t\t\tWHERE {\n\t\t\t\t$this $PATH ?value .\n\t\t\t\tFILTER (!isLiteral(?value) || !langMatches(lang(?value), $lang))\n\t\t\t}\n\t\t\t" <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#InvalidCountry1> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#resultMessage> "Values are literals with language \"en\"" <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#englishLabel> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://example.com/ns#LanguageConstraintComponentUsingSELECT> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#sourceShape> _:c14n7 <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#value> "Munich" <urn:conformance:data> .
+_:c14n11 <http://www.w3.org/ns/shacl-test#dataGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001.ttl> <urn:conformance:data> .
+_:c14n11 <http://www.w3.org/ns/shacl-test#shapesGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001.ttl> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#result> _:c14n10 <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#result> _:c14n6 <urn:conformance:data> .
 _:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
-_:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> <urn:conformance:data> .
 _:c14n3 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:c14n3 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
-_:c14n3 <http://www.w3.org/ns/shacl#result> _:c14n1 .
-_:c14n3 <http://www.w3.org/ns/shacl#result> _:c14n1 <urn:conformance:data> .
-_:c14n3 <http://www.w3.org/ns/shacl#result> _:c14n7 .
-_:c14n3 <http://www.w3.org/ns/shacl#result> _:c14n7 <urn:conformance:data> .
-_:c14n4 <http://www.w3.org/ns/shacl#datatype> <http://www.w3.org/2001/XMLSchema#string> <urn:conformance:data> .
-_:c14n4 <http://www.w3.org/ns/shacl#description> "The language tag, e.g. \"de\"." <urn:conformance:data> .
-_:c14n4 <http://www.w3.org/ns/shacl#minLength> "2"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:conformance:data> .
-_:c14n4 <http://www.w3.org/ns/shacl#name> "language" <urn:conformance:data> .
-_:c14n4 <http://www.w3.org/ns/shacl#path> <http://example.com/ns#lang> <urn:conformance:data> .
-_:c14n5 <http://example.com/ns#lang> "en" <urn:conformance:data> .
-_:c14n5 <http://www.w3.org/ns/shacl#path> <http://example.com/ns#englishLabel> <urn:conformance:data> .
-_:c14n6 <http://example.com/ns#lang> "de" <urn:conformance:data> .
-_:c14n6 <http://www.w3.org/ns/shacl#path> <http://example.com/ns#germanLabel> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#InvalidCountry1> .
-_:c14n7 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#InvalidCountry1> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#resultMessage> "Values are literals with language \"en\"" .
-_:c14n7 <http://www.w3.org/ns/shacl#resultMessage> "Values are literals with language \"en\"" <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#englishLabel> .
-_:c14n7 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#englishLabel> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
-_:c14n7 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://example.com/ns#LanguageConstraintComponentUsingSELECT> .
-_:c14n7 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://example.com/ns#LanguageConstraintComponentUsingSELECT> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 .
-_:c14n7 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#value> "Munich" .
-_:c14n7 <http://www.w3.org/ns/shacl#value> "Munich" <urn:conformance:data> .
-_:c14n8 <http://www.w3.org/ns/shacl-test#dataGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001.ttl> <urn:conformance:data> .
-_:c14n8 <http://www.w3.org/ns/shacl-test#shapesGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001.ttl> <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/ns/shacl#result> _:c14n0 .
+_:c14n3 <http://www.w3.org/ns/shacl#result> _:c14n8 .
+_:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql/component/propertyValidator-select-001> <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#datatype> <http://www.w3.org/2001/XMLSchema#string> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#description> "The language tag, e.g. \"de\"." <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#minLength> "2"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#name> "language" <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#path> <http://example.com/ns#lang> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#InvalidCountry1> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#resultMessage> "Values are literals with language \"de\"" <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#germanLabel> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://example.com/ns#LanguageConstraintComponentUsingSELECT> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceShape> _:c14n9 <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#value> "Muenchen" <urn:conformance:data> .
+_:c14n7 <http://example.com/ns#lang> "en" <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#path> <http://example.com/ns#englishLabel> <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n8 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#InvalidCountry1> .
+_:c14n8 <http://www.w3.org/ns/shacl#resultMessage> "Values are literals with language \"en\"" .
+_:c14n8 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#englishLabel> .
+_:c14n8 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n8 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://example.com/ns#LanguageConstraintComponentUsingSELECT> .
+_:c14n8 <http://www.w3.org/ns/shacl#sourceShape> _:c14n7 .
+_:c14n8 <http://www.w3.org/ns/shacl#value> "Munich" .
+_:c14n9 <http://example.com/ns#lang> "de" <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/ns/shacl#path> <http://example.com/ns#germanLabel> <urn:conformance:data> .

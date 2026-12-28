@@ -12,74 +12,74 @@
 <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> <http://www.w3.org/ns/shacl#targetNode> <a:b> <urn:conformance:data> .
 <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> <http://www.w3.org/ns/shacl#targetNode> <http://datashapes.org/sh/tests/core/node/minLength-001.test#John> <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#Manifest> <urn:conformance:data> .
-<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001.ttl> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#entries> _:c14n6 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001.ttl> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#entries> _:c14n11 <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl-test#Validate> <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001> <http://www.w3.org/2000/01/rdf-schema#label> "Test of sh:minLength at node shape 001" <urn:conformance:data> .
-<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#action> _:c14n3 <urn:conformance:data> .
-<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#result> _:c14n2 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#action> _:c14n1 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#result> _:c14n6 <urn:conformance:data> .
 <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#status> <http://www.w3.org/ns/shacl-test#approved> <urn:conformance:data> .
 _:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
 _:c14n0 <http://www.w3.org/ns/shacl#focusNode> "123"^^<http://www.w3.org/2001/XMLSchema#integer> .
-_:c14n0 <http://www.w3.org/ns/shacl#focusNode> "123"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:conformance:data> .
 _:c14n0 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
-_:c14n0 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
 _:c14n0 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> .
-_:c14n0 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> <urn:conformance:data> .
 _:c14n0 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> .
-_:c14n0 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> <urn:conformance:data> .
 _:c14n0 <http://www.w3.org/ns/shacl#value> "123"^^<http://www.w3.org/2001/XMLSchema#integer> .
-_:c14n0 <http://www.w3.org/ns/shacl#value> "123"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:c14n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#focusNode> "Hel" .
-_:c14n1 <http://www.w3.org/ns/shacl#focusNode> "Hel" <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
-_:c14n1 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> .
-_:c14n1 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> .
-_:c14n1 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> <urn:conformance:data> .
-_:c14n1 <http://www.w3.org/ns/shacl#value> "Hel" .
-_:c14n1 <http://www.w3.org/ns/shacl#value> "Hel" <urn:conformance:data> .
-_:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
-_:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> <urn:conformance:data> .
-_:c14n2 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:c14n2 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
-_:c14n2 <http://www.w3.org/ns/shacl#result> _:c14n0 .
-_:c14n2 <http://www.w3.org/ns/shacl#result> _:c14n0 <urn:conformance:data> .
-_:c14n2 <http://www.w3.org/ns/shacl#result> _:c14n1 .
-_:c14n2 <http://www.w3.org/ns/shacl#result> _:c14n1 <urn:conformance:data> .
-_:c14n2 <http://www.w3.org/ns/shacl#result> _:c14n4 .
-_:c14n2 <http://www.w3.org/ns/shacl#result> _:c14n4 <urn:conformance:data> .
-_:c14n2 <http://www.w3.org/ns/shacl#result> _:c14n7 .
-_:c14n2 <http://www.w3.org/ns/shacl#result> _:c14n7 <urn:conformance:data> .
-_:c14n3 <http://www.w3.org/ns/shacl-test#dataGraph> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001.ttl> <urn:conformance:data> .
-_:c14n3 <http://www.w3.org/ns/shacl-test#shapesGraph> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001.ttl> <urn:conformance:data> .
-_:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n1 <http://www.w3.org/ns/shacl-test#dataGraph> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001.ttl> <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/ns/shacl-test#shapesGraph> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001.ttl> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n10 <http://www.w3.org/ns/shacl#focusNode> "Hel" .
+_:c14n10 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n10 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> .
+_:c14n10 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> .
+_:c14n10 <http://www.w3.org/ns/shacl#value> "Hel" .
+_:c14n11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001> <urn:conformance:data> .
+_:c14n11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
+_:c14n12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n12 <http://www.w3.org/ns/shacl#focusNode> _:c14n8 .
+_:c14n12 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n12 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> .
+_:c14n12 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> .
+_:c14n12 <http://www.w3.org/ns/shacl#value> _:c14n8 .
+_:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#focusNode> _:c14n8 <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#value> _:c14n8 <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n3 <http://www.w3.org/ns/shacl#focusNode> <a:b> .
+_:c14n3 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n3 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> .
+_:c14n3 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> .
+_:c14n3 <http://www.w3.org/ns/shacl#value> <a:b> .
 _:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
-_:c14n4 <http://www.w3.org/ns/shacl#focusNode> _:c14n5 .
-_:c14n4 <http://www.w3.org/ns/shacl#focusNode> _:c14n5 <urn:conformance:data> .
-_:c14n4 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n4 <http://www.w3.org/ns/shacl#focusNode> "123"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:conformance:data> .
 _:c14n4 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
-_:c14n4 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> .
 _:c14n4 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> <urn:conformance:data> .
-_:c14n4 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> .
 _:c14n4 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> <urn:conformance:data> .
-_:c14n4 <http://www.w3.org/ns/shacl#value> _:c14n5 .
-_:c14n4 <http://www.w3.org/ns/shacl#value> _:c14n5 <urn:conformance:data> .
-_:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestClass> <urn:conformance:data> .
-_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/minLength-001> <urn:conformance:data> .
-_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n4 <http://www.w3.org/ns/shacl#value> "123"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:c14n5 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:c14n5 <http://www.w3.org/ns/shacl#result> _:c14n0 .
+_:c14n5 <http://www.w3.org/ns/shacl#result> _:c14n10 .
+_:c14n5 <http://www.w3.org/ns/shacl#result> _:c14n12 .
+_:c14n5 <http://www.w3.org/ns/shacl#result> _:c14n3 .
+_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#result> _:c14n2 <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#result> _:c14n4 <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#result> _:c14n7 <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#result> _:c14n9 <urn:conformance:data> .
 _:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#focusNode> <a:b> .
 _:c14n7 <http://www.w3.org/ns/shacl#focusNode> <a:b> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
 _:c14n7 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> .
 _:c14n7 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> .
 _:c14n7 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> <urn:conformance:data> .
-_:c14n7 <http://www.w3.org/ns/shacl#value> <a:b> .
 _:c14n7 <http://www.w3.org/ns/shacl#value> <a:b> <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestClass> <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/ns/shacl#focusNode> "Hel" <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinLengthConstraintComponent> <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/minLength-001.test#TestShape> <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/ns/shacl#value> "Hel" <urn:conformance:data> .

@@ -24,6 +24,7 @@ Do not edit the files in `suites/`. Programs write them:
 | --- | --- |
 | `uv run scripts/update_w3c.py <clone of w3c/data-shapes>` | Writes the three suites, from the commit in `sources/w3c.toml`. With `--check` it changes nothing, and fails if something differs |
 | `uv run scripts/check_expected.py <clone of w3c/data-shapes>` | Do the expected results hold together? |
+| `uv run scripts/check_labels.py` | Does a blank node of an expected result have a label of the input only if it is that node? For all suites |
 | `uv run scripts/update_dash.py <clone of TopQuadrant/shacl>` | Writes `dash-shacl`, from the commit in `sources/dash.toml`. It has `--check` too |
 | `uv run scripts/write_cases.py` | Writes `shacl-cases` from the files in `sources/shacl-cases`. It has `--check` too |
 | `uv run scripts/check_cases.py` | Finds the answers of `shacl-cases` again, with a small validator and rules engine written apart |

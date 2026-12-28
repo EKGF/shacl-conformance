@@ -14,6 +14,21 @@ STEPS = ('inversePath', 'alternativePath', 'zeroOrMorePath', 'oneOrMorePath', 'z
 PATHS = tuple(SH + step for step in STEPS)
 
 
+def terms(term) -> Iterator:
+    """A term, and the terms in it if it is a triple."""
+    yield term
+    if isinstance(term, ox.Triple):
+        for part in (term.subject, term.predicate, term.object):
+            yield from terms(part)
+
+
+def renamed(term, names: dict[ox.BlankNode, ox.BlankNode]):
+    """A term with other blank nodes."""
+    if isinstance(term, ox.Triple):
+        return ox.Triple(renamed(term.subject, names), term.predicate, renamed(term.object, names))
+    return names.get(term, term)
+
+
 class Graph:
     """The triples of one Turtle file.
 
@@ -51,15 +66,18 @@ class Graph:
 
     def items(self, node) -> list:
         """The members of a list."""
-        found, seen = [], set()
+        return [self.one(cell, RDF + 'first') for cell in self.cells(node)]
+
+    def cells(self, node) -> list:
+        """The nodes that make up a list."""
+        seen = []
         while node != NIL:
             first, rest = self.all(node, RDF + 'first'), self.all(node, RDF + 'rest')
             if len(first) != 1 or len(rest) != 1 or node in seen:
                 raise ValueError(f'{self.address}: a broken list')
-            seen.add(node)
-            found.append(first[0])
+            seen.append(node)
             node = rest[0]
-        return found
+        return seen
 
     def path_facts(self, start) -> list[ox.Quad]:
         """The facts that make up a path: lists, and the words for the other steps."""

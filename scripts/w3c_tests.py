@@ -12,7 +12,7 @@ from pathlib import Path
 import pyoxigraph as ox
 
 import suite_files
-from graphs import NIL, RDF, RDFS, SH, Graph, canonical
+from graphs import NIL, RDF, RDFS, SH, Graph, canonical, renamed, terms
 
 PAGES = 'https://w3c.github.io/data-shapes/'
 MF = 'http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#'
@@ -92,23 +92,33 @@ class Test:
         return self.names[address]
 
     def derive(self, name: str, source: str, facts: list[ox.Quad], own: set) -> str:
-        """Write an expected result. `own` are the blank nodes that are not of the input."""
+        """Write an expected result. `own` are the blank nodes that only write it down, such as those of a report or a list."""
         folders = self.name.split('/')
         if len(folders) > 1 and folders[-2] == folders[-1]:
             folders.pop()
         path = f'derived/{"/".join(folders)}.{name}.nq'
         derived = {'document': source, 'part': f'expected-{name}', **TOOL}
         self.documents.append(self.tests.files.document(
-            name, path, suite_files.NQUADS, None, canonical(facts + self.input_of(facts, own)), derived))
+            name, path, suite_files.NQUADS, None, self.with_input(facts, own), derived))
         return name
 
-    def input_of(self, facts: list[ox.Quad], own: set) -> list[ox.Quad]:
-        """The input as named graphs, if a blank node of the result can be one of the input."""
-        if not any(isinstance(term, ox.BlankNode) and term not in own for fact in facts for term in (fact.subject, fact.object)):
-            return []
-        graphs = {self.shapes: SHAPES, self.data: DATA}
-        return [ox.Quad(fact.subject, fact.predicate, fact.object, graph)
-                for address, graph in graphs.items() for fact in self.tests.clone.graph(address).find()]
+    def with_input(self, facts: list[ox.Quad], own: set) -> bytes:
+        """The result, with the input as named graphs if a blank node of the result can be one of the input.
+
+        The input is often the document with the result. A node that is only there to write down the result is a new node, so it gets
+        another label than in the input.
+        """
+        graphs = {graph: list(self.tests.clone.graph(address).find())
+                  for address, graph in {self.shapes: SHAPES, self.data: DATA}.items()}
+        given = {term for found in graphs.values() for fact in found
+                 if fact.subject not in own and fact.predicate.value != MF + 'result'
+                 for part in (fact.subject, fact.object) for term in terms(part)}
+        blank = {term for fact in facts for part in (fact.subject, fact.object) for term in terms(part) if isinstance(term, ox.BlankNode)}
+        names = {node: ox.BlankNode() for node in blank - given}
+        result = [ox.Quad(renamed(fact.subject, names), fact.predicate, renamed(fact.object, names)) for fact in facts]
+        if blank - own:
+            result += [ox.Quad(fact.subject, fact.predicate, fact.object, graph) for graph, found in graphs.items() for fact in found]
+        return canonical(result)
 
     def read_input(self) -> tuple[str, str]:
         """The names of the data graph and the shapes graph."""
@@ -134,6 +144,8 @@ class Test:
                 steps = graph.path_facts(path)
                 own |= {path} | {step.subject for step in steps}
                 facts += steps
+            # A report can write the list of a constraint again.
+            own |= {step.subject for found in graph.all(result, SH + 'sourceConstraint') for step in graph.path_facts(found)}
         severities = sorted(severity.value for severity in graph.all(self.result, SH + 'conformanceDisallows'))
         fields['disallowed_severities'] = severities or None
         fields['report'] = self.derive('report', source, facts, own)
@@ -142,7 +154,7 @@ class Test:
 
     def derivation(self) -> tuple[str, dict]:
         data, rules = self.read_input()
-        fields = {'data': data, 'rules': rules}
+        fields, own = {'data': data, 'rules': rules}, set()
         if self.is_failure:
             return 'derive-fails', fields
         if isinstance(self.result, ox.NamedNode) and self.result != NIL:
@@ -150,8 +162,10 @@ class Test:
             self.expected = list(self.tests.clone.graph(self.result.value).find())
         else:
             source = self.use(self.manifest.address, 'manifest')
-            self.expected = [ox.Quad(*self.manifest.items(row)) for row in self.manifest.items(self.result)]
-        return 'derive', {**fields, 'facts': self.derive('facts', source, self.expected, set())}
+            rows = self.manifest.items(self.result)
+            self.expected = [ox.Quad(*self.manifest.items(row)) for row in rows]
+            own = {cell for found in (self.result, *rows) for cell in self.manifest.cells(found)}
+        return 'derive', {**fields, 'facts': self.derive('facts', source, self.expected, own)}
 
     def pointer(self, predicate: str) -> dict:
         """Expressions and nodes are often blank. So the way to them is their name."""
@@ -172,7 +186,7 @@ class Test:
         fields['ordered'] = any_order is None or any_order.value != 'true'
         self.expected, row = self.manifest.items(self.result), ox.BlankNode()
         facts = [ox.Quad(row, ox.NamedNode(f'{RDF}_{place}'), node) for place, node in enumerate(self.expected, 1)]
-        return 'evaluate', {**fields, 'nodes': self.derive('nodes', source, facts, {row})}
+        return 'evaluate', {**fields, 'nodes': self.derive('nodes', source, facts, {row, *self.manifest.cells(self.result)})}
 
     def imports(self) -> list[dict]:
         """What the shapes graph imports. SHACL does not follow the imports of the data graph."""
