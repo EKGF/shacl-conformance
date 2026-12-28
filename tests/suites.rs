@@ -156,8 +156,8 @@ async fn the_suite_with_our_own_cases_is_whole() {
     let suite = ShaclSuite::shacl_cases().unwrap();
     is_whole(&suite, "shacl-cases", 101).await;
     let expected: [(Part, &[(&str, usize)]); 3] = [
-        (Part::Core10, &[("conforms", 1), ("violates", 66)]),
-        (Part::Core12, &[("conforms", 1), ("violates", 79)]),
+        (Part::Core10, &[("conforms", 1), ("violates", 67)]),
+        (Part::Core12, &[("conforms", 2), ("violates", 79)]),
         (Part::InferenceRules12, &[("derive", 19)]),
     ];
     for (part, numbers) in expected {
