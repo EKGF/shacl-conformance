@@ -1,0 +1,1 @@
+<http://example.org/log> <http://example.org/is-now> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .

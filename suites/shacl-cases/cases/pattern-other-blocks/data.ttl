@@ -1,0 +1,13 @@
+# Other blocks of Unicode have names too, and \P and brackets can use them.
+# https://www.w3.org/TR/2004/REC-xmlschema-2-20041028/#nt-IsBlock
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:right-1 ex:value "←a" .
+ex:right-2 ex:value "é←" .
+ex:wrong-1 ex:value "aa" .
+ex:wrong-2 ex:value "←א" .
+ex:wrong-3 ex:value "Āa" .

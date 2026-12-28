@@ -1,0 +1,19 @@
+# The parameter of a template has its value in a FILTER, also in a NOT EXISTS, and each rule has its own.
+# https://www.w3.org/TR/shacl12-inference-rules/#SPARQLRuleTemplate
+# https://www.w3.org/TR/shacl12-sparql/#pre-binding
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Below a sh:SPARQLRuleTemplate ; rdfs:subClassOf sh:Rule ;
+    sh:parameter [ sh:path ex:limit ] , [ sh:path ex:sort ] ;
+    sh:construct """
+CONSTRUCT { $this a $sort }
+WHERE { $this <http://example.org/value> ?some . FILTER (?some < $limit)
+    FILTER NOT EXISTS { $this <http://example.org/value> ?number . FILTER (?number >= $limit) } }
+""" .
+ex:Shape a sh:NodeShape ; sh:targetSubjectsOf ex:value ; sh:rule ex:BelowThree , ex:BelowFour .
+ex:BelowThree a ex:Below ; ex:limit 3 ; ex:sort ex:Small .
+ex:BelowFour a ex:Below ; ex:limit 4 ; ex:sort ex:Medium .

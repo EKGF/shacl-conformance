@@ -1,0 +1,20 @@
+# A node that breaks a condition with sh:Info does not meet it. With a severity of your own it does.
+# https://www.w3.org/TR/shacl12-inference-rules/#condition
+# https://www.w3.org/TR/shacl12-core/#conformance-definition
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:LogShape a sh:NodeShape ; sh:targetNode ex:log ; sh:rule ex:information , ex:note .
+ex:Information a sh:NodeShape ; sh:nodeKind sh:Literal ; sh:severity sh:Info .
+ex:Note a sh:NodeShape ; sh:nodeKind sh:Literal ; sh:severity ex:Remark .
+ex:information a sh:SPARQLRule ; sh:condition ex:Information ; sh:construct """
+CONSTRUCT { ?log <http://example.org/mark> <http://example.org/information> }
+WHERE { ?log a <http://example.org/Log> . FILTER NOT EXISTS { ?log <http://example.org/mark> ?mark } }
+""" .
+ex:note a sh:SPARQLRule ; sh:condition ex:Note ; sh:construct """
+CONSTRUCT { ?log <http://example.org/mark> <http://example.org/note> }
+WHERE { ?log a <http://example.org/Log> . FILTER NOT EXISTS { ?log <http://example.org/mark> ?mark } }
+""" .

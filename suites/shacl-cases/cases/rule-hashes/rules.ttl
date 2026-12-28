@@ -1,0 +1,19 @@
+# The hashes of abc and of the empty text, in small letters.
+# https://www.w3.org/TR/sparql12-query/#func-md5
+# https://www.w3.org/TR/sparql12-query/#func-sha1
+# https://www.w3.org/TR/sparql12-query/#func-sha256
+# https://www.w3.org/TR/sparql12-query/#func-sha384
+# https://www.w3.org/TR/sparql12-query/#func-sha512
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Rule a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?a <http://example.org/md5> ?md5 ; <http://example.org/sha1> ?sha1 ; <http://example.org/sha256> ?sha256 ;
+    <http://example.org/sha384> ?sha384 ; <http://example.org/sha512> ?sha512 }
+WHERE { ?a <http://example.org/value> ?text .
+    BIND (LCASE(MD5(?text)) AS ?md5) BIND (LCASE(SHA1(?text)) AS ?sha1) BIND (LCASE(SHA256(?text)) AS ?sha256)
+    BIND (LCASE(SHA384(?text)) AS ?sha384) BIND (LCASE(SHA512(?text)) AS ?sha512) }
+""" .

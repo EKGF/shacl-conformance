@@ -1,0 +1,11 @@
+# A node meets a condition if no severity of its results counts.
+# https://www.w3.org/TR/shacl12-core/#condition
+# https://www.w3.org/TR/shacl12-core/#conformance-definition
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:right-1 ex:value 1 .
+ex:wrong-1 ex:value "one" .

@@ -4,12 +4,15 @@ Written from the grammar in the standards, to check the answers in our cases. It
 """
 from __future__ import annotations
 
+import re
 import unicodedata
 from collections.abc import Callable, Iterator
 
 Characters = Callable[[str], bool]
 # A state is the place in the text and what each group matched.
 State = tuple[int, dict[int, str]]
+# The first and the last character, from the list of Unicode.
+BLOCKS = {'BasicLatin': (0, 0x7F), 'Latin-1Supplement': (0x80, 0xFF), 'Hebrew': (0x590, 0x5FF), 'Arrows': (0x2190, 0x21FF)}
 Node = Callable[[str, State], Iterator[State]]
 ESCAPED = {'n': '\n', 'r': '\r', 't': '\t'} | {sign: sign for sign in '\\|.?*+(){}-[]^$'}
 SPACE = ' \t\n\r'
@@ -33,8 +36,9 @@ SETS: dict[str, Characters] = {
 
 
 def variants(character: str) -> set[str]:
-    """The characters that are the same with the flag i. Only for the letters of our cases: Latin, and the Kelvin sign."""
-    near = {character, character.lower(), character.upper(), '\u212A'}
+    """The characters that are the same with the flag i. Only for the letters of our cases: Latin, with three odd ones."""
+    small, capital = character.lower(), character.upper()
+    near = {character, small, capital, capital.lower(), small.upper(), '\u212A', '\u0131', '\u017F'}
     return {other for other in near if len(other) == 1
             and (other.lower() == character.lower() or other.upper() == character.upper())}
 
@@ -51,6 +55,27 @@ class Pattern:
 
     def matches(self, text: str) -> bool:
         return any(True for start in range(len(text) + 1) for _ in self.node(text, (start, {})))
+
+    def replace(self, text: str, replacement: str) -> str:
+        """What fn:replace gives. The replacement has no backslash."""
+        found, start = '', 0
+        while start < len(text):
+            at, groups = next(self.node(text, (start, {})), (start, None))
+            if groups is None:
+                found, start = found + text[start], start + 1
+                continue
+            if at == start:
+                raise ValueError('the pattern matches nothing at all')
+            whole = text[start:at]
+            found += re.sub(r'\$([0-9]+)', lambda sign: self.captured(sign[1], groups | {0: whole}), replacement)
+            start = at
+        return found
+
+    def captured(self, digits: str, groups: dict[int, str]) -> str:
+        """The value of $N. A last digit that makes the number too large stands for itself."""
+        if int(digits) > max(self.groups, 9):
+            return self.captured(digits[:-1], groups) + digits[-1]
+        return groups.get(int(digits), '')
 
     def plain(self) -> Node:
         self.at = len(self.pattern)
@@ -168,8 +193,9 @@ class Pattern:
             self.at = end + 1
 
             def has(character: str) -> bool:
-                if name == 'IsBasicLatin':
-                    return ord(character) < 128
+                if name.startswith('Is'):
+                    first, last = BLOCKS[name[2:]]
+                    return first <= ord(character) <= last
                 return unicodedata.category(character).startswith(name)
             return has if sign == 'p' else lambda character: not has(character)
         if sign.lower() not in SETS:

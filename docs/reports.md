@@ -34,8 +34,8 @@ If only the right blank node or only `sh:conforms` is right, the result says so.
 
 ## Is the comparison itself right?
 
-`scripts/break_reports.py` takes each of the 475 expected reports and makes one mistake at a time in it: a result too many, another
-path, another severity and so on. That gives 6,278 wrong reports, and the comparison refuses all of them. It accepts the reports as they
+`scripts/break_reports.py` takes each of the 507 expected reports and makes one mistake at a time in it: a result too many, another
+path, another severity and so on. That gives 6,692 wrong reports, and the comparison refuses all of them. It accepts the reports as they
 are, and with messages, details and facts that don't count.
 
 `scripts/ask_the_core.py` gives the same reports to the runner of `conformance-core`, as the answers of a product. The judge there was written

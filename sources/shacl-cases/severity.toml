@@ -1,4 +1,4 @@
-# Does the data conform if the only result has a severity that is not one of SHACL's own? `conforms` is the value of sh:conforms.
+# Does the data conform if a result has a severity that is not sh:Violation, and does a node conform to a nested shape? `conforms` is the value of sh:conforms.
 
 [[case]]
 id = "severity-own-in-1-0"
@@ -23,3 +23,76 @@ component = "Datatype"
 right = ['1']
 wrong = ['"one"']
 follows = ["shacl:conformanceDisallows", "shacl:conformance-definition", "shacl:severity"]
+
+[[case]]
+id = "severity-nested-own-in-1-0"
+title = "In SHACL 1.0 a value conforms to a nested shape only if there is no result at all, whatever its severity"
+versions = ["1.0"]
+shape = "sh:node ex:Nested"
+shapes = "ex:Nested a sh:NodeShape ; sh:datatype xsd:integer ; sh:severity ex:Note ."
+component = "Node"
+right = ['1']
+wrong = ['"one"']
+follows = ["shacl:conformance-definition", "shacl:NodeConstraintComponent"]
+
+[[case]]
+id = "severity-nested-own-in-1-2"
+title = "In SHACL 1.2 a value conforms to a nested shape if no severity of its results counts"
+versions = ["1.2"]
+shape = "sh:node ex:Nested"
+shapes = "ex:Nested a sh:NodeShape ; sh:datatype xsd:integer ; sh:severity ex:Note ."
+component = "Node"
+right = ['1', '"one"']
+follows = ["shacl:conformance-definition", "shacl:NodeConstraintComponent"]
+
+[[case]]
+id = "severity-nested-information"
+title = "A value does not conform to a nested shape if a result has the severity sh:Info. The result here has its own severity"
+shape = "sh:node ex:Nested"
+shapes = "ex:Nested a sh:NodeShape ; sh:datatype xsd:integer ; sh:severity sh:Info ."
+component = "Node"
+right = ['1']
+wrong = ['"one"']
+follows = ["shacl:conformance-definition", "shacl:NodeConstraintComponent"]
+
+[[case]]
+id = "severity-not-own-in-1-0"
+title = "In SHACL 1.0 a result of any severity is enough for sh:not"
+versions = ["1.0"]
+shape = "sh:not ex:Nested"
+shapes = "ex:Nested a sh:NodeShape ; sh:datatype xsd:integer ; sh:severity ex:Note ."
+component = "Not"
+right = ['"one"']
+wrong = ['1']
+follows = ["shacl:conformance-definition", "shacl:NotConstraintComponent"]
+
+[[case]]
+id = "severity-not-own-in-1-2"
+title = "In SHACL 1.2 a value conforms to a nested shape if no severity of its results counts, and then sh:not refuses it"
+versions = ["1.2"]
+shape = "sh:not ex:Nested"
+shapes = "ex:Nested a sh:NodeShape ; sh:datatype xsd:integer ; sh:severity ex:Note ."
+component = "Not"
+wrong = ['1', '"one"']
+follows = ["shacl:conformance-definition", "shacl:NotConstraintComponent"]
+
+[[case]]
+id = "severity-condition-information"
+title = "A node does not meet a condition if a result has the severity sh:Info, so the shape asks nothing of it"
+versions = ["1.2"]
+shape = "sh:condition ex:Literal ; sh:datatype xsd:integer"
+shapes = "ex:Literal a sh:NodeShape ; sh:nodeKind sh:Literal ; sh:severity sh:Info ."
+component = "Datatype"
+right = ['1', '"one"']
+follows = ["shacl:condition", "shacl:conformance-definition"]
+
+[[case]]
+id = "severity-condition-own"
+title = "A node meets a condition if no severity of its results counts"
+versions = ["1.2"]
+shape = "sh:condition ex:Literal ; sh:datatype xsd:integer"
+shapes = "ex:Literal a sh:NodeShape ; sh:nodeKind sh:Literal ; sh:severity ex:Note ."
+component = "Datatype"
+right = ['1']
+wrong = ['"one"']
+follows = ["shacl:condition", "shacl:conformance-definition"]

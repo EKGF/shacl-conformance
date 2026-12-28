@@ -1,0 +1,9 @@
+# A rule can ask which facts were not there at the start.
+# https://www.w3.org/TR/shacl12-inference-rules/#SPARQLRule
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:a ex:next ex:b . ex:b ex:next ex:c .

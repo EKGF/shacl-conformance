@@ -338,3 +338,29 @@ flags = "iq"
 matches = ["a.b", "A.B"]
 others = ["acb", "ACB"]
 follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-other-blocks"
+title = "Other blocks of Unicode have names too, and \\P and brackets can use them"
+pattern = '^[\p{IsArrows}\p{IsLatin-1Supplement}]\P{IsHebrew}$'
+matches = ["\u2190a", "\u00E9\u2190"]
+others = ["aa", "\u2190\u05D0", "\u0100a"]
+follows = ["xsd:nt-IsBlock"]
+
+[[case]]
+id = "pattern-flag-i-and-a-range"
+title = "With i, a range takes each character whose small or capital letter is in it: also \u0131, \u017F and the Kelvin sign"
+pattern = '^[A-Z]$'
+flags = "i"
+matches = ["A", "z", "\u0131", "\u017F", "\u212A"]
+others = ["1", "\u00E9"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-m-and-an-empty-line"
+title = "With m, no line starts after a line end that is the last character"
+pattern = '^$'
+flags = "m"
+matches = ["", "\n", "a\n\nb", "a\n\n"]
+others = ["a", "a\n", "a\nb\n"]
+follows = ["xpath:flags"]

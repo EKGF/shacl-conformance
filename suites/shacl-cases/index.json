@@ -2,7 +2,7 @@
   "format": 1,
   "suite": {
     "id": "shacl-cases",
-    "title": "Small cases for SHACL: patterns, comparison of values, lists, severity, and the order of rules",
+    "title": "Small cases for SHACL: patterns, comparison of values, lists, severity, queries and rules",
     "source": "https://www.w3.org/TR/2017/REC-shacl-20170720/",
     "retrieved": null,
     "licence": "https://spdx.org/licenses/MIT",
@@ -1485,6 +1485,61 @@
       ]
     },
     {
+      "id": "pattern-flag-i-and-a-range",
+      "name": "pattern-flag-i-and-a-range",
+      "iri": null,
+      "title": "With i, a range takes each character whose small or capital letter is in it: also ı, ſ and the Kelvin sign",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/pattern-flag-i-and-a-range/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "6721a875e9fdc934bd82a29b20038ade8860642a12d5a882c0f0ba60320015de",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/pattern-flag-i-and-a-range/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d2f567d7e1bdd2b48cc29f4bd9c41d6d59b7477e243e6bfb95c5785492b5e5d7",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/pattern-flag-i-and-a-range/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a30f8392305662dd3973c0d4cc171b45d8bd19a8aefd2d3185d7a974e1e043eb",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "pattern-flag-i-and-a-range/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "pattern-flag-i-and-subtraction",
       "name": "pattern-flag-i-and-subtraction",
       "iri": null,
@@ -1578,6 +1633,61 @@
       "checks": [
         {
           "id": "pattern-flag-m/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "pattern-flag-m-and-an-empty-line",
+      "name": "pattern-flag-m-and-an-empty-line",
+      "iri": null,
+      "title": "With m, no line starts after a line end that is the last character",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/pattern-flag-m-and-an-empty-line/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "cd5d8cc6976b1cda166f6f184f774a868df565b8fc242290a1c40906b3e0b331",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/pattern-flag-m-and-an-empty-line/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "e432e199959b26707e2f3460637d6482a071b12134e3a74c8b6961d6aefe9c6b",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/pattern-flag-m-and-an-empty-line/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "e5db3c001bf9fa447c959f348cbc9bd196d9112b1f47545a1ccfe32b080c4416",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "pattern-flag-m-and-an-empty-line/violates",
           "kind": "violates",
           "data": "data",
           "shapes": "shapes",
@@ -2307,6 +2417,61 @@
       ]
     },
     {
+      "id": "pattern-other-blocks",
+      "name": "pattern-other-blocks",
+      "iri": null,
+      "title": "Other blocks of Unicode have names too, and \\P and brackets can use them",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/pattern-other-blocks/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "00421362667d5fdd9238e0f662d588ac747caef871cb0b42ca7f0ca54ee3eabd",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/pattern-other-blocks/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "95c9ccf53602067be57b63c1105821161f4ad2c50ab895200858e53ecf2c60fd",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/pattern-other-blocks/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "e829c6d18b657249e12ff94e763dcf6b37f65b7882aaf2b8f07f20a9467720c2",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "pattern-other-blocks/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "pattern-other-plain-characters",
       "name": "pattern-other-plain-characters",
       "iri": null,
@@ -2747,6 +2912,1166 @@
       ]
     },
     {
+      "id": "query-bind",
+      "name": "query-bind",
+      "iri": null,
+      "title": "$this has its value in a BIND behind a pattern",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-bind/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9dcd0a429b5833cac018fdfe4fc7f2206a220447f2bc0d16528b11c54e05e8dc",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-bind/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "461b7229f7e22118f6e2e0490b174fd654cf63c2f03ed121e211b5116a462c87",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-bind/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "445ac44a7be709c48ff8b79ce99aa953c815ab9b38804dc7a51d8b256b299fc2",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-bind/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-filter",
+      "name": "query-filter",
+      "iri": null,
+      "title": "$this has its value in a FILTER beside a pattern",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-filter/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2c097d3caf0fc96cb7eedbfb94eb1ede269f9ea8170cba36e1a87ac7dd36f79a",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-filter/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "022a3e3b8def20a1eb023382edc332a3509469e976c419e948fdea893f528699",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-filter/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "445ac44a7be709c48ff8b79ce99aa953c815ab9b38804dc7a51d8b256b299fc2",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-filter/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-filter-beside-a-path",
+      "name": "query-filter-beside-a-path",
+      "iri": null,
+      "title": "$this has its value in a FILTER beside a path that does not name it",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-filter-beside-a-path/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "426ae20eb85d7986874c0f81a755d31a5879d0b020196e7913d975042e9fcba7",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-filter-beside-a-path/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d466930c91b9c61276146dbe6145d1b582b93c08c7383d4ff4ac32a99e507aa6",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-filter-beside-a-path/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8ed658e46ad7d887414e02b51800ef5d4bce6c530598adeb48558d2fa0602545",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-filter-beside-a-path/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-filter-beside-another-pattern",
+      "name": "query-filter-beside-another-pattern",
+      "iri": null,
+      "title": "$this has its value in a FILTER, also if the pattern does not name it. Each solution is a result",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-filter-beside-another-pattern/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "c7cca38c22ba6ed32b3a0286bfc2ff74510ae34eed85ff667de2e7b8e943557b",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-filter-beside-another-pattern/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "38b69e8799ec8a6410d70329b6772650e88f27e46ef35b1421f22c9ffbcbf948",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-filter-beside-another-pattern/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "317a68f0eab156fba21b634a6760694f341ea757f578ecb652b056d25e5be328",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-filter-beside-another-pattern/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-filter-in-a-not-exists",
+      "name": "query-filter-in-a-not-exists",
+      "iri": null,
+      "title": "$this has its value in the FILTER of a NOT EXISTS whose pattern does not name it",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-filter-in-a-not-exists/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "dff6bfa908ebc7ce936107cdbd4c36ab1cab5ad939cfc41c0b5955d69d9049ec",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-filter-in-a-not-exists/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "6d02b01c43a0072c88ba3a47783f6ecfa05990105bca34fd6b443a3db08a1a07",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-filter-in-a-not-exists/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "6ac920b5d309fd09ffeb219a4bf4f128430b945c284dd2d52815f80ed81de9cd",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-filter-in-a-not-exists/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-filter-in-a-subquery",
+      "name": "query-filter-in-a-subquery",
+      "iri": null,
+      "title": "$this has its value beside a pattern in a subquery that does not return it",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-filter-in-a-subquery/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b168b3794f3d86dc0bff479a567b6464a41f1c814883f35c47c29f89b81cb187",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-filter-in-a-subquery/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1e27d5085f2d2f6564caec0d1542c1b71b87ecc6857ee0c2643d747fd8556d7b",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-filter-in-a-subquery/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "445ac44a7be709c48ff8b79ce99aa953c815ab9b38804dc7a51d8b256b299fc2",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-filter-in-a-subquery/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-filter-in-a-union",
+      "name": "query-filter-in-a-union",
+      "iri": null,
+      "title": "$this has its value in each branch of a UNION",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-filter-in-a-union/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "c1fa70b6f1ceabd0c9d3a801eeab0c49e720c5f9e66443443173d6837882986a",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-filter-in-a-union/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9ed1122febc60348b7aad0250c396545d3945b6c96ba0b0fd274796f668bb1a7",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-filter-in-a-union/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "ca1c5f2cd6d5f63bc816e87156c640b6cc095aabddc3e84407710b9c9fe50737",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-filter-in-a-union/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-filter-in-an-exists",
+      "name": "query-filter-in-an-exists",
+      "iri": null,
+      "title": "$this has its value in the FILTER of an EXISTS: is it the only one with this value?",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-filter-in-an-exists/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9f10b971a20df10f44b8b46ddb3605e488729412a399469075716fe5393eacb9",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-filter-in-an-exists/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "e71f804efbf97b151be20f09aafdee7fea9590d37f18f689c11a997fd9ea29fa",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-filter-in-an-exists/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "ca1c5f2cd6d5f63bc816e87156c640b6cc095aabddc3e84407710b9c9fe50737",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-filter-in-an-exists/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-filter-in-an-optional",
+      "name": "query-filter-in-an-optional",
+      "iri": null,
+      "title": "$this has its value in the FILTER of an OPTIONAL",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-filter-in-an-optional/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8cc5964dd6a0e5ba50277a0fa79d1666ed0cb8f8fdf185393b8c157c7d8461ba",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-filter-in-an-optional/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "137132e6f8ec821e1a96dbff965c4246d86ffd98cb0b39029f6c3b35751697d8",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-filter-in-an-optional/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a209a022146c0d861381221438b93ccd840825f9167fa9b16d7d66931f1c6224",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-filter-in-an-optional/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-group",
+      "name": "query-group",
+      "iri": null,
+      "title": "A query can count the values of $this",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-group/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "dde5a53bbcb06e5352403972f53c6ee93d23cce2a97d1696331be3733571ecf8",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-group/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "af2a14c0711401e33f3b006dd39d6104f7733992c6e3a996d11ea8504c9d4cdf",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-group/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0612581e41a4cf11d52327f78120a69cc6f01e6c2097a85ee57409c7367c0d73",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-group/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-parameter-in-a-bind",
+      "name": "query-parameter-in-a-bind",
+      "iri": null,
+      "title": "A parameter has its value in a BIND behind a pattern",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-parameter-in-a-bind/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "c0c4d8bc4d1c7e01a18772ae9cfec0c91d2a6353ce737dac804a9b0bbdd2fd53",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-parameter-in-a-bind/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1a129251c2f846b30f3d9a2e3154351a17f0068c88d0f310bc172f769d6bdde8",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-parameter-in-a-bind/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1dd53a34c6d6dfb390382f9508762199fd373f8f6a7e242aee699691ea7f020a",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-parameter-in-a-bind/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-parameter-in-a-filter",
+      "name": "query-parameter-in-a-filter",
+      "iri": null,
+      "title": "A parameter has its value in a FILTER beside a pattern that does not name it",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-parameter-in-a-filter/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "88d87a9dd9efb2298c549410b129afc75acccf0fbe86ca29b2588278659ce156",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-parameter-in-a-filter/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9afa975d938af3ffc705ba9fa6af7aa19d3e2fefbfa863dffdf1034e1627bb1a",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-parameter-in-a-filter/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1dd53a34c6d6dfb390382f9508762199fd373f8f6a7e242aee699691ea7f020a",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-parameter-in-a-filter/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-parameter-in-a-having",
+      "name": "query-parameter-in-a-having",
+      "iri": null,
+      "title": "A parameter has its value in a HAVING, if the group has a solution. It is a sample of that group",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-parameter-in-a-having/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "74c1f1c32f211466c940b675ebdede8b072708811ef1ca55e253518f741e3913",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-parameter-in-a-having/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "467dcd6be1a3770804e85aab2a762760b832ff8de36962d09a359a7e93a677e3",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-parameter-in-a-having/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1dd53a34c6d6dfb390382f9508762199fd373f8f6a7e242aee699691ea7f020a",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-parameter-in-a-having/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-parameter-in-a-not-exists",
+      "name": "query-parameter-in-a-not-exists",
+      "iri": null,
+      "title": "A parameter has its value in the FILTER of a NOT EXISTS",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-parameter-in-a-not-exists/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b45f52e955f53426325fefb4e9ff03f48b1b61010ea999de14a15ca273320c3e",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-parameter-in-a-not-exists/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a297c3d9a95b9efa96a3cdbd14a04e16117bb55a016a2ce70e1856cb10c2f66d",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-parameter-in-a-not-exists/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "f436491f57034edd0e10d621731f8eba433b75f5bffc6751cde51caf27616a25",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-parameter-in-a-not-exists/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-parameter-in-an-ask",
+      "name": "query-parameter-in-an-ask",
+      "iri": null,
+      "title": "In an ASK, $value and the parameter have their values beside a pattern that names neither",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-parameter-in-an-ask/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d3cf22940efc723a87598f8648dc1a91a4356277b1933f4924b382bd2befb5be",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-parameter-in-an-ask/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "201c66a3af327c4d559a0c4ee9c24db46ebb11fa7ceeaadfa1dfc7dfbdd588d0",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-parameter-in-an-ask/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "7ec9c62dd1164b21d64c75a9128cdaed4dc67c66d648a5df58dfba17c5f61cdd",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-parameter-in-an-ask/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "query-pattern-from-the-data",
+      "name": "query-pattern-from-the-data",
+      "iri": null,
+      "title": "A text that is no pattern gives an error in REGEX, and COALESCE goes on after it",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-pattern-from-the-data/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "805c98d1d645972824486d9f5e226d1dee031c2b3a910c4c7487462e4857019d",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-pattern-from-the-data/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "89c84d0d49df3765d71418883b21a3f9eb8cc00c14fce7633c42de7bce5f86b2",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-pattern-from-the-data/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "7bc27f39c88d2d098ecd12e66f21b726ca69b89ef3bd21d6df36108fe5fc63e2",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-pattern-from-the-data/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-base-graph-beside-a-pattern",
+      "name": "rule-base-graph-beside-a-pattern",
+      "iri": null,
+      "title": "Only the part in GRAPH <urn:graph:base> leaves out what rules added",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-base-graph-beside-a-pattern/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "30a433cfc8446460a7666a34edb4c6b52db1e2bac5631030de892a68fb4d1a27",
+          "derived_from": null
+        },
+        {
+          "name": "rules",
+          "path": "cases/rule-base-graph-beside-a-pattern/rules.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "cea2e05aba1fe17d40add84840cc54fca6177eb6ff62335a3d52e1cdefe09c95",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-base-graph-beside-a-pattern/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "3ac3c1460265e4d56da2859e2bc9f6a1d08fdc7b3c586e36f3381f8dce80e486",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-base-graph-beside-a-pattern/derive",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules",
+          "facts": "facts",
+          "profiles": [
+            "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-base-graph-in-a-minus",
+      "name": "rule-base-graph-in-a-minus",
+      "iri": null,
+      "title": "A rule without a shape can take away the facts that were there at the start",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-base-graph-in-a-minus/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "cdc10bf9ae0fc88b8ebd3843dd884039c23502da4c7bc5bf7ec2c5222f0f41b4",
+          "derived_from": null
+        },
+        {
+          "name": "rules",
+          "path": "cases/rule-base-graph-in-a-minus/rules.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "c785e5c14a74fb78b515bd23b949759e388590b48bcbcb751e260e2a9f78c298",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-base-graph-in-a-minus/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0847c3ad68faa00689006c0dd7db4f8ef30d43a4db563a691976690decd69ddf",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-base-graph-in-a-minus/derive",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules",
+          "facts": "facts",
+          "profiles": [
+            "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-base-graph-in-a-not-exists",
+      "name": "rule-base-graph-in-a-not-exists",
+      "iri": null,
+      "title": "A rule can ask which facts were not there at the start",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-base-graph-in-a-not-exists/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "6b21ac8781b02cfffd794c763d9c9924194801100a3955d3cf22b729241ed644",
+          "derived_from": null
+        },
+        {
+          "name": "rules",
+          "path": "cases/rule-base-graph-in-a-not-exists/rules.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "66bffb6f7ad118f352662ac16b70dcb0c8ed634cd81dbd05914b128c43ba7e43",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-base-graph-in-a-not-exists/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0847c3ad68faa00689006c0dd7db4f8ef30d43a4db563a691976690decd69ddf",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-base-graph-in-a-not-exists/derive",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules",
+          "facts": "facts",
+          "profiles": [
+            "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-blank-node-of-a-text",
+      "name": "rule-blank-node-of-a-text",
+      "iri": null,
+      "title": "BNODE with the same text is the same blank node within one solution, and another one in the next solution",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-blank-node-of-a-text/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "61a06e546b0008532c466685045596135ef63fd89a1e9c082c3f43913208571d",
+          "derived_from": null
+        },
+        {
+          "name": "rules",
+          "path": "cases/rule-blank-node-of-a-text/rules.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5ef949298ff5e6a814d8a6f36dd73652e606c913a8c6c362542773647f9bf127",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-blank-node-of-a-text/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "fdea58bc22499d0a99efc9dd686f19f85d59adbd2b84d8707a82da4db2eedc99",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-blank-node-of-a-text/derive",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules",
+          "facts": "facts",
+          "profiles": [
+            "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-condition-and-severity",
+      "name": "rule-condition-and-severity",
+      "iri": null,
+      "title": "A node that breaks a condition with sh:Info does not meet it. With a severity of your own it does",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-condition-and-severity/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5970f9fdce6d78151d0811203836c90850881aa07a6a3aa1ad044b43b5a30e52",
+          "derived_from": null
+        },
+        {
+          "name": "rules",
+          "path": "cases/rule-condition-and-severity/rules.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "fba71e3942d6a58b5a168a960af61e2c0c9f91d4c397a7235c0f03c16ae8359d",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-condition-and-severity/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "f97a2cb59c90a5a729dcebce7a1c933c221ab6330adbec3c67e50b748cc17657",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-condition-and-severity/derive",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules",
+          "facts": "facts",
+          "profiles": [
+            "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "rule-deactivated",
       "name": "rule-deactivated",
       "iri": null,
@@ -2785,6 +4110,112 @@
       "checks": [
         {
           "id": "rule-deactivated/derive",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules",
+          "facts": "facts",
+          "profiles": [
+            "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-filter-with-this",
+      "name": "rule-filter-with-this",
+      "iri": null,
+      "title": "In a rule, $this has its value in a FILTER beside a pattern that does not name it",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-filter-with-this/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "eee8281b28e3a729610392156a45a4fea548cac3fba93a31a75c1ee44802f135",
+          "derived_from": null
+        },
+        {
+          "name": "rules",
+          "path": "cases/rule-filter-with-this/rules.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "be1899dd444c661d9026e9c0bdd87561e47dc067be57110d1833a95a41fb107c",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-filter-with-this/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d74ee81ac0a908d41df2fcf8946fc57e550de4da01c5c6d57899e6eab1d6ca13",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-filter-with-this/derive",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules",
+          "facts": "facts",
+          "profiles": [
+            "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-hashes",
+      "name": "rule-hashes",
+      "iri": null,
+      "title": "The hashes of abc and of the empty text, in small letters",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-hashes/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "84d05e503d36618cd7ff981886fb70cb612a3c34474f3318e6a08125ffdd5019",
+          "derived_from": null
+        },
+        {
+          "name": "rules",
+          "path": "cases/rule-hashes/rules.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d603ef7efe79f050e9bbdeb964050365c43ff911ef0cf8e3d5a0b37228af5869",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-hashes/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8040be9c8205484c190662a1e295c99b8b9ac1a934148ced168b0fdd226d205b",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-hashes/derive",
           "kind": "derive",
           "data": "data",
           "rules": "rules",
@@ -3103,6 +4534,59 @@
       "checks": [
         {
           "id": "rule-new-focus-nodes/derive",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules",
+          "facts": "facts",
+          "profiles": [
+            "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-now-is-one-time",
+      "name": "rule-now-is-one-time",
+      "iri": null,
+      "title": "NOW() is the same in all rules, also in another layer. The time itself is a temporary fact",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-now-is-one-time/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "28d99ab51bea073a44f5cb97e6d5d1dfb013117e0ae0f42aa635340bbc4ac9fa",
+          "derived_from": null
+        },
+        {
+          "name": "rules",
+          "path": "cases/rule-now-is-one-time/rules.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "292431fcbdfc6dca99d0f2a2c63834c85d1bbc9b737359cad773059a83be6391",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-now-is-one-time/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "c6c895a71697b6ada5c68db881fbaa226f884def73f9639a118c5187a6256817",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-now-is-one-time/derive",
           "kind": "derive",
           "data": "data",
           "rules": "rules",
@@ -3754,6 +5238,491 @@
       ]
     },
     {
+      "id": "rule-replace-with-groups",
+      "name": "rule-replace-with-groups",
+      "iri": null,
+      "title": "In a replacement, $0 is the whole match, $01 is group 1, $12 is group 1 and a 2 if there are not 12 groups, and $5 is empty",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-replace-with-groups/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "e8b858e3a33fa65c22c52ff4be7ba9f7be59ec2b53f2597002c9b4602c2d5408",
+          "derived_from": null
+        },
+        {
+          "name": "rules",
+          "path": "cases/rule-replace-with-groups/rules.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "089561340bd15ee88cfeee015bf8c75c91cb3a47952c0e02ed55ada6f4ca5877",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-replace-with-groups/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "93f37c8d469e850a7e15864045da7bc3acd9a5f2f750b3f1e62755ee7f79dd00",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-replace-with-groups/derive",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules",
+          "facts": "facts",
+          "profiles": [
+            "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-template-with-a-filter",
+      "name": "rule-template-with-a-filter",
+      "iri": null,
+      "title": "The parameter of a template has its value in a FILTER, also in a NOT EXISTS, and each rule has its own",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-template-with-a-filter/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8aa31a063c336db28e7fb5863d2efdaf39ee45aa9727425bc7000e991b3d5fdd",
+          "derived_from": null
+        },
+        {
+          "name": "rules",
+          "path": "cases/rule-template-with-a-filter/rules.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a1989f27893ad473e1e8fdde61fe755bfec210342de69e430733f6e8898df7d1",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-template-with-a-filter/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8cd1ce6ed1bd2e8907bc10dd54d196a3892907406f389afbc93ec0b75fa285d9",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-template-with-a-filter/derive",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules",
+          "facts": "facts",
+          "profiles": [
+            "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "severity-condition-information",
+      "name": "severity-condition-information",
+      "iri": null,
+      "title": "A node does not meet a condition if a result has the severity sh:Info, so the shape asks nothing of it",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/severity-condition-information/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "fe3b95a95b255eb581dc65fe1eb98b7d584e7a8d63b6d3c564340e0846908213",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/severity-condition-information/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "697c5bfeb6bc0cd4f1a0c0bc338f369cf9c3b84b486af77c75ab11671f3ab543",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/severity-condition-information/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "dd26095fa2f0d6f4e92b791517c4fee0af632285cf5881db7df15592191f83c2",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "severity-condition-information/conforms",
+          "kind": "conforms",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "severity-condition-own",
+      "name": "severity-condition-own",
+      "iri": null,
+      "title": "A node meets a condition if no severity of its results counts",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/severity-condition-own/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "3ee05fb1d4b4e9e7f15a4b29aa64a26754dd8a6ce0d43a3df7cb4794f1f59789",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/severity-condition-own/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "28134ca06694d09ea2d2d7e68c20bcdd2d86897ab9cb6685df2b5640d02e4582",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/severity-condition-own/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5e4d82a005d03fbfd7e59bfbb72d301159c4f13a53c0dacb992569fb3c62839f",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "severity-condition-own/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "severity-nested-information",
+      "name": "severity-nested-information",
+      "iri": null,
+      "title": "A value does not conform to a nested shape if a result has the severity sh:Info. The result here has its own severity",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/severity-nested-information/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4f2d79a16e0106c9fc2e00c268b356632297cc30be1b404cdccf1f5fdd7c7b2e",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/severity-nested-information/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8d3ee6c737df765eafe086e6c42e269db751fa58341784dd67c4c9349cc638c2",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/severity-nested-information/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "53d9fef30a5fc1f96e737b435fc8d82440b306869f2d698a139eed57005fbb85",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "severity-nested-information/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "severity-nested-own-in-1-0",
+      "name": "severity-nested-own-in-1-0",
+      "iri": null,
+      "title": "In SHACL 1.0 a value conforms to a nested shape only if there is no result at all, whatever its severity",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/severity-nested-own-in-1-0/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d3643cbf1c506c6b16352073ece27cd8fa0e032a5a6b7046e1772f17f6dfd95f",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/severity-nested-own-in-1-0/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "f4aeb5e47ff9fd39cfc3b19ccd525ccea0eff9fabc7421b641ff410fcb287b2d",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/severity-nested-own-in-1-0/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "53d9fef30a5fc1f96e737b435fc8d82440b306869f2d698a139eed57005fbb85",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "severity-nested-own-in-1-0/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "severity-nested-own-in-1-2",
+      "name": "severity-nested-own-in-1-2",
+      "iri": null,
+      "title": "In SHACL 1.2 a value conforms to a nested shape if no severity of its results counts",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/severity-nested-own-in-1-2/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "18e702642faac4af331a9dee380980e10b7251716f5a2afb97d12c61bf4cc83f",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/severity-nested-own-in-1-2/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "81da64326caa1dc10e50865405b7f0993ab5fd226228afa50e56eedb3b73d288",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/severity-nested-own-in-1-2/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "dd26095fa2f0d6f4e92b791517c4fee0af632285cf5881db7df15592191f83c2",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "severity-nested-own-in-1-2/conforms",
+          "kind": "conforms",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "severity-not-own-in-1-0",
+      "name": "severity-not-own-in-1-0",
+      "iri": null,
+      "title": "In SHACL 1.0 a result of any severity is enough for sh:not",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/severity-not-own-in-1-0/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "24ccc33c1539216061a69eeae6f85588181c12d626c8b50503bc5f5177f59752",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/severity-not-own-in-1-0/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "6aeb5a329c3a3b2d936f268005dea48cf757a633d56e7759e13a85e9925b00be",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/severity-not-own-in-1-0/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d2fdb460034671290feff6fcdc47c8ea2cd459c817fe2c2ba17581c8c61ec35f",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "severity-not-own-in-1-0/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "severity-not-own-in-1-2",
+      "name": "severity-not-own-in-1-2",
+      "iri": null,
+      "title": "In SHACL 1.2 a value conforms to a nested shape if no severity of its results counts, and then sh:not refuses it",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/severity-not-own-in-1-2/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "e37c70ea59793a6467d042840692c14dc99f6266cbbc193d188b290bfd83b044",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/severity-not-own-in-1-2/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "73e21ab42a823630cbb122038323c5264c7329d3b299f1cf4a3b00f93d477751",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/severity-not-own-in-1-2/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "369670c069727fe2d8adb3a781af8b8a70f7127b6649604638468e3852ae65ea",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "severity-not-own-in-1-2/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "severity-own-in-1-0",
       "name": "severity-own-in-1-0",
       "iri": null,
@@ -3852,6 +5821,334 @@
           "disallowed_severities": null,
           "report": "report",
           "profiles": [
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "shape-only-named-by-a-condition",
+      "name": "shape-only-named-by-a-condition",
+      "iri": null,
+      "title": "Each node meets a condition about which nothing is said",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/shape-only-named-by-a-condition/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "f4b4a3b0011230a0e8c80868b1c8de0a2e46deddfaeb3edcabd4a328fa3578d9",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/shape-only-named-by-a-condition/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "519d36a92fe6b44898b96180113070fe3b0f90c2b4d95b28a95f446e2d7e63ca",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/shape-only-named-by-a-condition/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5e4d82a005d03fbfd7e59bfbb72d301159c4f13a53c0dacb992569fb3c62839f",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "shape-only-named-by-a-condition/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "shape-only-named-by-a-target",
+      "name": "shape-only-named-by-a-target",
+      "iri": null,
+      "title": "sh:targetWhere takes each node of the data, if nothing is said about its shape",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/shape-only-named-by-a-target/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "90886790a73213e7781bbf09a8a4c3eac34414dd776f128ec04d86432684afeb",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/shape-only-named-by-a-target/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "41934e8dfd77cc03d0ed5eab591ddcecb148d7af0f7712b8b4ebaacc7139c9c2",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/shape-only-named-by-a-target/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5e4d82a005d03fbfd7e59bfbb72d301159c4f13a53c0dacb992569fb3c62839f",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "shape-only-named-by-a-target/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "shape-only-named-by-node",
+      "name": "shape-only-named-by-node",
+      "iri": null,
+      "title": "Each value conforms to a shape about which nothing is said",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/shape-only-named-by-node/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a6d0e08bd7d4c7719addb526f20e7e3ef7c748f3bda892adaf51e895067438c3",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/shape-only-named-by-node/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "064470419bb5bf4441918d709fe42c1a1bd314bccb06bd6b7c421aa47f1dbf8c",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/shape-only-named-by-node/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "dd26095fa2f0d6f4e92b791517c4fee0af632285cf5881db7df15592191f83c2",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "shape-only-named-by-node/conforms",
+          "kind": "conforms",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "shape-only-named-by-not",
+      "name": "shape-only-named-by-not",
+      "iri": null,
+      "title": "No value passes sh:not of a shape about which nothing is said",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/shape-only-named-by-not/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2c2b4efe7d6e2afa340aea47aa204ef1f54c99c94536558aff5e9e388c187d66",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/shape-only-named-by-not/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "3d01bf51b6776d2522dc9a9f4f289ba1b3a4df94e5fb6c005fd39c88b491063c",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/shape-only-named-by-not/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "82d2930ac41cd1fc24e7d6bc4d131101c4e144748ae3be6819272a31d5323001",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "shape-only-named-by-not/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "shape-only-named-by-or",
+      "name": "shape-only-named-by-or",
+      "iri": null,
+      "title": "Each value passes sh:or if nothing is said about one of its shapes",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/shape-only-named-by-or/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "f048214f482281a62b65b9e1a13bacbae8e0104b8c5dff4381400bdb624eabfa",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/shape-only-named-by-or/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8e659e1996b5b67df5bce97fb977512924e970b2e0260c419ffe898747ef2fe0",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/shape-only-named-by-or/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "dd26095fa2f0d6f4e92b791517c4fee0af632285cf5881db7df15592191f83c2",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "shape-only-named-by-or/conforms",
+          "kind": "conforms",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "shape-only-named-by-xone",
+      "name": "shape-only-named-by-xone",
+      "iri": null,
+      "title": "A value conforms to the shape about which nothing is said, so it may not conform to the other shape of sh:xone",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/shape-only-named-by-xone/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "131deb316eb572a4a0c4d0106d2d8585163f43ce2e7c9fa9e6d6e76ab7299899",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/shape-only-named-by-xone/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "075770e10edcd370c040239affe2fa4b309f07d7149f007e878f6baeb36eab12",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/shape-only-named-by-xone/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9d03bcedbbc16c522e7398afa65b44bda665ec2b7d686f081392be5c49ee3559",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "shape-only-named-by-xone/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
             "shacl12-core"
           ],
           "semantics": [],

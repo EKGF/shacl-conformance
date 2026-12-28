@@ -1,0 +1,16 @@
+# With i, a range takes each character whose small or capital letter is in it: also ı, ſ and the Kelvin sign.
+# https://www.w3.org/TR/2010/REC-xpath-functions-20101214/#flags
+# https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#flags
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:right-1 ex:value "A" .
+ex:right-2 ex:value "z" .
+ex:right-3 ex:value "ı" .
+ex:right-4 ex:value "ſ" .
+ex:right-5 ex:value "K" .
+ex:wrong-1 ex:value "1" .
+ex:wrong-2 ex:value "é" .

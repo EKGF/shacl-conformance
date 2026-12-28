@@ -1,0 +1,11 @@
+# In SHACL 1.2 a value conforms to a nested shape if no severity of its results counts, and then sh:not refuses it.
+# https://www.w3.org/TR/shacl12-core/#conformance-definition
+# https://www.w3.org/TR/shacl12-core/#NotConstraintComponent
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:wrong-1 ex:value 1 .
+ex:wrong-2 ex:value "one" .

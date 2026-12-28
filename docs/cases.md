@@ -7,20 +7,23 @@ description: What the suite shacl-cases asks, where its answers come from, and h
 
 # Our own cases
 
-The suite `shacl-cases` has 101 small cases. Each asks about one sentence of a standard that the tests of the W3C leave out or only touch.
+The suite `shacl-cases` has 143 small cases. Each asks about one sentence of a standard that the tests of the W3C leave out or only touch.
 Products get these wrong easily, because the language or library that they are written in does something else.
 
 | Name starts with | Cases | What it asks |
 | --- | --- | --- |
-| `pattern-` | 40 | Which texts match? SHACL uses the patterns of XPath, and not those of a programming language |
+| `pattern-` | 43 | Which texts match? SHACL uses the patterns of XPath, and not those of a programming language |
 | `value-` | 30 | Which value is less than another, which literal has a datatype, and how long is a text? |
 | `list-` | 10 | Lists of 2,500 members, and twelve values that are no list |
-| `severity-` | 2 | Does the data conform if the only result has a severity of its own, such as `ex:Note`? |
-| `rule-` | 19 | In which order do rules run? |
+| `severity-` | 9 | Does the data conform, and does a value conform to a nested shape, if the only result has the severity `sh:Info` or one of its own, such as `ex:Note`? |
+| `shape-` | 6 | What does a shape ask about which nothing is said, such as `ex:Nobody` in `sh:node ex:Nobody`? |
+| `query-` | 16 | Where in a query do `$this`, `$value` and parameters have their values? |
+| `rule-` | 29 | In which order do rules run, and what do their queries see? |
 
 The cases for `sh:minListLength` and the other constraints on lists, and those for rules, are only for SHACL 1.2. Four cases for patterns are
-too, because the standards changed. The two cases for severity have the same data and shapes, one for each version: 1.0 counts every
-result, and 1.2 only `sh:Violation`, `sh:Warning` and `sh:Info`. One case has a long list in `sh:in`, for both versions. The others are for 1.0 and 1.2.
+too, because the standards changed. Three pairs of cases for severity have the same data and shapes, one for each version: 1.0 counts every
+result, and 1.2 only `sh:Violation`, `sh:Warning` and `sh:Info`. Cases with `sh:condition` or `sh:targetWhere` are only for 1.2. So is the
+query with a `SELECT` inside, because 1.0 asks that such a `SELECT` returns `$this`. The others are for 1.0 and 1.2.
 
 ## Some examples
 
@@ -29,6 +32,9 @@ result, and 1.2 only `sh:Violation`, `sh:Warning` and `sh:Info`. One case has a 
 - `\w` includes `+` and `€`, and does not include `_`.
 - `1`, `01` and `1.0` are three values for `sh:maxCount`, because it counts terms. For `sh:minInclusive` they are equal.
 - `sh:minLength 0` refuses a blank node.
+- With the flag `i`, `[A-Z]` also matches `ı`, `ſ` and the Kelvin sign.
+- `{ ?a ex:value ?number . FILTER (?a = $this) }` finds something, although the pattern does not name `$this`.
+- Each node conforms to `ex:Nobody` if nothing is said about it, so `sh:not ex:Nobody` refuses every value.
 - The rule with `sh:order 9007199254740992` runs before the one with `9007199254740993`. If a product reads both as doubles, they are the same.
 
 ## Where the answers come from
@@ -50,10 +56,13 @@ The first is for SHACL 1.0 and the second for 1.2. If a standard leaves a choice
   [SHACL 1.2](https://www.w3.org/TR/shacl12-core/#ill-formed-shape-graphs) says the same. So report a failure, but no case asks for it.
 - Is a moment without a time zone before one that has it? That depends on the time zone of the product.
 
+- Does `$this` have a value in a group without a pattern, such as `{ VALUES ?x { 1 } FILTER (BOUND($this)) }`? The standard joins the
+  value to each [pattern](https://www.w3.org/TR/shacl12-sparql/#pre-binding), and here is none.
+
 SPARQL lets a product compare more than its own table of operators does. The cases assume that table, without additions.
 
 ## Are they right?
 
 `scripts/check_cases.py` finds each answer a second time, with a small validator, a reader of patterns and a rules engine that are written from the
-standards. They know nothing of the answers in the suite. Both agree on all 101 cases. If one says the opposite about one value, they don't: that was tried
+standards. They know nothing of the answers in the suite. Both agree on all 143 cases. If one says the opposite about one value, they don't: that was tried
 for each value.

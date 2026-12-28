@@ -1,0 +1,6 @@
+<http://example.org/a> <http://example.org/again> _:c14n1 .
+<http://example.org/a> <http://example.org/one> _:c14n1 .
+<http://example.org/a> <http://example.org/two> _:c14n0 .
+<http://example.org/b> <http://example.org/again> _:c14n3 .
+<http://example.org/b> <http://example.org/one> _:c14n3 .
+<http://example.org/b> <http://example.org/two> _:c14n2 .

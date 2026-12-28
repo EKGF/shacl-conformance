@@ -1,0 +1,15 @@
+# $this has its value in the FILTER of an EXISTS: is it the only one with this value?.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#pre-binding
+# https://www.w3.org/TR/shacl12-sparql/#pre-binding
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Shape a sh:NodeShape ;
+    sh:targetNode ex:a , ex:b , ex:c ;
+    sh:sparql ex:Query .
+
+ex:Query a sh:SPARQLConstraint ;
+    sh:select "SELECT $this WHERE { $this <http://example.org/value> ?number . FILTER EXISTS { ?other <http://example.org/value> ?number . FILTER (?other != $this) } }" .

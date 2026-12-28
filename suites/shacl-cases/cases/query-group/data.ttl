@@ -1,0 +1,12 @@
+# A query can count the values of $this.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#pre-binding
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#sparqlHavingClause
+# https://www.w3.org/TR/shacl12-sparql/#pre-binding
+# https://www.w3.org/TR/sparql12-query/#sparqlHavingClause
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:a ex:value 1 , 2 . ex:b ex:value 1 .

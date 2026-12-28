@@ -11,6 +11,7 @@ The sources say which values are right, and which sections say so. `scripts/chec
 """
 from __future__ import annotations
 
+import re
 import sys
 import tomllib
 
@@ -27,6 +28,8 @@ VERSIONS = ('1.0', '1.2')
 # The short names in `follows`, with the page for each version of SHACL.
 PAGES = {
     'shacl': ('https://www.w3.org/TR/2017/REC-shacl-20170720/', 'https://www.w3.org/TR/shacl12-core/'),
+    # The queries in constraints. For 1.0 they are in the same document.
+    'queries': ('https://www.w3.org/TR/2017/REC-shacl-20170720/', 'https://www.w3.org/TR/shacl12-sparql/'),
     'rules': (None, 'https://www.w3.org/TR/shacl12-inference-rules/'),
     'sparql': ('https://www.w3.org/TR/2013/REC-sparql11-query-20130321/', 'https://www.w3.org/TR/sparql12-query/'),
     'xpath': ('https://www.w3.org/TR/2010/REC-xpath-functions-20101214/', 'https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/'),
@@ -34,7 +37,7 @@ PAGES = {
     'xsd': ('https://www.w3.org/TR/2004/REC-xmlschema-2-20041028/',) * 2,
 }
 SUITE = {
-    'id': 'shacl-cases', 'title': 'Small cases for SHACL: patterns, comparison of values, lists, severity, and the order of rules',
+    'id': 'shacl-cases', 'title': 'Small cases for SHACL: patterns, comparison of values, lists, severity, queries and rules',
     'source': 'https://www.w3.org/TR/2017/REC-shacl-20170720/', 'retrieved': None,
     'licence': 'https://spdx.org/licenses/MIT', 'archive': None,
 }
@@ -42,6 +45,15 @@ MARK = """ex:{name} a sh:SPARQLRule ;{schedule} sh:construct \"\"\"
 CONSTRUCT {{ ?log <http://example.org/mark> <http://example.org/{name}> }}
 WHERE {{ ?log a <http://example.org/Log> . FILTER NOT EXISTS {{ ?log <http://example.org/mark> ?mark }} }}
 \"\"\" .
+"""
+
+
+COMPONENT = """ex:LimitComponent a sh:ConstraintComponent ;
+    sh:parameter [ sh:path ex:limit ] ;
+    sh:{property} ex:Query .
+
+ex:Query a sh:SPARQL{kind}Validator ;
+    sh:{word} {text} .
 """
 
 
@@ -86,6 +98,21 @@ class Case:
         about = ''.join(f'# {address}\n' for address in self.sections())
         return f'# {self.title}.\n{about}{HEAD}\n{turtle}'.encode()
 
+    def report(self, results: list[str], conforms: bool) -> bytes:
+        """The report, and the input too if the report has a blank node of it. A result is its properties in Turtle."""
+        facts = facts_of((f'{HEAD}_:report a sh:ValidationReport ; sh:conforms {str(conforms).lower()} .\n' + ''.join(
+            f'_:report sh:result [ a sh:ValidationResult ; {result} ] .\n' for result in results)).encode())
+        if any('_:' in result for result in results):
+            for name in ('data', 'shapes'):
+                facts += facts_of(self.contents[name], ox.NamedNode(f'urn:conformance:{name}'))
+        return canonical(facts)
+
+    def validated(self, files: suite_files.Files, results: list[str], conforms: bool, profiles: dict[str, list[str]]) -> dict:
+        self.contents['report'] = self.report(results, conforms)
+        fields = {'data': 'data', 'shapes': 'shapes', 'disallowed_severities': None, 'report': 'report'}
+        return self.record(files, 'conforms' if conforms else 'violates', fields,
+                           [profile for version in self.versions for profile in profiles[version]])
+
     def record(self, files: suite_files.Files, kind: str, fields: dict, profiles: list[str]) -> dict:
         if self.entry:
             raise ValueError(f'{self.id}: unknown fields: {", ".join(self.entry)}')
@@ -119,9 +146,11 @@ class Values(Case):
         self.focus = {f'ex:{word}-{place}': value for word, values in (('right', self.right), ('wrong', self.wrong))
                       for place, value in enumerate(values, 1)}
         self.data = ''.join(f'{node} ex:value {value} .\n' for node, value in self.focus.items()) + more
-        self.shapes = (f'ex:Shape a sh:NodeShape ;\n    sh:targetSubjectsOf ex:value ;\n    sh:property ex:ValueShape .\n\n'
+        target = entry.pop('target', 'sh:targetSubjectsOf ex:value')
+        self.shapes = (f'ex:Shape a sh:NodeShape ;\n    {target} ;\n    sh:property ex:ValueShape .\n\n'
                        f'ex:ValueShape a sh:PropertyShape ;\n    sh:path {self.path} ;\n    {self.shape} .\n'
-                       + ''.join(cells(*found) for found in entry.pop('shape_lists', {}).items()))
+                       + ''.join(cells(*found) for found in entry.pop('shape_lists', {}).items())
+                       + ''.join(f'\n{more}\n' for more in entry.pop('shapes', '').splitlines()))
 
     def read_pattern(self) -> None:
         def text(value: str) -> str:
@@ -131,28 +160,37 @@ class Values(Case):
                        'wrong': [text(value) for value in self.entry.pop('others', [])],
                        'shape': f'sh:pattern {text(self.entry.pop("pattern"))}' + (f' ; sh:flags {text(flags)}' if flags else '')}
 
-    def report(self) -> bytes:
-        """The report, and the input too if the report has a blank node of it."""
-        path = f'sh:resultPath {self.path} ; '
-        text = f'_:report a sh:ValidationReport ; sh:conforms {str(self.conforms).lower()} .\n'
-        for node, value in self.focus.items():
-            if node.startswith('ex:wrong-'):
-                text += (f'_:report sh:result [ a sh:ValidationResult ; sh:focusNode {node} ; {path}'
-                         + (f'sh:value {value} ; ' if self.has_value else '')
-                         + f'sh:resultSeverity {self.severity} ; sh:sourceShape ex:ValueShape ; '
-                           f'sh:sourceConstraintComponent sh:{self.component}ConstraintComponent ] .\n')
-        facts = facts_of((HEAD + text).encode())
-        if any(value.startswith('_:') for value in self.wrong):
-            for name in ('data', 'shapes'):
-                facts += facts_of(self.contents[name], ox.NamedNode(f'urn:conformance:{name}'))
-        return canonical(facts)
+    def written(self, files: suite_files.Files) -> dict:
+        self.contents = {'data': self.with_head(self.data), 'shapes': self.with_head(self.shapes)}
+        results = [f'sh:focusNode {node} ; sh:resultPath {self.path} ; ' + (f'sh:value {value} ; ' if self.has_value else '')
+                   + f'sh:resultSeverity {self.severity} ; sh:sourceShape ex:ValueShape ; '
+                     f'sh:sourceConstraintComponent sh:{self.component}ConstraintComponent'
+                   for node, value in self.focus.items() if node.startswith('ex:wrong-')]
+        return self.validated(files, results, self.conforms, {'1.0': ['shacl10-core'], '1.2': ['shacl12-core']})
+
+
+class Queries(Case):
+    """A query of sh:sparql, or of a constraint component with the parameter ex:limit."""
+
+    def __init__(self, entry: dict) -> None:
+        super().__init__(entry)
+        self.data, focus = entry.pop('data').strip() + '\n', entry.pop('focus')
+        self.wrong, limit = entry.pop('wrong'), entry.pop('limit', None)
+        word = 'ask' if 'ask' in entry else 'select'
+        text = str(ox.Literal(re.sub(r'\bex:([\w-]+)', r'<http://example.org/\1>', entry.pop(word))))
+        uses = 'sh:sparql ex:Query' if limit is None else f'ex:limit {limit}'
+        self.shapes = f'ex:Shape a sh:NodeShape ;\n    sh:targetNode {" , ".join(focus)} ;\n    {uses} .\n\n' + (
+            f'ex:Query a sh:SPARQLConstraint ;\n    sh:select {text} .\n' if limit is None else COMPONENT.format(
+                property='validator' if word == 'ask' else 'nodeValidator', kind=word.capitalize(), word=word, text=text))
+        self.source = ('sh:sourceConstraint ex:Query ; sh:sourceConstraintComponent sh:SPARQLConstraintComponent' if limit is None
+                       else 'sh:sourceConstraintComponent ex:LimitComponent')
 
     def written(self, files: suite_files.Files) -> dict:
         self.contents = {'data': self.with_head(self.data), 'shapes': self.with_head(self.shapes)}
-        self.contents['report'] = self.report()
-        profiles = [{'1.0': 'shacl10-core', '1.2': 'shacl12-core'}[version] for version in self.versions]
-        fields = {'data': 'data', 'shapes': 'shapes', 'disallowed_severities': None, 'report': 'report'}
-        return self.record(files, 'conforms' if self.conforms else 'violates', fields, profiles)
+        results = [f'sh:focusNode {node} ; sh:value {node} ; sh:resultSeverity sh:Violation ; sh:sourceShape ex:Shape ; {self.source}'
+                   for node in self.wrong]
+        return self.validated(files, results, not results, {
+            '1.0': ['shacl10-sparql'], '1.2': ['shacl12-sparql', 'shacl12-sparql-validation']})
 
 
 class Rules(Case):
@@ -163,7 +201,7 @@ class Rules(Case):
         marks, first = self.entry.pop('marks', {}), self.entry.pop('first', [])
         if not set(first) <= marks.keys():
             raise ValueError(f'{self.id}: `first` has a rule that is not in `marks`')
-        self.data = self.entry.pop('data', 'ex:log a ex:Log .\n')
+        self.data = self.entry.pop('data', 'ex:log a ex:Log .').strip() + '\n'
         self.rules = self.entry.pop('turtle', '') + ''.join(
             MARK.format(name=name, schedule=f' {schedule} ;' if schedule else '') for name, schedule in marks.items())
         self.facts = self.entry.pop('facts', '') + ''.join(f'ex:log ex:mark ex:{name} .\n' for name in first)
@@ -176,8 +214,9 @@ class Rules(Case):
 
 def cases() -> list[Case]:
     lists = read('lists.toml')
-    return [*(Values(entry) for name in ('patterns.toml', 'values.toml', 'severity.toml') for entry in read(name)['case']),
+    return [*(Values(entry) for name in ('patterns.toml', 'values.toml', 'severity.toml', 'shapes.toml') for entry in read(name)['case']),
             *(Values(entry, lists['broken']) for entry in lists['case']),
+            *(Queries(entry) for entry in read('queries.toml')['case']),
             *(Rules(entry) for entry in read('rules.toml')['case'])]
 
 

@@ -1,0 +1,10 @@
+# NOW() is the same in all rules, also in another layer. The time itself is a temporary fact.
+# https://www.w3.org/TR/shacl12-inference-rules/#SPARQLRule
+# https://www.w3.org/TR/shacl12-inference-rules/#tempTriple
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:log a ex:Log .

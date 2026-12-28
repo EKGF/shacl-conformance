@@ -1,0 +1,16 @@
+# sh:targetWhere takes each node of the data, if nothing is said about its shape.
+# https://www.w3.org/TR/shacl12-core/#shapes
+# https://www.w3.org/TR/shacl12-core/#targetWhere
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Shape a sh:NodeShape ;
+    sh:targetWhere ex:Nobody ;
+    sh:property ex:ValueShape .
+
+ex:ValueShape a sh:PropertyShape ;
+    sh:path ex:value ;
+    sh:datatype xsd:integer .

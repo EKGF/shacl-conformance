@@ -1,0 +1,13 @@
+# In a replacement, $0 is the whole match, $01 is group 1, $12 is group 1 and a 2 if there are not 12 groups, and $5 is empty.
+# https://www.w3.org/TR/sparql12-query/#func-replace
+# https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#func-replace
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Rule a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?a <http://example.org/text> ?text }
+WHERE { ?a <http://example.org/value> ?value . BIND (REPLACE(?value, "(b)c?", "<$0-$01-$12-$5>") AS ?text) }
+""" .

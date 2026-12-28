@@ -1,0 +1,18 @@
+# In SHACL 1.0 a result of any severity is enough for sh:not.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#conformance-definition
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#NotConstraintComponent
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Shape a sh:NodeShape ;
+    sh:targetSubjectsOf ex:value ;
+    sh:property ex:ValueShape .
+
+ex:ValueShape a sh:PropertyShape ;
+    sh:path ex:value ;
+    sh:not ex:Nested .
+
+ex:Nested a sh:NodeShape ; sh:datatype xsd:integer ; sh:severity ex:Note .

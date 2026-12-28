@@ -1,0 +1,15 @@
+# A text that is no pattern gives an error in REGEX, and COALESCE goes on after it.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-regex
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-coalesce
+# https://www.w3.org/TR/2010/REC-xpath-functions-20101214/#regex-syntax
+# https://www.w3.org/TR/sparql12-query/#func-regex
+# https://www.w3.org/TR/sparql12-query/#func-coalesce
+# https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#regex-syntax
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:open ex:value "a(" . ex:two-quantities ex:value "a++" . ex:range-to-a-set ex:value "[a-\\d]" .
+ex:right ex:value "a+" . ex:other ex:value "b" .

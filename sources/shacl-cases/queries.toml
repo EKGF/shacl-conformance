@@ -1,0 +1,159 @@
+# Which value does a variable have in a query of SHACL? `$this` and the parameters get theirs from outside: SHACL joins it to each basic
+# graph pattern and each path of the query. So a FILTER, a BIND or an EXISTS beside a pattern in the same group has it, whether the
+# pattern names the variable or not. No case asks about a group without a pattern, as the text is not clear there.
+#
+# `select` is the query of sh:sparql on ex:Shape. With `limit` it is the one of a constraint component with the parameter ex:limit, as is
+# `ask`. `focus` are the target nodes, `wrong` those that get a result, as often as they are there. `ex:` is written out in the queries.
+
+[[case]]
+id = "query-filter"
+title = "$this has its value in a FILTER beside a pattern"
+data = "ex:a ex:value 1 . ex:b ex:value 1 ."
+select = "SELECT $this WHERE { $this ex:value ?value2 . FILTER ($this != ex:a) }"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:b"]
+follows = ["queries:pre-binding"]
+
+[[case]]
+id = "query-bind"
+title = "$this has its value in a BIND behind a pattern"
+data = "ex:a ex:value 1 . ex:b ex:value 1 ."
+select = 'SELECT $this WHERE { $this ex:value ?number . BIND (STR($this) AS ?text) FILTER (STRENDS(?text, "/b")) }'
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:b"]
+follows = ["queries:pre-binding"]
+
+[[case]]
+id = "query-filter-beside-another-pattern"
+title = "$this has its value in a FILTER, also if the pattern does not name it. Each solution is a result"
+data = "ex:a ex:next ex:c . ex:b ex:next ex:c . ex:c ex:next ex:a ."
+select = "SELECT $this WHERE { ?from ex:next ?to . FILTER (?to = $this) }"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:a", "ex:c", "ex:c"]
+follows = ["queries:pre-binding", "queries:sparql-constraints-validation"]
+
+[[case]]
+id = "query-filter-beside-a-path"
+title = "$this has its value in a FILTER beside a path that does not name it"
+data = "ex:a ex:next ex:b . ex:b ex:next ex:c ."
+select = "SELECT $this WHERE { ?from ex:next+ ?to . FILTER (?to = $this) }"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:b", "ex:c", "ex:c"]
+follows = ["queries:pre-binding", "queries:sparql-constraints-validation"]
+
+[[case]]
+id = "query-filter-in-an-optional"
+title = "$this has its value in the FILTER of an OPTIONAL"
+data = "ex:a a ex:Thing ; ex:value 3 . ex:b a ex:Thing ; ex:value 3 . ex:c a ex:Thing ."
+select = "SELECT $this WHERE { $this a ex:Thing . OPTIONAL { ?thing ex:value ?number . FILTER (?thing = $this && $this != ex:a) } FILTER (!BOUND(?number)) }"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:a", "ex:c"]
+follows = ["queries:pre-binding"]
+
+[[case]]
+id = "query-filter-in-a-union"
+title = "$this has its value in each branch of a UNION"
+data = "ex:a ex:next ex:b . ex:c ex:next ex:d ."
+select = "SELECT $this WHERE { { ?one ex:next ?two . FILTER (?one = $this) } UNION { ?one ex:next ?two . FILTER (?two = $this) } }"
+focus = ["ex:a", "ex:b", "ex:e"]
+wrong = ["ex:a", "ex:b"]
+follows = ["queries:pre-binding"]
+
+[[case]]
+id = "query-filter-in-an-exists"
+title = "$this has its value in the FILTER of an EXISTS: is it the only one with this value?"
+data = "ex:a ex:value 1 . ex:b ex:value 1 . ex:c ex:value 2 ."
+select = "SELECT $this WHERE { $this ex:value ?number . FILTER EXISTS { ?other ex:value ?number . FILTER (?other != $this) } }"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:a", "ex:b"]
+follows = ["queries:pre-binding"]
+
+[[case]]
+id = "query-filter-in-a-not-exists"
+title = "$this has its value in the FILTER of a NOT EXISTS whose pattern does not name it"
+data = "ex:a a ex:Thing . ex:b a ex:Thing . ex:c a ex:Thing . ex:a ex:next ex:b ."
+select = "SELECT $this WHERE { $this a ex:Thing . FILTER NOT EXISTS { ?from ex:next ?to . FILTER ($this IN (?from, ?to)) } }"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:c"]
+follows = ["queries:pre-binding"]
+
+[[case]]
+id = "query-filter-in-a-subquery"
+title = "$this has its value beside a pattern in a subquery that does not return it"
+versions = ["1.2"]
+data = "ex:a a ex:Thing ; ex:value 1 . ex:b a ex:Thing ; ex:value 3 ."
+select = "SELECT $this WHERE { $this a ex:Thing . { SELECT ?number WHERE { ?thing ex:value ?number . FILTER (?thing = $this) } } FILTER (?number > 2) }"
+focus = ["ex:a", "ex:b"]
+wrong = ["ex:b"]
+follows = ["queries:pre-binding"]
+
+[[case]]
+id = "query-group"
+title = "A query can count the values of $this"
+data = "ex:a ex:value 1 , 2 . ex:b ex:value 1 ."
+select = "SELECT $this WHERE { $this ex:value ?number } GROUP BY $this HAVING (COUNT(?number) > 1 && $this != ex:c)"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:a"]
+follows = ["queries:pre-binding", "sparql:sparqlHavingClause"]
+
+[[case]]
+id = "query-parameter-in-a-filter"
+title = "A parameter has its value in a FILTER beside a pattern that does not name it"
+data = "ex:a ex:value 1 , 3 . ex:b ex:value 1 , 2 ."
+limit = "2"
+select = "SELECT $this WHERE { $this ex:value ?number . FILTER (?number > $limit) }"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:a"]
+follows = ["queries:pre-binding", "queries:constraint-components-validation"]
+
+[[case]]
+id = "query-parameter-in-a-bind"
+title = "A parameter has its value in a BIND behind a pattern"
+data = "ex:a ex:value 1 , 3 . ex:b ex:value 1 , 2 ."
+limit = "2"
+select = "SELECT $this WHERE { $this ex:value ?number . BIND (?number - $limit AS ?more) FILTER (?more > 0) }"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:a"]
+follows = ["queries:pre-binding", "queries:constraint-components-validation"]
+
+[[case]]
+id = "query-parameter-in-a-not-exists"
+title = "A parameter has its value in the FILTER of a NOT EXISTS"
+data = "ex:a ex:value 1 , 3 . ex:b ex:value 1 , 2 ."
+limit = "2"
+select = "SELECT $this WHERE { $this ex:value 1 . FILTER NOT EXISTS { $this ex:value ?number . FILTER (?number > $limit) } }"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:b"]
+follows = ["queries:pre-binding", "queries:constraint-components-validation"]
+
+[[case]]
+id = "query-parameter-in-a-having"
+title = "A parameter has its value in a HAVING, if the group has a solution. It is a sample of that group"
+data = "ex:a ex:value 1 , 2 , 3 . ex:b ex:value 1 , 2 ."
+limit = "2"
+select = "SELECT $this WHERE { $this ex:value ?number } GROUP BY $this HAVING (COUNT(?number) > $limit)"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:a"]
+follows = ["queries:pre-binding", "queries:constraint-components-validation", "sparql:sparqlHavingClause"]
+
+[[case]]
+id = "query-parameter-in-an-ask"
+title = "In an ASK, $value and the parameter have their values beside a pattern that names neither"
+data = "ex:a ex:value 1 . ex:b ex:value 3 ."
+limit = "2"
+ask = "ASK { ?thing ex:value ?number . FILTER (?thing = $value && ?number > $limit) }"
+focus = ["ex:a", "ex:b", "ex:c"]
+wrong = ["ex:a", "ex:c"]
+follows = ["queries:pre-binding", "queries:constraint-components-validation"]
+
+[[case]]
+id = "query-pattern-from-the-data"
+title = "A text that is no pattern gives an error in REGEX, and COALESCE goes on after it"
+data = '''
+ex:open ex:value "a(" . ex:two-quantities ex:value "a++" . ex:range-to-a-set ex:value "[a-\\d]" .
+ex:right ex:value "a+" . ex:other ex:value "b" .
+'''
+select = 'SELECT $this WHERE { $this ex:value ?pattern . FILTER (COALESCE(STR(REGEX("aa", ?pattern)), "error") = "error") }'
+focus = ["ex:open", "ex:two-quantities", "ex:range-to-a-set", "ex:right", "ex:other"]
+wrong = ["ex:open", "ex:two-quantities", "ex:range-to-a-set"]
+follows = ["sparql:func-regex", "sparql:func-coalesce", "xpath:regex-syntax"]

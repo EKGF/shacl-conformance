@@ -15,13 +15,12 @@ from pathlib import Path
 
 import pyoxigraph as ox
 
-from graphs import SH, Graph
+from graphs import SH, Graph, canonical
 from reports import Report
 from small_shacl import RulesEngine, Validator
 from suite_files import SUITES
 
 FOLDER = SUITES / 'shacl-cases'
-COUNTS = {SH + word for word in ('Violation', 'Warning', 'Info')}
 
 
 def terms(found) -> Counter:
@@ -39,21 +38,19 @@ def expected_results(content: bytes) -> Counter:
     return terms(found)
 
 
-def conforms(results: list, profile: str) -> bool:
-    """In SHACL 1.0 every result counts. Since 1.2 the severity decides."""
-    return not any(profile == 'shacl10-core' or severity.value in COUNTS for *_, severity in results)
-
-
 def is_right(check: dict, paths: dict[str, Path]) -> bool:
     def graph(name: str) -> Graph:
         return Graph(paths[check[name]].read_bytes(), 'urn:base')
     if check['kind'] == 'derive':
-        expected = RulesEngine.triples(ox.parse(paths[check['facts']].read_bytes(), format=ox.RdfFormat.N_QUADS))
-        return RulesEngine(graph('data'), graph('rules')).run() == expected
+        found = RulesEngine(graph('data'), graph('rules')).run()
+        return canonical([ox.Quad(fact.subject, fact.predicate, fact.object) for fact in found]) == paths[check['facts']].read_bytes()
     expected = expected_results(paths[check['report']].read_bytes())
-    results = list(Validator(graph('data'), graph('shapes')).results())
-    answers = {'conforms' if conforms(results, profile) else 'violates' for profile in check['profiles']}
-    return terms(results) == expected and answers == {check['kind']}
+    for profile in check['profiles']:
+        validator = Validator(graph('data'), graph('shapes'), every=profile.startswith('shacl10-'))
+        results = list(validator.results())
+        if terms(results) != expected or validator.counts(results) != (check['kind'] == 'violates'):
+            return False
+    return True
 
 
 def main() -> int:

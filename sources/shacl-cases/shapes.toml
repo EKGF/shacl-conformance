@@ -1,0 +1,56 @@
+# A shape refers to ex:Nobody, and nothing else is said about it. By the definition, a value of sh:node or of another parameter that
+# expects a shape is a shape. Without sh:path it is a node shape. It has no constraints, so there are no results, and each node conforms.
+
+[[case]]
+id = "shape-only-named-by-node"
+title = "Each value conforms to a shape about which nothing is said"
+shape = "sh:node ex:Nobody"
+component = "Node"
+right = ['1', '"one"', 'ex:one']
+follows = ["shacl:shapes", "shacl:conformance-definition"]
+
+[[case]]
+id = "shape-only-named-by-not"
+title = "No value passes sh:not of a shape about which nothing is said"
+shape = "sh:not ex:Nobody"
+component = "Not"
+wrong = ['1', 'ex:one']
+follows = ["shacl:shapes", "shacl:conformance-definition", "shacl:NotConstraintComponent"]
+
+[[case]]
+id = "shape-only-named-by-or"
+title = "Each value passes sh:or if nothing is said about one of its shapes"
+shape = "sh:or ( [ sh:datatype xsd:integer ] ex:Nobody )"
+component = "Or"
+right = ['1', '"one"']
+follows = ["shacl:shapes", "shacl:conformance-definition", "shacl:OrConstraintComponent"]
+
+[[case]]
+id = "shape-only-named-by-xone"
+title = "A value conforms to the shape about which nothing is said, so it may not conform to the other shape of sh:xone"
+shape = "sh:xone ( [ sh:datatype xsd:integer ] ex:Nobody )"
+component = "Xone"
+right = ['"one"']
+wrong = ['1']
+follows = ["shacl:shapes", "shacl:conformance-definition", "shacl:XoneConstraintComponent"]
+
+[[case]]
+id = "shape-only-named-by-a-condition"
+title = "Each node meets a condition about which nothing is said"
+versions = ["1.2"]
+shape = "sh:condition ex:Nobody ; sh:datatype xsd:integer"
+component = "Datatype"
+right = ['1']
+wrong = ['"one"']
+follows = ["shacl:shapes", "shacl:condition"]
+
+[[case]]
+id = "shape-only-named-by-a-target"
+title = "sh:targetWhere takes each node of the data, if nothing is said about its shape"
+versions = ["1.2"]
+target = "sh:targetWhere ex:Nobody"
+shape = "sh:datatype xsd:integer"
+component = "Datatype"
+right = ['1']
+wrong = ['"one"']
+follows = ["shacl:shapes", "shacl:targetWhere"]

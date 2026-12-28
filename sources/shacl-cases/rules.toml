@@ -1,4 +1,4 @@
-# In which order do rules run? In most cases each rule leaves its mark on ex:log only if no mark is there yet:
+# In which order do rules run, and what do their queries see? In most cases about the order, each rule leaves its mark on ex:log only if no mark is there yet:
 #
 #     CONSTRUCT { ex:log ex:mark ex:<rule> } WHERE { ex:log a ex:Log . FILTER NOT EXISTS { ex:log ex:mark ?mark } }
 #
@@ -203,3 +203,163 @@ ex:Dog rdfs:subClassOf ex:Animal .
 ex:rex ex:breathes true .
 '''
 follows = ["rules:rules-execution"]
+
+[[case]]
+id = "rule-condition-and-severity"
+title = "A node that breaks a condition with sh:Info does not meet it. With a severity of your own it does"
+turtle = '''
+ex:LogShape a sh:NodeShape ; sh:targetNode ex:log ; sh:rule ex:information , ex:note .
+ex:Information a sh:NodeShape ; sh:nodeKind sh:Literal ; sh:severity sh:Info .
+ex:Note a sh:NodeShape ; sh:nodeKind sh:Literal ; sh:severity ex:Remark .
+'''
+marks = { information = "sh:condition ex:Information", note = "sh:condition ex:Note" }
+first = ["note"]
+follows = ["rules:condition", "shacl:conformance-definition"]
+
+[[case]]
+id = "rule-filter-with-this"
+title = "In a rule, $this has its value in a FILTER beside a pattern that does not name it"
+data = "ex:a ex:next ex:b . ex:c ex:next ex:d ."
+turtle = '''
+ex:Shape a sh:NodeShape ; sh:targetNode ex:b , ex:c ; sh:rule ex:Rule .
+ex:Rule a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { $this <http://example.org/after> ?from } WHERE { ?from <http://example.org/next> ?to . FILTER (?to = $this) }
+""" .
+'''
+facts = "ex:b ex:after ex:a ."
+follows = ["rules:SPARQLRule", "queries:pre-binding"]
+
+[[case]]
+id = "rule-template-with-a-filter"
+title = "The parameter of a template has its value in a FILTER, also in a NOT EXISTS, and each rule has its own"
+data = "ex:a ex:value 1 . ex:b ex:value 2 , 3 ."
+turtle = '''
+ex:Below a sh:SPARQLRuleTemplate ; rdfs:subClassOf sh:Rule ;
+    sh:parameter [ sh:path ex:limit ] , [ sh:path ex:sort ] ;
+    sh:construct """
+CONSTRUCT { $this a $sort }
+WHERE { $this <http://example.org/value> ?some . FILTER (?some < $limit)
+    FILTER NOT EXISTS { $this <http://example.org/value> ?number . FILTER (?number >= $limit) } }
+""" .
+ex:Shape a sh:NodeShape ; sh:targetSubjectsOf ex:value ; sh:rule ex:BelowThree , ex:BelowFour .
+ex:BelowThree a ex:Below ; ex:limit 3 ; ex:sort ex:Small .
+ex:BelowFour a ex:Below ; ex:limit 4 ; ex:sort ex:Medium .
+'''
+facts = "ex:a a ex:Small , ex:Medium . ex:b a ex:Medium ."
+follows = ["rules:SPARQLRuleTemplate", "queries:pre-binding"]
+
+[[case]]
+id = "rule-base-graph-beside-a-pattern"
+title = "Only the part in GRAPH <urn:graph:base> leaves out what rules added"
+data = "ex:a ex:next ex:b . ex:b ex:next ex:c . ex:c ex:next ex:d ."
+turtle = '''
+ex:Add a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?a <http://example.org/next> ?c } WHERE { ?a <http://example.org/next> ?b . ?b <http://example.org/next> ?c }
+""" .
+ex:Read a sh:SPARQLRule ; sh:layer 1 ; sh:construct """
+CONSTRUCT { ?a <http://example.org/found> ?c }
+WHERE { GRAPH <urn:graph:base> { ?a <http://example.org/next> ?b } ?b <http://example.org/next> ?c }
+""" .
+'''
+facts = '''
+ex:a ex:next ex:c , ex:d . ex:b ex:next ex:d .
+ex:a ex:found ex:c , ex:d . ex:b ex:found ex:d .
+'''
+follows = ["rules:SPARQLRule"]
+
+[[case]]
+id = "rule-base-graph-in-a-not-exists"
+title = "A rule can ask which facts were not there at the start"
+data = "ex:a ex:next ex:b . ex:b ex:next ex:c ."
+turtle = '''
+ex:Add a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?a <http://example.org/next> ?c } WHERE { ?a <http://example.org/next> ?b . ?b <http://example.org/next> ?c }
+""" .
+ex:Read a sh:SPARQLRule ; sh:layer 1 ; sh:construct """
+CONSTRUCT { ?a <http://example.org/found> ?b }
+WHERE { ?a <http://example.org/next> ?b . FILTER NOT EXISTS { GRAPH <urn:graph:base> { ?a <http://example.org/next> ?b } } }
+""" .
+'''
+facts = "ex:a ex:next ex:c ; ex:found ex:c ."
+follows = ["rules:SPARQLRule"]
+
+[[case]]
+id = "rule-base-graph-in-a-minus"
+title = "A rule without a shape can take away the facts that were there at the start"
+data = "ex:a ex:next ex:b . ex:b ex:next ex:c ."
+turtle = '''
+ex:Add a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?a <http://example.org/next> ?c } WHERE { ?a <http://example.org/next> ?b . ?b <http://example.org/next> ?c }
+""" .
+ex:Read a sh:SPARQLRule ; sh:layer 1 ; sh:construct """
+CONSTRUCT { ?a <http://example.org/found> ?b }
+WHERE { ?a <http://example.org/next> ?b MINUS { GRAPH <urn:graph:base> { ?a <http://example.org/next> ?b } } }
+""" .
+'''
+facts = "ex:a ex:next ex:c ; ex:found ex:c ."
+follows = ["rules:SPARQLRule", "sparql:neg-minus"]
+
+[[case]]
+id = "rule-now-is-one-time"
+title = "NOW() is the same in all rules, also in another layer. The time itself is a temporary fact"
+turtle = '''
+ex:Write a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { <http://example.org/log> <http://example.org/time> ?now .
+    <http://example.org/note> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> ?fact ; <http://www.w3.org/ns/shacl#tempTriple> true }
+WHERE { <http://example.org/log> a <http://example.org/Log> . BIND (NOW() AS ?now)
+    BIND (TRIPLE(<http://example.org/log>, <http://example.org/time>, ?now) AS ?fact) }
+""" .
+ex:Compare a sh:SPARQLRule ; sh:layer 1 ; sh:construct """
+CONSTRUCT { ?log <http://example.org/is-now> ?same } WHERE { ?log <http://example.org/time> ?time . BIND (?time = NOW() AS ?same) }
+""" .
+'''
+facts = "ex:log ex:is-now true ."
+follows = ["rules:SPARQLRule", "rules:tempTriple"]
+
+[[case]]
+id = "rule-blank-node-of-a-text"
+title = "BNODE with the same text is the same blank node within one solution, and another one in the next solution"
+data = "ex:a a ex:Thing . ex:b a ex:Thing ."
+turtle = '''
+ex:Rule a sh:SPARQLRule ; sh:runOnce true ; sh:construct """
+CONSTRUCT { ?thing <http://example.org/one> ?one ; <http://example.org/again> ?again ; <http://example.org/two> ?two }
+WHERE { ?thing a <http://example.org/Thing> . BIND (BNODE("one") AS ?one) BIND (BNODE("one") AS ?again) BIND (BNODE("two") AS ?two) }
+""" .
+'''
+facts = '''
+ex:a ex:one _:one-of-a ; ex:again _:one-of-a ; ex:two _:two-of-a .
+ex:b ex:one _:one-of-b ; ex:again _:one-of-b ; ex:two _:two-of-b .
+'''
+follows = ["rules:SPARQLRule", "sparql:func-bnode"]
+
+[[case]]
+id = "rule-hashes"
+title = "The hashes of abc and of the empty text, in small letters"
+data = 'ex:abc ex:value "abc" . ex:empty ex:value "" .'
+turtle = '''
+ex:Rule a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?a <http://example.org/md5> ?md5 ; <http://example.org/sha1> ?sha1 ; <http://example.org/sha256> ?sha256 ;
+    <http://example.org/sha384> ?sha384 ; <http://example.org/sha512> ?sha512 }
+WHERE { ?a <http://example.org/value> ?text .
+    BIND (LCASE(MD5(?text)) AS ?md5) BIND (LCASE(SHA1(?text)) AS ?sha1) BIND (LCASE(SHA256(?text)) AS ?sha256)
+    BIND (LCASE(SHA384(?text)) AS ?sha384) BIND (LCASE(SHA512(?text)) AS ?sha512) }
+""" .
+'''
+facts = '''
+ex:abc ex:md5 "900150983cd24fb0d6963f7d28e17f72" ; ex:sha1 "a9993e364706816aba3e25717850c26c9cd0d89d" ; ex:sha256 "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" ; ex:sha384 "cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7" ; ex:sha512 "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f" .
+ex:empty ex:md5 "d41d8cd98f00b204e9800998ecf8427e" ; ex:sha1 "da39a3ee5e6b4b0d3255bfef95601890afd80709" ; ex:sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" ; ex:sha384 "38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b" ; ex:sha512 "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e" .
+'''
+follows = ["sparql:func-md5", "sparql:func-sha1", "sparql:func-sha256", "sparql:func-sha384", "sparql:func-sha512"]
+
+[[case]]
+id = "rule-replace-with-groups"
+title = "In a replacement, $0 is the whole match, $01 is group 1, $12 is group 1 and a 2 if there are not 12 groups, and $5 is empty"
+data = 'ex:a ex:value "abc" .'
+turtle = '''
+ex:Rule a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { ?a <http://example.org/text> ?text }
+WHERE { ?a <http://example.org/value> ?value . BIND (REPLACE(?value, "(b)c?", "<$0-$01-$12-$5>") AS ?text) }
+""" .
+'''
+facts = 'ex:a ex:text "a<bc-b-b2->" .'
+follows = ["sparql:func-replace", "xpath:func-replace"]

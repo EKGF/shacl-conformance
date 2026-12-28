@@ -1,0 +1,21 @@
+# A parameter has its value in a FILTER beside a pattern that does not name it.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#pre-binding
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#constraint-components-validation
+# https://www.w3.org/TR/shacl12-sparql/#pre-binding
+# https://www.w3.org/TR/shacl12-sparql/#constraint-components-validation
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Shape a sh:NodeShape ;
+    sh:targetNode ex:a , ex:b , ex:c ;
+    ex:limit 2 .
+
+ex:LimitComponent a sh:ConstraintComponent ;
+    sh:parameter [ sh:path ex:limit ] ;
+    sh:nodeValidator ex:Query .
+
+ex:Query a sh:SPARQLSelectValidator ;
+    sh:select "SELECT $this WHERE { $this <http://example.org/value> ?number . FILTER (?number > $limit) }" .

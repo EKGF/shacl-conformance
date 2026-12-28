@@ -1,0 +1,18 @@
+# NOW() is the same in all rules, also in another layer. The time itself is a temporary fact.
+# https://www.w3.org/TR/shacl12-inference-rules/#SPARQLRule
+# https://www.w3.org/TR/shacl12-inference-rules/#tempTriple
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Write a sh:SPARQLRule ; sh:construct """
+CONSTRUCT { <http://example.org/log> <http://example.org/time> ?now .
+    <http://example.org/note> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> ?fact ; <http://www.w3.org/ns/shacl#tempTriple> true }
+WHERE { <http://example.org/log> a <http://example.org/Log> . BIND (NOW() AS ?now)
+    BIND (TRIPLE(<http://example.org/log>, <http://example.org/time>, ?now) AS ?fact) }
+""" .
+ex:Compare a sh:SPARQLRule ; sh:layer 1 ; sh:construct """
+CONSTRUCT { ?log <http://example.org/is-now> ?same } WHERE { ?log <http://example.org/time> ?time . BIND (?time = NOW() AS ?same) }
+""" .
