@@ -1,0 +1,34 @@
+[package]
+name = "shacl-conformance"
+description = "Conformance suites for SHACL: the tests of the W3C for SHACL 1.0, the drafts of 1.2 and the compact syntax"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99.1"
+# The code is MIT (LICENSE). The package also holds tests of the W3C under its Software and Document License of 2023, see LICENSE.txt in
+# each folder of suites/. That licence has no name of its own in SPDX: it is the one of 2015 with another name for the W3C.
+license = "MIT AND W3C-20150513"
+repository = "https://github.com/EKGF/shacl-conformance"
+homepage = "https://ekgf.org/shacl-conformance/"
+readme = "README.md"
+keywords = ["shacl", "rdf", "conformance", "validation", "w3c"]
+categories = ["development-tools::testing"]
+include = ["/src/**", "/suites/**", "/tests/**", "/docs/**", "/build.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md"]
+# The release gate. It is closed: nothing can be released or published.
+# `publish = ["crates-io"]` opens it. See CONTRIBUTING.md.
+publish = false
+
+[dependencies]
+# From the folder next to this one until it is published. The release gate refuses the path.
+conformance-core = { version = ">=0.0.0, <0.1.0", path = "../conformance-core", features = ["drafts"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[lints.rust]
+warnings = "deny"
+missing_docs = "deny"
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
