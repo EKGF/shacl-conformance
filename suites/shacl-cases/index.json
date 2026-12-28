@@ -2,7 +2,7 @@
   "format": 1,
   "suite": {
     "id": "shacl-cases",
-    "title": "Small cases for SHACL: patterns, comparison of values, lists, and the order of rules",
+    "title": "Small cases for SHACL: patterns, comparison of values, lists, severity, and the order of rules",
     "source": "https://www.w3.org/TR/2017/REC-shacl-20170720/",
     "retrieved": null,
     "licence": "https://spdx.org/licenses/MIT",
@@ -3745,6 +3745,114 @@
           "facts": "facts",
           "profiles": [
             "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "severity-own-in-1-0",
+      "name": "severity-own-in-1-0",
+      "iri": null,
+      "title": "In SHACL 1.0 every result counts, also one with a severity that SHACL does not know",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/severity-own-in-1-0/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "36259b185f712d3a98941acc698d2528e078e11ee99815cf49a6a81fa29369b0",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/severity-own-in-1-0/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "cf88233c9a423eb10d622c49f680e61e608e365ab379abf5202cd284349269e1",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/severity-own-in-1-0/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9f7b88f3cfa64f3059487dd370376df64438444265577ccb39b70ceb70f7b17b",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "severity-own-in-1-0/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "severity-own-in-1-2",
+      "name": "severity-own-in-1-2",
+      "iri": null,
+      "title": "In SHACL 1.2 only sh:Violation, sh:Warning and sh:Info count, unless a user chooses others. The result stays in the report",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/severity-own-in-1-2/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a17f823c18bc5266b2fb94ebdab27ab035917e988cdb439fb6344fbfcb70ec0d",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/severity-own-in-1-2/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "294fa64e2ce681cf018dc73654ceb607098076b6b1eedcffa5a90acf8ebf1b79",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/severity-own-in-1-2/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5a36d22fbf0a52abc0ed94733552c65d5ec61bae5ef6f8e11229333dd6cd264e",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "severity-own-in-1-2/conforms",
+          "kind": "conforms",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl12-core"
           ],
           "semantics": [],
           "recognized_datatypes": null,

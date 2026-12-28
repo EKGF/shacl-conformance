@@ -24,7 +24,7 @@ RANGES = {
     **{name: (0, 2 ** bits - 1) for name, bits in (('unsignedLong', 64), ('unsignedInt', 32), ('unsignedShort', 16), ('unsignedByte', 8))},
 }
 MOMENT = re.compile(r'(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)(\.\d+)?(Z|[+-]\d\d:\d\d)?')
-Result = tuple  # the focus node, the value or None, and the constraint component
+Result = tuple  # the focus node, the value or None, the constraint component, and the severity
 
 
 class IllTyped(ValueError):
@@ -132,7 +132,8 @@ class Validator:
             focus_nodes = {found.subject for found in self.data.find(None, fact.object.value)}
             for focus, shape in itertools.product(focus_nodes, self.shapes.all(fact.subject, SH + 'property')):
                 values = self.values(focus, self.shapes.one(shape, SH + 'path'))
-                yield from ((focus, value, component) for value, component in self.broken(shape, values))
+                severity = self.shapes.one(shape, SH + 'severity') or ox.NamedNode(SH + 'Violation')
+                yield from ((focus, value, component, severity) for value, component in self.broken(shape, values))
 
     def values(self, focus, path) -> set:
         choice = self.shapes.one(path, SH + 'alternativePath')
@@ -143,7 +144,7 @@ class Validator:
         for fact in self.shapes.find(shape):
             name, parameter = fact.predicate.value.removeprefix(SH), fact.object
             component = f'{name[:1].upper()}{name[1:]}'
-            if name in ('path', 'flags') or fact.predicate.value == RDF + 'type':
+            if name in ('path', 'flags', 'severity') or fact.predicate.value == RDF + 'type':
                 continue
             if name in ('minCount', 'maxCount', 'hasValue'):
                 if not {'minCount': lambda: len(values) >= int(parameter.value), 'maxCount': lambda: len(values) <= int(parameter.value),

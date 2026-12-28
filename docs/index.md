@@ -16,7 +16,7 @@ a product.
 | `w3c-shacl10` | 121 tests for SHACL 1.0 of 2017: Core, and constraints in SPARQL |
 | `w3c-shacl12` | 605 tests for the drafts of SHACL 1.2: Core, SPARQL, node expressions and inference rules |
 | `w3c-shacl-compact` | 32 texts in the compact syntax, each with the same shapes in Turtle |
-| `shacl-cases` | 99 small cases of our own: patterns, comparison of values, lists, and the order of rules |
+| `shacl-cases` | 101 small cases of our own: patterns, comparison of values, lists, severity, and the order of rules |
 | `dash-shacl` | 13 tests of the DASH library: rules, functions, targets and expressions of SHACL Advanced Features, and four for Core |
 
 The first three come from [the W3C](w3c.md). The drafts of 1.2 still change, and their tests with them. [Our own cases](cases.md) ask what

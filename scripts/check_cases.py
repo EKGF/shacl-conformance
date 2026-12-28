@@ -21,6 +21,7 @@ from small_shacl import RulesEngine, Validator
 from suite_files import SUITES
 
 FOLDER = SUITES / 'shacl-cases'
+COUNTS = {SH + word for word in ('Violation', 'Warning', 'Info')}
 
 
 def terms(found) -> Counter:
@@ -33,8 +34,14 @@ def expected_results(content: bytes) -> Counter:
     for result in report.results:
         (focus,), (component,) = report.all(result, SH + 'focusNode'), report.all(result, SH + 'sourceConstraintComponent')
         value, = report.all(result, SH + 'value') or [None]
-        found.append((focus, value, component.value.removeprefix(SH).removesuffix('ConstraintComponent')))
+        severity, = report.all(result, SH + 'resultSeverity')
+        found.append((focus, value, component.value.removeprefix(SH).removesuffix('ConstraintComponent'), severity))
     return terms(found)
+
+
+def conforms(results: list, profile: str) -> bool:
+    """In SHACL 1.0 every result counts. Since 1.2 the severity decides."""
+    return not any(profile == 'shacl10-core' or severity.value in COUNTS for *_, severity in results)
 
 
 def is_right(check: dict, paths: dict[str, Path]) -> bool:
@@ -44,7 +51,9 @@ def is_right(check: dict, paths: dict[str, Path]) -> bool:
         expected = RulesEngine.triples(ox.parse(paths[check['facts']].read_bytes(), format=ox.RdfFormat.N_QUADS))
         return RulesEngine(graph('data'), graph('rules')).run() == expected
     expected = expected_results(paths[check['report']].read_bytes())
-    return terms(Validator(graph('data'), graph('shapes')).results()) == expected and bool(expected) == (check['kind'] == 'violates')
+    results = list(Validator(graph('data'), graph('shapes')).results())
+    answers = {'conforms' if conforms(results, profile) else 'violates' for profile in check['profiles']}
+    return terms(results) == expected and answers == {check['kind']}
 
 
 def main() -> int:

@@ -34,7 +34,7 @@ PAGES = {
     'xsd': ('https://www.w3.org/TR/2004/REC-xmlschema-2-20041028/',) * 2,
 }
 SUITE = {
-    'id': 'shacl-cases', 'title': 'Small cases for SHACL: patterns, comparison of values, lists, and the order of rules',
+    'id': 'shacl-cases', 'title': 'Small cases for SHACL: patterns, comparison of values, lists, severity, and the order of rules',
     'source': 'https://www.w3.org/TR/2017/REC-shacl-20170720/', 'retrieved': None,
     'licence': 'https://spdx.org/licenses/MIT', 'archive': None,
 }
@@ -108,10 +108,14 @@ class Values(Case):
         self.component, self.shape = entry.pop('component'), entry.pop('shape')
         self.path, self.has_value = entry.pop('path', 'ex:value'), entry.pop('with_value', True)
         self.right, self.wrong = entry.pop('right', []), entry.pop('wrong', [])
+        self.severity = entry.pop('severity', 'sh:Violation')
+        if self.severity != 'sh:Violation':
+            self.shape += f' ;\n    sh:severity {self.severity}'
         more = ''.join(cells(*found) for found in entry.pop('lists', {}).items()) + entry.pop('turtle', '')
         if entry.pop('broken', False):
             more += broken['turtle']
             self.wrong = [*self.wrong, *broken['values']]
+        self.conforms = entry.pop('conforms', not self.wrong)
         self.focus = {f'ex:{word}-{place}': value for word, values in (('right', self.right), ('wrong', self.wrong))
                       for place, value in enumerate(values, 1)}
         self.data = ''.join(f'{node} ex:value {value} .\n' for node, value in self.focus.items()) + more
@@ -130,12 +134,12 @@ class Values(Case):
     def report(self) -> bytes:
         """The report, and the input too if the report has a blank node of it."""
         path = f'sh:resultPath {self.path} ; '
-        text = f'_:report a sh:ValidationReport ; sh:conforms {"false" if self.wrong else "true"} .\n'
+        text = f'_:report a sh:ValidationReport ; sh:conforms {str(self.conforms).lower()} .\n'
         for node, value in self.focus.items():
             if node.startswith('ex:wrong-'):
                 text += (f'_:report sh:result [ a sh:ValidationResult ; sh:focusNode {node} ; {path}'
                          + (f'sh:value {value} ; ' if self.has_value else '')
-                         + f'sh:resultSeverity sh:Violation ; sh:sourceShape ex:ValueShape ; '
+                         + f'sh:resultSeverity {self.severity} ; sh:sourceShape ex:ValueShape ; '
                            f'sh:sourceConstraintComponent sh:{self.component}ConstraintComponent ] .\n')
         facts = facts_of((HEAD + text).encode())
         if any(value.startswith('_:') for value in self.wrong):
@@ -148,7 +152,7 @@ class Values(Case):
         self.contents['report'] = self.report()
         profiles = [{'1.0': 'shacl10-core', '1.2': 'shacl12-core'}[version] for version in self.versions]
         fields = {'data': 'data', 'shapes': 'shapes', 'disallowed_severities': None, 'report': 'report'}
-        return self.record(files, 'violates' if self.wrong else 'conforms', fields, profiles)
+        return self.record(files, 'conforms' if self.conforms else 'violates', fields, profiles)
 
 
 class Rules(Case):
@@ -172,7 +176,7 @@ class Rules(Case):
 
 def cases() -> list[Case]:
     lists = read('lists.toml')
-    return [*(Values(entry) for name in ('patterns.toml', 'values.toml') for entry in read(name)['case']),
+    return [*(Values(entry) for name in ('patterns.toml', 'values.toml', 'severity.toml') for entry in read(name)['case']),
             *(Values(entry, lists['broken']) for entry in lists['case']),
             *(Rules(entry) for entry in read('rules.toml')['case'])]
 

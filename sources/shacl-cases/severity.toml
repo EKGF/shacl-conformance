@@ -1,0 +1,25 @@
+# Does the data conform if the only result has a severity that is not one of SHACL's own? `conforms` is the value of sh:conforms.
+
+[[case]]
+id = "severity-own-in-1-0"
+title = "In SHACL 1.0 every result counts, also one with a severity that SHACL does not know"
+versions = ["1.0"]
+shape = "sh:datatype xsd:integer"
+severity = "ex:Note"
+conforms = false
+component = "Datatype"
+right = ['1']
+wrong = ['"one"']
+follows = ["shacl:conforms", "shacl:severity"]
+
+[[case]]
+id = "severity-own-in-1-2"
+title = "In SHACL 1.2 only sh:Violation, sh:Warning and sh:Info count, unless a user chooses others. The result stays in the report"
+versions = ["1.2"]
+shape = "sh:datatype xsd:integer"
+severity = "ex:Note"
+conforms = true
+component = "Datatype"
+right = ['1']
+wrong = ['"one"']
+follows = ["shacl:conformanceDisallows", "shacl:conformance-definition", "shacl:severity"]

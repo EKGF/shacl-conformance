@@ -154,7 +154,7 @@ async fn the_suite_for_shacl_12_is_whole() {
 #[tokio::test(flavor = "multi_thread")]
 async fn the_suite_with_our_own_cases_is_whole() {
     let suite = ShaclSuite::shacl_cases().unwrap();
-    is_whole(&suite, "shacl-cases", 99).await;
+    is_whole(&suite, "shacl-cases", 101).await;
     let expected: [(Part, &[(&str, usize)]); 3] = [
         (Part::Core10, &[("conforms", 1), ("violates", 66)]),
         (Part::Core12, &[("conforms", 1), ("violates", 79)]),

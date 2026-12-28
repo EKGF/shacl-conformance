@@ -1,0 +1,11 @@
+# In SHACL 1.0 every result counts, also one with a severity that SHACL does not know.
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#conforms
+# https://www.w3.org/TR/2017/REC-shacl-20170720/#severity
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:right-1 ex:value 1 .
+ex:wrong-1 ex:value "one" .
