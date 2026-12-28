@@ -1,0 +1,81 @@
+<http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <http://www.w3.org/ns/shacl#maxInclusive> "4"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <http://www.w3.org/ns/shacl#targetClass> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <http://www.w3.org/ns/shacl#targetNode> "3.9"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <http://www.w3.org/ns/shacl#targetNode> "4"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <http://www.w3.org/ns/shacl#targetNode> "4.0"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <http://www.w3.org/ns/shacl#targetNode> "4.1"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <http://www.w3.org/ns/shacl#targetNode> "Hello" <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <http://www.w3.org/ns/shacl#targetNode> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#John> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/maxInclusive-001.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#Manifest> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/maxInclusive-001.ttl> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#entries> _:c14n5 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/maxInclusive-001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl-test#Validate> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/maxInclusive-001> <http://www.w3.org/2000/01/rdf-schema#label> "Test of sh:maxInclusive at node shape 001" <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/maxInclusive-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#action> _:c14n0 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/maxInclusive-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#result> _:c14n7 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/maxInclusive-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#status> <http://www.w3.org/ns/shacl-test#approved> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl-test#dataGraph> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/maxInclusive-001.ttl> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl-test#shapesGraph> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/maxInclusive-001.ttl> <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestClass> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#focusNode> "Hello" .
+_:c14n2 <http://www.w3.org/ns/shacl#focusNode> "Hello" <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n2 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent> .
+_:c14n2 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> .
+_:c14n2 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#value> "Hello" .
+_:c14n2 <http://www.w3.org/ns/shacl#value> "Hello" <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/ns/shacl#focusNode> _:c14n1 .
+_:c14n3 <http://www.w3.org/ns/shacl#focusNode> _:c14n1 <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n3 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent> .
+_:c14n3 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent> <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> .
+_:c14n3 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/ns/shacl#value> _:c14n1 .
+_:c14n3 <http://www.w3.org/ns/shacl#value> _:c14n1 <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#John> .
+_:c14n4 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#John> <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n4 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent> .
+_:c14n4 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent> <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> .
+_:c14n4 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/ns/shacl#value> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#John> .
+_:c14n4 <http://www.w3.org/ns/shacl#value> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#John> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/node/maxInclusive-001> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#focusNode> "4.1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+_:c14n6 <http://www.w3.org/ns/shacl#focusNode> "4.1"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n6 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/node/maxInclusive-001.test#TestShape> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#value> "4.1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+_:c14n6 <http://www.w3.org/ns/shacl#value> "4.1"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:c14n7 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n2 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n2 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n3 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n3 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n4 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n4 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n6 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n6 <urn:conformance:data> .

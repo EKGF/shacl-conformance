@@ -1,0 +1,2 @@
+<http://example.com/ns#Caren> <http://example.com/ns#friend> <http://example.com/ns#Bob> .
+<http://example.com/ns#Debbie> <http://example.com/ns#friend> <http://example.com/ns#Caren> .

@@ -1,0 +1,2 @@
+<http://example.com/ns#Subject> <http://example.com/ns#predicate1> <http://example.com/ns#object> .
+<http://example.com/ns#Subject> <http://example.com/ns#predicate3> <http://example.com/ns#object> .

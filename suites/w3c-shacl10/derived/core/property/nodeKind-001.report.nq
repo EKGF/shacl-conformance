@@ -1,0 +1,500 @@
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> _:c14n4 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNode> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> _:c14n3 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> "Literal" <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> _:c14n11 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRI> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRI> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> "Literal" <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithLiteral> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> "Literal" <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <http://www.w3.org/2000/01/rdf-schema#label> "My class" <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithBlankNode> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithBlankNode> <http://www.w3.org/ns/shacl#property> _:c14n2 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithBlankNode> <http://www.w3.org/ns/shacl#targetClass> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithBlankNodeOrIRI> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithBlankNodeOrIRI> <http://www.w3.org/ns/shacl#property> _:c14n9 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithBlankNodeOrIRI> <http://www.w3.org/ns/shacl#targetClass> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithBlankNodeOrLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithBlankNodeOrLiteral> <http://www.w3.org/ns/shacl#property> _:c14n10 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithBlankNodeOrLiteral> <http://www.w3.org/ns/shacl#targetClass> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithIRI> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithIRI> <http://www.w3.org/ns/shacl#property> _:c14n8 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithIRI> <http://www.w3.org/ns/shacl#targetClass> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithIRIOrLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithIRIOrLiteral> <http://www.w3.org/ns/shacl#property> _:c14n0 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithIRIOrLiteral> <http://www.w3.org/ns/shacl#targetClass> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithLiteral> <http://www.w3.org/ns/shacl#property> _:c14n5 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#ShapeWithLiteral> <http://www.w3.org/ns/shacl#targetClass> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <http://www.w3.org/2000/01/rdf-schema#domain> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#MyClass> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <http://www.w3.org/2000/01/rdf-schema#label> "my property" <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/property/nodeKind-001.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#Manifest> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/property/nodeKind-001.ttl> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#entries> _:c14n6 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/property/nodeKind-001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl-test#Validate> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/property/nodeKind-001> <http://www.w3.org/2000/01/rdf-schema#label> "Test of sh:nodeKind at property shape 001" <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/property/nodeKind-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#action> _:c14n1 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/property/nodeKind-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#result> _:c14n7 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/property/nodeKind-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#status> <http://www.w3.org/ns/shacl-test#approved> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#IRIOrLiteral> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#path> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/ns/shacl-test#dataGraph> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/property/nodeKind-001.ttl> <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/ns/shacl-test#shapesGraph> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/property/nodeKind-001.ttl> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#BlankNodeOrLiteral> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#path> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource> <urn:conformance:data> .
+_:c14n12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n12 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> .
+_:c14n12 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> <urn:conformance:data> .
+_:c14n12 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n12 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n12 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n12 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n12 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n12 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n12 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 .
+_:c14n12 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 <urn:conformance:data> .
+_:c14n12 <http://www.w3.org/ns/shacl#value> "Literal" .
+_:c14n12 <http://www.w3.org/ns/shacl#value> "Literal" <urn:conformance:data> .
+_:c14n13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n13 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> .
+_:c14n13 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> <urn:conformance:data> .
+_:c14n13 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n13 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n13 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n13 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n13 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n13 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n13 <http://www.w3.org/ns/shacl#sourceShape> _:c14n9 .
+_:c14n13 <http://www.w3.org/ns/shacl#sourceShape> _:c14n9 <urn:conformance:data> .
+_:c14n13 <http://www.w3.org/ns/shacl#value> "Literal" .
+_:c14n13 <http://www.w3.org/ns/shacl#value> "Literal" <urn:conformance:data> .
+_:c14n14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n14 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> .
+_:c14n14 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> <urn:conformance:data> .
+_:c14n14 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n14 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n14 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n14 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n14 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n14 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n14 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 .
+_:c14n14 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 <urn:conformance:data> .
+_:c14n14 <http://www.w3.org/ns/shacl#value> "Literal" .
+_:c14n14 <http://www.w3.org/ns/shacl#value> "Literal" <urn:conformance:data> .
+_:c14n15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n15 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> .
+_:c14n15 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> <urn:conformance:data> .
+_:c14n15 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n15 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n15 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n15 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n15 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n15 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n15 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 .
+_:c14n15 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 <urn:conformance:data> .
+_:c14n15 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> .
+_:c14n15 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+_:c14n16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n16 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> .
+_:c14n16 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> <urn:conformance:data> .
+_:c14n16 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n16 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n16 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n16 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n16 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n16 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n16 <http://www.w3.org/ns/shacl#sourceShape> _:c14n10 .
+_:c14n16 <http://www.w3.org/ns/shacl#sourceShape> _:c14n10 <urn:conformance:data> .
+_:c14n16 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> .
+_:c14n16 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+_:c14n17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n17 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> .
+_:c14n17 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> <urn:conformance:data> .
+_:c14n17 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n17 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n17 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n17 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n17 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n17 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n17 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 .
+_:c14n17 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 <urn:conformance:data> .
+_:c14n17 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> .
+_:c14n17 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+_:c14n18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n18 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> .
+_:c14n18 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> <urn:conformance:data> .
+_:c14n18 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n18 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n18 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n18 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n18 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n18 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n18 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 .
+_:c14n18 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 <urn:conformance:data> .
+_:c14n18 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> .
+_:c14n18 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+_:c14n19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n19 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> .
+_:c14n19 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> <urn:conformance:data> .
+_:c14n19 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n19 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n19 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n19 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n19 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n19 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n19 <http://www.w3.org/ns/shacl#sourceShape> _:c14n10 .
+_:c14n19 <http://www.w3.org/ns/shacl#sourceShape> _:c14n10 <urn:conformance:data> .
+_:c14n19 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> .
+_:c14n19 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#BlankNode> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#path> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n20 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> .
+_:c14n20 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> <urn:conformance:data> .
+_:c14n20 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n20 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n20 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n20 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n20 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n20 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n20 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 .
+_:c14n20 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 <urn:conformance:data> .
+_:c14n20 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> .
+_:c14n20 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+_:c14n21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n21 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRI> .
+_:c14n21 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRI> <urn:conformance:data> .
+_:c14n21 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n21 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n21 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n21 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n21 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n21 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n21 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 .
+_:c14n21 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 <urn:conformance:data> .
+_:c14n21 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> .
+_:c14n21 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+_:c14n22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n22 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRI> .
+_:c14n22 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRI> <urn:conformance:data> .
+_:c14n22 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n22 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n22 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n22 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n22 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n22 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n22 <http://www.w3.org/ns/shacl#sourceShape> _:c14n10 .
+_:c14n22 <http://www.w3.org/ns/shacl#sourceShape> _:c14n10 <urn:conformance:data> .
+_:c14n22 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> .
+_:c14n22 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+_:c14n23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n23 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRI> .
+_:c14n23 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRI> <urn:conformance:data> .
+_:c14n23 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n23 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n23 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n23 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n23 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n23 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n23 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 .
+_:c14n23 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 <urn:conformance:data> .
+_:c14n23 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> .
+_:c14n23 <http://www.w3.org/ns/shacl#value> <http://www.w3.org/2000/01/rdf-schema#Class> <urn:conformance:data> .
+_:c14n24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n24 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> .
+_:c14n24 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> <urn:conformance:data> .
+_:c14n24 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n24 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n24 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n24 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n24 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n24 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n24 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 .
+_:c14n24 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 <urn:conformance:data> .
+_:c14n24 <http://www.w3.org/ns/shacl#value> "Literal" .
+_:c14n24 <http://www.w3.org/ns/shacl#value> "Literal" <urn:conformance:data> .
+_:c14n25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n25 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> .
+_:c14n25 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> <urn:conformance:data> .
+_:c14n25 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n25 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n25 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n25 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n25 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n25 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n25 <http://www.w3.org/ns/shacl#sourceShape> _:c14n9 .
+_:c14n25 <http://www.w3.org/ns/shacl#sourceShape> _:c14n9 <urn:conformance:data> .
+_:c14n25 <http://www.w3.org/ns/shacl#value> "Literal" .
+_:c14n25 <http://www.w3.org/ns/shacl#value> "Literal" <urn:conformance:data> .
+_:c14n26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n26 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> .
+_:c14n26 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithIRIAndLiteral> <urn:conformance:data> .
+_:c14n26 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n26 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n26 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n26 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n26 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n26 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n26 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 .
+_:c14n26 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 <urn:conformance:data> .
+_:c14n26 <http://www.w3.org/ns/shacl#value> "Literal" .
+_:c14n26 <http://www.w3.org/ns/shacl#value> "Literal" <urn:conformance:data> .
+_:c14n27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n27 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNode> .
+_:c14n27 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNode> <urn:conformance:data> .
+_:c14n27 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n27 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n27 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n27 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n27 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n27 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n27 <http://www.w3.org/ns/shacl#sourceShape> _:c14n0 .
+_:c14n27 <http://www.w3.org/ns/shacl#sourceShape> _:c14n0 <urn:conformance:data> .
+_:c14n27 <http://www.w3.org/ns/shacl#value> _:c14n4 .
+_:c14n27 <http://www.w3.org/ns/shacl#value> _:c14n4 <urn:conformance:data> .
+_:c14n28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n28 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNode> .
+_:c14n28 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNode> <urn:conformance:data> .
+_:c14n28 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n28 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n28 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n28 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n28 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n28 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n28 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 .
+_:c14n28 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 <urn:conformance:data> .
+_:c14n28 <http://www.w3.org/ns/shacl#value> _:c14n4 .
+_:c14n28 <http://www.w3.org/ns/shacl#value> _:c14n4 <urn:conformance:data> .
+_:c14n29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n29 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNode> .
+_:c14n29 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNode> <urn:conformance:data> .
+_:c14n29 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n29 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n29 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n29 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n29 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n29 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n29 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 .
+_:c14n29 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 <urn:conformance:data> .
+_:c14n29 <http://www.w3.org/ns/shacl#value> _:c14n4 .
+_:c14n29 <http://www.w3.org/ns/shacl#value> _:c14n4 <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource> <urn:conformance:data> .
+_:c14n30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n30 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> .
+_:c14n30 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> <urn:conformance:data> .
+_:c14n30 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n30 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n30 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n30 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n30 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n30 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n30 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 .
+_:c14n30 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 <urn:conformance:data> .
+_:c14n30 <http://www.w3.org/ns/shacl#value> _:c14n3 .
+_:c14n30 <http://www.w3.org/ns/shacl#value> _:c14n3 <urn:conformance:data> .
+_:c14n31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n31 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> .
+_:c14n31 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> <urn:conformance:data> .
+_:c14n31 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n31 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n31 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n31 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n31 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n31 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n31 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 .
+_:c14n31 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 <urn:conformance:data> .
+_:c14n31 <http://www.w3.org/ns/shacl#value> _:c14n3 .
+_:c14n31 <http://www.w3.org/ns/shacl#value> _:c14n3 <urn:conformance:data> .
+_:c14n32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n32 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> .
+_:c14n32 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndIRI> <urn:conformance:data> .
+_:c14n32 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n32 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n32 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n32 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n32 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n32 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n32 <http://www.w3.org/ns/shacl#sourceShape> _:c14n0 .
+_:c14n32 <http://www.w3.org/ns/shacl#sourceShape> _:c14n0 <urn:conformance:data> .
+_:c14n32 <http://www.w3.org/ns/shacl#value> _:c14n3 .
+_:c14n32 <http://www.w3.org/ns/shacl#value> _:c14n3 <urn:conformance:data> .
+_:c14n33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n33 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> .
+_:c14n33 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> <urn:conformance:data> .
+_:c14n33 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n33 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n33 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n33 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n33 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n33 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n33 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 .
+_:c14n33 <http://www.w3.org/ns/shacl#sourceShape> _:c14n5 <urn:conformance:data> .
+_:c14n33 <http://www.w3.org/ns/shacl#value> _:c14n11 .
+_:c14n33 <http://www.w3.org/ns/shacl#value> _:c14n11 <urn:conformance:data> .
+_:c14n34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n34 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> .
+_:c14n34 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> <urn:conformance:data> .
+_:c14n34 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n34 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n34 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n34 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n34 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n34 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n34 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 .
+_:c14n34 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 <urn:conformance:data> .
+_:c14n34 <http://www.w3.org/ns/shacl#value> _:c14n11 .
+_:c14n34 <http://www.w3.org/ns/shacl#value> _:c14n11 <urn:conformance:data> .
+_:c14n35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n35 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> .
+_:c14n35 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithBlankNodeAndLiteral> <urn:conformance:data> .
+_:c14n35 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n35 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n35 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n35 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n35 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n35 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n35 <http://www.w3.org/ns/shacl#sourceShape> _:c14n0 .
+_:c14n35 <http://www.w3.org/ns/shacl#sourceShape> _:c14n0 <urn:conformance:data> .
+_:c14n35 <http://www.w3.org/ns/shacl#value> _:c14n11 .
+_:c14n35 <http://www.w3.org/ns/shacl#value> _:c14n11 <urn:conformance:data> .
+_:c14n36 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n36 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n36 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithLiteral> .
+_:c14n36 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithLiteral> <urn:conformance:data> .
+_:c14n36 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n36 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n36 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n36 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n36 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n36 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n36 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 .
+_:c14n36 <http://www.w3.org/ns/shacl#sourceShape> _:c14n2 <urn:conformance:data> .
+_:c14n36 <http://www.w3.org/ns/shacl#value> "Literal" .
+_:c14n36 <http://www.w3.org/ns/shacl#value> "Literal" <urn:conformance:data> .
+_:c14n37 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n37 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n37 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithLiteral> .
+_:c14n37 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithLiteral> <urn:conformance:data> .
+_:c14n37 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n37 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n37 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n37 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n37 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n37 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n37 <http://www.w3.org/ns/shacl#sourceShape> _:c14n9 .
+_:c14n37 <http://www.w3.org/ns/shacl#sourceShape> _:c14n9 <urn:conformance:data> .
+_:c14n37 <http://www.w3.org/ns/shacl#value> "Literal" .
+_:c14n37 <http://www.w3.org/ns/shacl#value> "Literal" <urn:conformance:data> .
+_:c14n38 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n38 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n38 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithLiteral> .
+_:c14n38 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#InstanceWithLiteral> <urn:conformance:data> .
+_:c14n38 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> .
+_:c14n38 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n38 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n38 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n38 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> .
+_:c14n38 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#NodeKindConstraintComponent> <urn:conformance:data> .
+_:c14n38 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 .
+_:c14n38 <http://www.w3.org/ns/shacl#sourceShape> _:c14n8 <urn:conformance:data> .
+_:c14n38 <http://www.w3.org/ns/shacl#value> "Literal" .
+_:c14n38 <http://www.w3.org/ns/shacl#value> "Literal" <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#Literal> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#path> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/property/nodeKind-001> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:c14n7 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n12 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n12 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n13 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n13 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n14 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n14 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n15 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n15 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n16 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n16 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n17 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n17 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n18 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n18 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n19 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n19 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n20 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n20 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n21 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n21 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n22 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n22 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n23 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n23 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n24 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n24 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n25 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n25 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n26 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n26 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n27 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n27 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n28 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n28 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n29 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n29 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n30 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n30 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n31 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n31 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n32 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n32 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n33 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n33 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n34 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n34 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n35 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n35 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n36 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n36 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n37 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n37 <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n38 .
+_:c14n7 <http://www.w3.org/ns/shacl#result> _:c14n38 <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#IRI> <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/ns/shacl#path> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#BlankNodeOrIRI> <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/ns/shacl#path> <http://datashapes.org/sh/tests/core/property/nodeKind-001.test#myProperty> <urn:conformance:data> .

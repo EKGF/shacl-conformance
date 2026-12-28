@@ -1,0 +1,2 @@
+<http://example.com/ns#Grandma> <http://example.com/ns#youngestOffspring> <http://example.com/ns#Granddaughter> .
+<http://example.com/ns#Son> <http://example.com/ns#youngestOffspring> <http://example.com/ns#Granddaughter> .

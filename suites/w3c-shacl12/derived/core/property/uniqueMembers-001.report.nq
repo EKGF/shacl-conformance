@@ -1,0 +1,76 @@
+<http://example.com/ns#PersonShape-preferences> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> <urn:conformance:data> .
+<http://example.com/ns#PersonShape-preferences> <http://www.w3.org/ns/shacl#path> <http://example.com/ns#preferences> <urn:conformance:data> .
+<http://example.com/ns#PersonShape-preferences> <http://www.w3.org/ns/shacl#uniqueMembers> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
+<http://example.com/ns#PersonShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:data> .
+<http://example.com/ns#PersonShape> <http://www.w3.org/ns/shacl#property> <http://example.com/ns#PersonShape-preferences> <urn:conformance:data> .
+<http://example.com/ns#PersonShape> <http://www.w3.org/ns/shacl#targetClass> <http://example.com/ns#Person> <urn:conformance:data> .
+<http://example.com/ns#person1> <http://example.com/ns#preferences> _:c14n1 <urn:conformance:data> .
+<http://example.com/ns#person1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Person> <urn:conformance:data> .
+<http://example.com/ns#person2> <http://example.com/ns#preferences> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
+<http://example.com/ns#person2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Person> <urn:conformance:data> .
+<http://example.com/ns#person3> <http://example.com/ns#preferences> _:c14n3 <urn:conformance:data> .
+<http://example.com/ns#person3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Person> <urn:conformance:data> .
+<http://example.com/ns#person4> <http://example.com/ns#preferences> <http://example.com/ns#notAList> <urn:conformance:data> .
+<http://example.com/ns#person4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Person> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/property/uniqueMembers-001.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#Manifest> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/property/uniqueMembers-001.ttl> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#entries> _:c14n2 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/property/uniqueMembers-001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl-test#Validate> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/property/uniqueMembers-001> <http://www.w3.org/2000/01/rdf-schema#label> "Test of sh:uniqueMembers on property shape 001" <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/property/uniqueMembers-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#action> _:c14n6 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/property/uniqueMembers-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#requires> <http://www.w3.org/ns/shacl-test#Core> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/property/uniqueMembers-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#result> _:c14n5 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/property/uniqueMembers-001> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#status> <http://www.w3.org/ns/shacl-test#approved> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#person4> .
+_:c14n0 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#person4> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#preferences> .
+_:c14n0 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#preferences> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n0 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#UniqueMembersConstraintComponent> .
+_:c14n0 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#UniqueMembersConstraintComponent> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#sourceShape> <http://example.com/ns#PersonShape-preferences> .
+_:c14n0 <http://www.w3.org/ns/shacl#sourceShape> <http://example.com/ns#PersonShape-preferences> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#value> <http://example.com/ns#notAList> .
+_:c14n0 <http://www.w3.org/ns/shacl#value> <http://example.com/ns#notAList> <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "coffee" <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c14n8 <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "tea" <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c14n9 <urn:conformance:data> .
+_:c14n11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "tea" <urn:conformance:data> .
+_:c14n11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c14n4 <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/property/uniqueMembers-001> <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "coffee" <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c14n11 <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "coffee" <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c14n10 <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:c14n5 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#result> _:c14n0 .
+_:c14n5 <http://www.w3.org/ns/shacl#result> _:c14n0 <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#result> _:c14n7 .
+_:c14n5 <http://www.w3.org/ns/shacl#result> _:c14n7 <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl-test#dataGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/property/uniqueMembers-001.ttl> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl-test#shapesGraph> <https://w3c.github.io/data-shapes/shacl12-test-suite/tests/core/property/uniqueMembers-001.ttl> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#person3> .
+_:c14n7 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/ns#person3> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#preferences> .
+_:c14n7 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/ns#preferences> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n7 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#UniqueMembersConstraintComponent> .
+_:c14n7 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#UniqueMembersConstraintComponent> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#sourceShape> <http://example.com/ns#PersonShape-preferences> .
+_:c14n7 <http://www.w3.org/ns/shacl#sourceShape> <http://example.com/ns#PersonShape-preferences> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#value> _:c14n3 .
+_:c14n7 <http://www.w3.org/ns/shacl#value> _:c14n3 <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "tea" <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "tea" <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .

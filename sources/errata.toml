@@ -1,0 +1,27 @@
+# Tests of the W3C whose expected result can't count. scripts/update_w3c.py puts them into the index. The file of the W3C stays as it is.
+# docs/w3c.md has the evidence at more length, and the mistakes that change no result.
+
+[[erratum]]
+id = "path-that-is-a-list-and-an-inverse"
+suite = "w3c-shacl10"
+cases = ["core-path-path-strange-001", "core-path-path-strange-002"]
+class = "wrong-file"
+reason = """
+Nobody can say what is right. The blank node in sh:path is a list, and it is also the subject of sh:inversePath. \
+First reading: the path is ill-formed. SHACL 1.0, section 2.3.1, says that a path satisfies exactly one of the syntax rules, and this \
+node has the marks of two. For ill-formed shapes the result is undefined (section 3.4.2). The Working Group reads it so: it removed both \
+tests from the suite for 1.2, "because they are based on malformed shapes graphs". \
+Second reading: the path is a sequence, as the test expects. The rule for an inverse path asks for a node with exactly one triple. This one has \
+more, so only the rule for a sequence is satisfied. That a list has other triples too is only discouraged, in a note."""
+reference = "https://github.com/w3c/data-shapes/commit/7b519cb6"
+
+[[erratum]]
+id = "shapes-graph-variable-is-optional"
+suite = "w3c-shacl10"
+cases = ["sparql-pre-binding-shapesGraph-001"]
+class = "wrong-label"
+reason = """
+Two answers are right, and the test allows only one. The query uses $shapesGraph. SHACL 1.0, section 5.3.1: "Not all SHACL-SPARQL processors \
+need to support this variable. Processors that do not support the variable shapesGraph MUST report a failure". So a processor of SHACL-SPARQL \
+may give the expected report, or report a failure. The suite for 1.2 doesn't have this test."""
+reference = "https://www.w3.org/TR/2017/REC-shacl-20170720/#sparql-constraints-prebound"

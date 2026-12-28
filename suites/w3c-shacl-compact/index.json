@@ -1,0 +1,1902 @@
+{
+  "format": 1,
+  "suite": {
+    "id": "w3c-shacl-compact",
+    "title": "Tests of the W3C for the SHACL Compact Syntax",
+    "source": "https://github.com/w3c/data-shapes/tree/1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439/shacl-compact-syntax",
+    "retrieved": "2026-12-28",
+    "licence": "https://www.w3.org/copyright/software-license-2023/",
+    "archive": null
+  },
+  "cases": [
+    {
+      "id": "valid-array-in",
+      "name": "valid/array-in",
+      "iri": null,
+      "title": "Compact syntax: array-in",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/array-in.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/array-in.shaclc",
+          "declared_encoding": null,
+          "sha256": "245e5f71d3fac33058f3c87446e06dbd0ae127e880fd23bdebb46fdda686d2ba",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/array-in.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/array-in.ttl",
+          "declared_encoding": null,
+          "sha256": "64e5eeec82eefdcedb9eea82b8845b2293d94da8aaa9a77ed4c2f718c10f84f5",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-array-in/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-array-in/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-basic-shape",
+      "name": "valid/basic-shape",
+      "iri": null,
+      "title": "Compact syntax: basic-shape",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/basic-shape.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/basic-shape.shaclc",
+          "declared_encoding": null,
+          "sha256": "9bc8ac310c7e6601d76939e4db30b457ced5c3a2bc320315b13eb6175fb5b460",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/basic-shape.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/basic-shape.ttl",
+          "declared_encoding": null,
+          "sha256": "bd90967b324bff85f1aaa6333092a96b04c35383861d4f431842692fd4e237b4",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-basic-shape/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-basic-shape/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-basic-shape-iri",
+      "name": "valid/basic-shape-iri",
+      "iri": null,
+      "title": "Compact syntax: basic-shape-iri",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/basic-shape-iri.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/basic-shape-iri.shaclc",
+          "declared_encoding": null,
+          "sha256": "98034b308514add0655afd5f4f3599feacebd6d8a9fcdc39cef9f9248908ab3c",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/basic-shape-iri.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/basic-shape-iri.ttl",
+          "declared_encoding": null,
+          "sha256": "0aae53a1582cb10bf56d0c8776e29d7bc34d55a2941d47d1de61047fd4330325",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-basic-shape-iri/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-basic-shape-iri/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-basic-shape-with-target",
+      "name": "valid/basic-shape-with-target",
+      "iri": null,
+      "title": "Compact syntax: basic-shape-with-target",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/basic-shape-with-target.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/basic-shape-with-target.shaclc",
+          "declared_encoding": null,
+          "sha256": "ded09ff1ed582b52a115d737b9da0471bbe920400b649871103cb9ca69ff50aa",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/basic-shape-with-target.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/basic-shape-with-target.ttl",
+          "declared_encoding": null,
+          "sha256": "c6a2f22d9264c39f8a3d6f58d84fe302fc9b39672b1d35ce5f396c7d272f8965",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-basic-shape-with-target/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-basic-shape-with-target/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-basic-shape-with-targets",
+      "name": "valid/basic-shape-with-targets",
+      "iri": null,
+      "title": "Compact syntax: basic-shape-with-targets",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/basic-shape-with-targets.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/basic-shape-with-targets.shaclc",
+          "declared_encoding": null,
+          "sha256": "88d0265d70fb220e90af94455afcfa123866e5e3435c9e74502f89556d7a9c2c",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/basic-shape-with-targets.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/basic-shape-with-targets.ttl",
+          "declared_encoding": null,
+          "sha256": "363df20783a82bd381b3cd93081feb16e0797f06b524eef937c102a708a16ef5",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-basic-shape-with-targets/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-basic-shape-with-targets/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-class",
+      "name": "valid/class",
+      "iri": null,
+      "title": "Compact syntax: class",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/class.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/class.shaclc",
+          "declared_encoding": null,
+          "sha256": "1533ecfbf4ab0997d76dd391faaaf0f4c9dd791ea4a992db2afdfd6af5113a21",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/class.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/class.ttl",
+          "declared_encoding": null,
+          "sha256": "2c9a2f0177eca314141a3e5c7597d270d03fd157add364462678a8f018f2cb81",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-class/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-class/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-comment",
+      "name": "valid/comment",
+      "iri": null,
+      "title": "Compact syntax: comment",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/comment.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/comment.shaclc",
+          "declared_encoding": null,
+          "sha256": "29cfa705364efabf43e962024190fdf8ddc0ba131bd208cd1ee400ac90df0992",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/comment.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/comment.ttl",
+          "declared_encoding": null,
+          "sha256": "3dda48a20408243ada056ca817525e850854e40ede26d4e098509b65d91ebb3e",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-comment/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-comment/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-complex1",
+      "name": "valid/complex1",
+      "iri": null,
+      "title": "Compact syntax: complex1",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/complex1.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/complex1.shaclc",
+          "declared_encoding": null,
+          "sha256": "e4bc718f08f53741cad49b584bf411b10f18574ed5cdbf2a208e1a9b3cd495d9",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/complex1.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/complex1.ttl",
+          "declared_encoding": null,
+          "sha256": "cb9032a426870578fa382651ee00b6cbe373e1d056303093801f4276bd24624f",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-complex1/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-complex1/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-complex2",
+      "name": "valid/complex2",
+      "iri": null,
+      "title": "Compact syntax: complex2",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/complex2.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/complex2.shaclc",
+          "declared_encoding": null,
+          "sha256": "bf75c6665bfe8a0e26a8248104a543413c7cd046cd414866e309eca12487fa7e",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/complex2.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/complex2.ttl",
+          "declared_encoding": null,
+          "sha256": "4e44c6ec8ba70768b2ec737c3bad88c7df76bcfb66cb96e50c9f8837a5e86435",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-complex2/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-complex2/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-count-0-1",
+      "name": "valid/count-0-1",
+      "iri": null,
+      "title": "Compact syntax: count-0-1",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/count-0-1.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/count-0-1.shaclc",
+          "declared_encoding": null,
+          "sha256": "5e93cbf113195b8256eaa6fdc4ff87d3042de9f2879eaede907dbc3abd53f47e",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/count-0-1.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/count-0-1.ttl",
+          "declared_encoding": null,
+          "sha256": "90831f6a8c0e68d16798830db791f6d869d09b805c8935c9e94083693109d11e",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-count-0-1/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-count-0-1/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-count-0-unlimited",
+      "name": "valid/count-0-unlimited",
+      "iri": null,
+      "title": "Compact syntax: count-0-unlimited",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/count-0-unlimited.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/count-0-unlimited.shaclc",
+          "declared_encoding": null,
+          "sha256": "9910d62f6f66dd4c81541889583cc37c609c69e5483eee49a59e3b2585cc052b",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/count-0-unlimited.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/count-0-unlimited.ttl",
+          "declared_encoding": null,
+          "sha256": "8b643196c7f6fb1ed32785c09f4255da931272b0e92fe350949a0354565a91d0",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-count-0-unlimited/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-count-0-unlimited/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-count-1-2",
+      "name": "valid/count-1-2",
+      "iri": null,
+      "title": "Compact syntax: count-1-2",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/count-1-2.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/count-1-2.shaclc",
+          "declared_encoding": null,
+          "sha256": "f29fb692035239ca7c7447fb6130e9e35be78e76a88b2cfb07d3cbb2b2b83902",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/count-1-2.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/count-1-2.ttl",
+          "declared_encoding": null,
+          "sha256": "f38bd905a30187f5cbc24b840c797a466ced0b9f4f799fa34801020d3628ee13",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-count-1-2/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-count-1-2/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-count-1-unlimited",
+      "name": "valid/count-1-unlimited",
+      "iri": null,
+      "title": "Compact syntax: count-1-unlimited",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/count-1-unlimited.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/count-1-unlimited.shaclc",
+          "declared_encoding": null,
+          "sha256": "a85bca28bcfbd5d30260194ab9da642e1129542f5b9feb3a5f7398bb4df66e06",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/count-1-unlimited.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/count-1-unlimited.ttl",
+          "declared_encoding": null,
+          "sha256": "1cae3bd0791ee11fa55f5925a2966753ad101d0e2d89c777eb57c2e3be0209f4",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-count-1-unlimited/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-count-1-unlimited/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-datatype",
+      "name": "valid/datatype",
+      "iri": null,
+      "title": "Compact syntax: datatype",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/datatype.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/datatype.shaclc",
+          "declared_encoding": null,
+          "sha256": "69e832173a0349c765eca1b6a4fbdb3322082439af1c7202e316ed4e5902c46d",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/datatype.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/datatype.ttl",
+          "declared_encoding": null,
+          "sha256": "666a7c7756c62f04af7e5f8f5f57a98fccb4b708a77ecd1434bd77d4d8f4dd36",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-datatype/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-datatype/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-directives",
+      "name": "valid/directives",
+      "iri": null,
+      "title": "Compact syntax: directives",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/directives.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/directives.shaclc",
+          "declared_encoding": null,
+          "sha256": "bf40c8290fc9abe0e285d92da8b956e79c3f6d55754870e421d268def5a29248",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/directives.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/directives.ttl",
+          "declared_encoding": null,
+          "sha256": "2b672b52b617fda98f7ef6eee8965b8f377b39138851f2c9e0931e86ac690af8",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-directives/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-directives/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-empty",
+      "name": "valid/empty",
+      "iri": null,
+      "title": "Compact syntax: empty",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/empty.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/empty.shaclc",
+          "declared_encoding": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/empty.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/empty.ttl",
+          "declared_encoding": null,
+          "sha256": "bdd45b7ca54b456c4230528a4444b252c8a4ca44cd2c0497e5108ee5c6722e55",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-empty/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-empty/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-nestedShape",
+      "name": "valid/nestedShape",
+      "iri": null,
+      "title": "Compact syntax: nestedShape",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/nestedShape.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/nestedShape.shaclc",
+          "declared_encoding": null,
+          "sha256": "02f589823d808ef3d2092b4ea4d8ee81a4da62f5a84976c8c856bf509e26cdf0",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/nestedShape.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/nestedShape.ttl",
+          "declared_encoding": null,
+          "sha256": "70a022447b9b875a6c3fe6fd008a0af33d17c3c17d29b7ee9d3c5a117cb8f377",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-nestedShape/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-nestedShape/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-node-or-2",
+      "name": "valid/node-or-2",
+      "iri": null,
+      "title": "Compact syntax: node-or-2",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/node-or-2.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/node-or-2.shaclc",
+          "declared_encoding": null,
+          "sha256": "ed8e6aaa200864799c0c49f085edd2bba0b901b50cd797b8953840270b10a7c9",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/node-or-2.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/node-or-2.ttl",
+          "declared_encoding": null,
+          "sha256": "af570f7e2f0d3d6e955a3606aa20c3b0e3166189b0ca0bdf51f063f5b28e0e0d",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-node-or-2/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-node-or-2/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-node-or-3-not",
+      "name": "valid/node-or-3-not",
+      "iri": null,
+      "title": "Compact syntax: node-or-3-not",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/node-or-3-not.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/node-or-3-not.shaclc",
+          "declared_encoding": null,
+          "sha256": "d927838cdb111f5ef771454d66416489a8e70756386230bce5fcfcf86e4ba8e7",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/node-or-3-not.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/node-or-3-not.ttl",
+          "declared_encoding": null,
+          "sha256": "244999541b57b4b82361c4992fbbad941ba54ba2c78bd9ef84a6ce8f41047b1c",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-node-or-3-not/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-node-or-3-not/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-nodeKind",
+      "name": "valid/nodeKind",
+      "iri": null,
+      "title": "Compact syntax: nodeKind",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/nodeKind.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/nodeKind.shaclc",
+          "declared_encoding": null,
+          "sha256": "9b8e2fea6038f772b1b7c0fcc9f251f56f1a9349c70457bad6a8394b201476f3",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/nodeKind.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/nodeKind.ttl",
+          "declared_encoding": null,
+          "sha256": "6e5f6a276c26c95713bcd50051a4f54d6a54780867938e537fcd64da8f0f8671",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-nodeKind/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-nodeKind/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-path-alternative",
+      "name": "valid/path-alternative",
+      "iri": null,
+      "title": "Compact syntax: path-alternative",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/path-alternative.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-alternative.shaclc",
+          "declared_encoding": null,
+          "sha256": "cf239e4bb503dd6acac1d9d9f5202035f06ee9f3932c7e2b2b451ba3c1015cb5",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/path-alternative.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-alternative.ttl",
+          "declared_encoding": null,
+          "sha256": "310c9bcd86b0134e6aa4318d7083c5f9dee2242d73c876431680a97fb26460cf",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-path-alternative/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-path-alternative/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-path-complex",
+      "name": "valid/path-complex",
+      "iri": null,
+      "title": "Compact syntax: path-complex",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/path-complex.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-complex.shaclc",
+          "declared_encoding": null,
+          "sha256": "efb8e8e71d7fa5162e7b9d369fe49a07f3dada1e07392562d05c92c9001cf25f",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/path-complex.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-complex.ttl",
+          "declared_encoding": null,
+          "sha256": "cbd768ddabbe107a48edecc30ad1510a89f9c508030b84439b3caaacf7b19754",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-path-complex/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-path-complex/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-path-inverse",
+      "name": "valid/path-inverse",
+      "iri": null,
+      "title": "Compact syntax: path-inverse",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/path-inverse.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-inverse.shaclc",
+          "declared_encoding": null,
+          "sha256": "d3f51b547d561dfd204896bf506b69ab0e084d91d988120dfa5b5d1f72a43a7d",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/path-inverse.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-inverse.ttl",
+          "declared_encoding": null,
+          "sha256": "619982bbd59d7969238600dd14b15fd3d84c7018b8ffe6b3befe4249f97e2530",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-path-inverse/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-path-inverse/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-path-oneOrMore",
+      "name": "valid/path-oneOrMore",
+      "iri": null,
+      "title": "Compact syntax: path-oneOrMore",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/path-oneOrMore.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-oneOrMore.shaclc",
+          "declared_encoding": null,
+          "sha256": "8f53f2c3131fb1683e85ec88c65b55bedaad31f955bb2de9246e8c1f394a908e",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/path-oneOrMore.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-oneOrMore.ttl",
+          "declared_encoding": null,
+          "sha256": "1cf1a0fea410a007cd530ae2670d29557f8461d5e65a7a44e8082cb719e29e61",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-path-oneOrMore/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-path-oneOrMore/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-path-sequence",
+      "name": "valid/path-sequence",
+      "iri": null,
+      "title": "Compact syntax: path-sequence",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/path-sequence.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-sequence.shaclc",
+          "declared_encoding": null,
+          "sha256": "954adf9b685a3ce5e841af86c8e6eb5ee44b0528dcf9e976a92423dbaa1c8607",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/path-sequence.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-sequence.ttl",
+          "declared_encoding": null,
+          "sha256": "835d03dfc9ab3d8025c29263f5c46b4f404864086cbfff8e0667a40c52d0c12c",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-path-sequence/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-path-sequence/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-path-zeroOrMore",
+      "name": "valid/path-zeroOrMore",
+      "iri": null,
+      "title": "Compact syntax: path-zeroOrMore",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/path-zeroOrMore.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-zeroOrMore.shaclc",
+          "declared_encoding": null,
+          "sha256": "b2e2760922d29c11a0d01bec64545bb0bed7d8b53ef3620fdd6d504cce70a12c",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/path-zeroOrMore.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-zeroOrMore.ttl",
+          "declared_encoding": null,
+          "sha256": "02ba58a50fada876f0c984b1f5365e81babda49634be24817b6d69d99668f004",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-path-zeroOrMore/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-path-zeroOrMore/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-path-zeroOrOne",
+      "name": "valid/path-zeroOrOne",
+      "iri": null,
+      "title": "Compact syntax: path-zeroOrOne",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/path-zeroOrOne.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-zeroOrOne.shaclc",
+          "declared_encoding": null,
+          "sha256": "cb3525dbdf738076a888f0376009e800f6f831d509419ac38b398370f6a127ed",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/path-zeroOrOne.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/path-zeroOrOne.ttl",
+          "declared_encoding": null,
+          "sha256": "dcd0fc216699d72e0539af3a0811d209128d69bb87c187a7c1ad25de15a37ff6",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-path-zeroOrOne/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-path-zeroOrOne/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-property-empty",
+      "name": "valid/property-empty",
+      "iri": null,
+      "title": "Compact syntax: property-empty",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/property-empty.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/property-empty.shaclc",
+          "declared_encoding": null,
+          "sha256": "0092c055eebbe8487acd465b0dfb6c52125e4e49e3136261d45ad68ba7c95cd3",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/property-empty.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/property-empty.ttl",
+          "declared_encoding": null,
+          "sha256": "4946c9dfad198b1d0ae550bf44ba19f6291ddc29397f3f4ebad18ad01485e6e0",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-property-empty/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-property-empty/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-property-not",
+      "name": "valid/property-not",
+      "iri": null,
+      "title": "Compact syntax: property-not",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/property-not.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/property-not.shaclc",
+          "declared_encoding": null,
+          "sha256": "84aae9ffdf8f35490d80b49a1fc0cda74b6df74dca859ddd3bf6e8d031287085",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/property-not.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/property-not.ttl",
+          "declared_encoding": null,
+          "sha256": "1abbb0760eac8d2ceb01beea89e4882148b5cf8fa3678efa56b6c65dced4fe93",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-property-not/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-property-not/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-property-or-2",
+      "name": "valid/property-or-2",
+      "iri": null,
+      "title": "Compact syntax: property-or-2",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/property-or-2.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/property-or-2.shaclc",
+          "declared_encoding": null,
+          "sha256": "6e94fcb7bdacbda985064afa42dcfbab995b2090df73f99f9780899ffd46a049",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/property-or-2.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/property-or-2.ttl",
+          "declared_encoding": null,
+          "sha256": "e32ff2b6ddbd171582987bdccac8026be052795e43e614fb93f8c7820bd4b4bb",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-property-or-2/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-property-or-2/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-property-or-3",
+      "name": "valid/property-or-3",
+      "iri": null,
+      "title": "Compact syntax: property-or-3",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/property-or-3.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/property-or-3.shaclc",
+          "declared_encoding": null,
+          "sha256": "efa069ff8223f1a7a8967e56c2abbaffef176805683dd36ca69f959c404c039a",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/property-or-3.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/property-or-3.ttl",
+          "declared_encoding": null,
+          "sha256": "0a5d97bc4b11c7b368ebd3a25f6720362d7a944097f9e38f267bfe8cbf1b4fe3",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-property-or-3/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-property-or-3/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "valid-shapeRef",
+      "name": "valid/shapeRef",
+      "iri": null,
+      "title": "Compact syntax: shapeRef",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "compact",
+          "path": "tests/valid/shapeRef.shaclc",
+          "media_type": "text/shaclc",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/shapeRef.shaclc",
+          "declared_encoding": null,
+          "sha256": "b7e6dbec96013a0470107a0b80b037248f06d20d2545d3d1e40383ab47f27457",
+          "derived_from": null
+        },
+        {
+          "name": "turtle",
+          "path": "tests/valid/shapeRef.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/data-shapes/shacl-compact-syntax/tests/valid/shapeRef.ttl",
+          "declared_encoding": null,
+          "sha256": "eb2b96f4aee309c1e8bb3fab7f016c5aeca60910427667c531acd8f27f32fc1c",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "valid-shapeRef/read",
+          "kind": "read",
+          "document": "compact",
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "valid-shapeRef/same",
+          "kind": "same",
+          "documents": [
+            "compact",
+            "turtle"
+          ],
+          "profiles": [
+            "shacl10-compact-syntax",
+            "shacl12-compact-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

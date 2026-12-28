@@ -1,0 +1,2 @@
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://example.com/ns#Bob> .
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> <http://example.com/ns#Dan> .

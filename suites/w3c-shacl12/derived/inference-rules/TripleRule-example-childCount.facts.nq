@@ -1,0 +1,1 @@
+<http://example.com/ns#Dad> <http://example.com/ns#childCount> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .

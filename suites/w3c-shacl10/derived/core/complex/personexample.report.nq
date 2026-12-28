@@ -1,0 +1,104 @@
+<http://datashapes.org/sh/tests/core/complex/personexample.test#Alice> <http://datashapes.org/sh/tests/core/complex/personexample.test#ssn> "987-65-432A" <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#Alice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/complex/personexample.test#Person> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#Bob> <http://datashapes.org/sh/tests/core/complex/personexample.test#ssn> "123-45-6789" <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#Bob> <http://datashapes.org/sh/tests/core/complex/personexample.test#ssn> "124-35-6789" <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#Bob> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/complex/personexample.test#Person> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#Calvin> <http://datashapes.org/sh/tests/core/complex/personexample.test#birthDate> "1999-09-09"^^<http://www.w3.org/2001/XMLSchema#date> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#Calvin> <http://datashapes.org/sh/tests/core/complex/personexample.test#worksFor> <http://datashapes.org/sh/tests/core/complex/personexample.test#UntypedCompany> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#Calvin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://datashapes.org/sh/tests/core/complex/personexample.test#Person> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#PersonShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#PersonShape> <http://www.w3.org/ns/shacl#closed> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#PersonShape> <http://www.w3.org/ns/shacl#ignoredProperties> _:c14n4 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#PersonShape> <http://www.w3.org/ns/shacl#property> _:c14n1 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#PersonShape> <http://www.w3.org/ns/shacl#property> _:c14n11 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#PersonShape> <http://www.w3.org/ns/shacl#property> _:c14n7 <urn:conformance:data> .
+<http://datashapes.org/sh/tests/core/complex/personexample.test#PersonShape> <http://www.w3.org/ns/shacl#targetClass> <http://datashapes.org/sh/tests/core/complex/personexample.test#Person> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/complex/personexample.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#Manifest> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/complex/personexample.ttl> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#entries> _:c14n3 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/complex/personexample> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl-test#Validate> <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/complex/personexample> <http://www.w3.org/2000/01/rdf-schema#label> "Test of personexample" <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/complex/personexample> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#action> _:c14n9 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/complex/personexample> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#result> _:c14n0 <urn:conformance:data> .
+<https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/complex/personexample> <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#status> <http://www.w3.org/ns/shacl-test#approved> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:c14n0 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#result> _:c14n10 .
+_:c14n0 <http://www.w3.org/ns/shacl#result> _:c14n10 <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#result> _:c14n5 .
+_:c14n0 <http://www.w3.org/ns/shacl#result> _:c14n5 <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#result> _:c14n6 .
+_:c14n0 <http://www.w3.org/ns/shacl#result> _:c14n6 <urn:conformance:data> .
+_:c14n0 <http://www.w3.org/ns/shacl#result> _:c14n8 .
+_:c14n0 <http://www.w3.org/ns/shacl#result> _:c14n8 <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/ns/shacl#class> <http://datashapes.org/sh/tests/core/complex/personexample.test#Company> <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#IRI> <urn:conformance:data> .
+_:c14n1 <http://www.w3.org/ns/shacl#path> <http://datashapes.org/sh/tests/core/complex/personexample.test#worksFor> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/complex/personexample.test#Alice> .
+_:c14n10 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/complex/personexample.test#Alice> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/complex/personexample.test#ssn> .
+_:c14n10 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/complex/personexample.test#ssn> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n10 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#PatternConstraintComponent> .
+_:c14n10 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#PatternConstraintComponent> <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#sourceShape> _:c14n7 .
+_:c14n10 <http://www.w3.org/ns/shacl#sourceShape> _:c14n7 <urn:conformance:data> .
+_:c14n10 <http://www.w3.org/ns/shacl#value> "987-65-432A" .
+_:c14n10 <http://www.w3.org/ns/shacl#value> "987-65-432A" <urn:conformance:data> .
+_:c14n11 <http://www.w3.org/ns/shacl#name> "employee" <urn:conformance:data> .
+_:c14n11 <http://www.w3.org/ns/shacl#path> _:c14n2 <urn:conformance:data> .
+_:c14n2 <http://www.w3.org/ns/shacl#inversePath> <http://datashapes.org/sh/tests/core/complex/personexample.test#worksFor> <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/complex/personexample> <urn:conformance:data> .
+_:c14n3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:conformance:data> .
+_:c14n4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/complex/personexample.test#Bob> .
+_:c14n5 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/complex/personexample.test#Bob> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/complex/personexample.test#ssn> .
+_:c14n5 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/complex/personexample.test#ssn> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n5 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MaxCountConstraintComponent> .
+_:c14n5 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MaxCountConstraintComponent> <urn:conformance:data> .
+_:c14n5 <http://www.w3.org/ns/shacl#sourceShape> _:c14n7 .
+_:c14n5 <http://www.w3.org/ns/shacl#sourceShape> _:c14n7 <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/complex/personexample.test#Calvin> .
+_:c14n6 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/complex/personexample.test#Calvin> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/complex/personexample.test#worksFor> .
+_:c14n6 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/complex/personexample.test#worksFor> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n6 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#ClassConstraintComponent> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#ClassConstraintComponent> <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceShape> _:c14n1 .
+_:c14n6 <http://www.w3.org/ns/shacl#sourceShape> _:c14n1 <urn:conformance:data> .
+_:c14n6 <http://www.w3.org/ns/shacl#value> <http://datashapes.org/sh/tests/core/complex/personexample.test#UntypedCompany> .
+_:c14n6 <http://www.w3.org/ns/shacl#value> <http://datashapes.org/sh/tests/core/complex/personexample.test#UntypedCompany> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#datatype> <http://www.w3.org/2001/XMLSchema#string> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#maxCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#path> <http://datashapes.org/sh/tests/core/complex/personexample.test#ssn> <urn:conformance:data> .
+_:c14n7 <http://www.w3.org/ns/shacl#pattern> "^\\d{3}-\\d{2}-\\d{4}$" <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c14n8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/complex/personexample.test#Calvin> .
+_:c14n8 <http://www.w3.org/ns/shacl#focusNode> <http://datashapes.org/sh/tests/core/complex/personexample.test#Calvin> <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/complex/personexample.test#birthDate> .
+_:c14n8 <http://www.w3.org/ns/shacl#resultPath> <http://datashapes.org/sh/tests/core/complex/personexample.test#birthDate> <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c14n8 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#ClosedConstraintComponent> .
+_:c14n8 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#ClosedConstraintComponent> <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/complex/personexample.test#PersonShape> .
+_:c14n8 <http://www.w3.org/ns/shacl#sourceShape> <http://datashapes.org/sh/tests/core/complex/personexample.test#PersonShape> <urn:conformance:data> .
+_:c14n8 <http://www.w3.org/ns/shacl#value> "1999-09-09"^^<http://www.w3.org/2001/XMLSchema#date> .
+_:c14n8 <http://www.w3.org/ns/shacl#value> "1999-09-09"^^<http://www.w3.org/2001/XMLSchema#date> <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/ns/shacl-test#dataGraph> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/complex/personexample.ttl> <urn:conformance:data> .
+_:c14n9 <http://www.w3.org/ns/shacl-test#shapesGraph> <https://w3c.github.io/data-shapes/data-shapes-test-suite/tests/core/complex/personexample.ttl> <urn:conformance:data> .

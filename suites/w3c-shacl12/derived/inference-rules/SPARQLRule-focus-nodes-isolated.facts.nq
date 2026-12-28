@@ -1,0 +1,3 @@
+<http://example.com/ns#N1> <http://example.com/ns#first> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://example.com/ns#N2> <http://example.com/ns#first> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://example.com/ns#N3> <http://example.com/ns#first> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .

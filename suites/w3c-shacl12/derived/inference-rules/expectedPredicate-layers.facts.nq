@@ -1,0 +1,2 @@
+<http://example.com/ns#SmallSquare> <http://example.com/ns#height> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.com/ns#SmallSquare> <http://example.com/ns#isSmall> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .

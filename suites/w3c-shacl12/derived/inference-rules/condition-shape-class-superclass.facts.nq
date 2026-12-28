@@ -1,0 +1,1 @@
+<http://example.com/ns#NamedRectangle> <http://example.com/ns#checked> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .

@@ -1,0 +1,4 @@
+<http://example.com/ns#A> <http://example.com/ns#p1> <http://example.com/ns#X> .
+<http://example.com/ns#A> <http://example.com/ns#p1> <http://example.com/ns#Y> .
+<http://example.com/ns#A> <http://example.com/ns#p2> <http://example.com/ns#X> .
+<http://example.com/ns#A> <http://example.com/ns#p2> <http://example.com/ns#Y> .
