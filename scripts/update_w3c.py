@@ -30,6 +30,7 @@ class Maker:
     def __init__(self, clone: w3c_tests.Clone, retrieved: str, is_check: bool) -> None:
         self.clone, self.retrieved, self.is_check = clone, retrieved, is_check
         self.errata = tomllib.loads((SOURCES / 'errata.toml').read_text(encoding='utf-8'))['erratum']
+        self.by_value = tomllib.loads((SOURCES / 'by-value.toml').read_text(encoding='utf-8'))['by_value']
 
     def write(self, name: str, title: str, folder: str, cases: list[dict], files: suite_files.Files) -> int:
         page = f'{REPOSITORY}/tree/{self.clone.commit}/{folder}'
@@ -44,7 +45,9 @@ class Maker:
     def shacl(self, name: str, title: str, folder: str) -> int:
         tests = w3c_tests.Tests(self.clone, folder, is_first_version=name == 'w3c-shacl10')
         cases = tests.cases({case: erratum['id'] for erratum in self.errata if erratum['suite'] == name
-                             for case in erratum['cases']})
+                             for case in erratum['cases']},
+                            {case: entry['reason'].strip() for entry in self.by_value if entry['suite'] == name
+                             for case in entry['cases']})
         status = self.write(name, title, folder, cases, tests.files)
         numbers = Counter((check['profiles'][-1], check['kind']) for case in cases for check in case['checks'])
         for (profile, kind), number in sorted(numbers.items()):

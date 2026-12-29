@@ -29,6 +29,7 @@ class Suites(unittest.TestCase):
     def setUpClass(cls):
         cls.sources = {start: tomllib.loads((ROOT / f'sources/{start}.toml').read_text(encoding='utf-8')) for start in ('w3c', 'dash')}
         cls.errata = tomllib.loads((ROOT / 'sources/errata.toml').read_text(encoding='utf-8'))['erratum']
+        cls.by_value = tomllib.loads((ROOT / 'sources/by-value.toml').read_text(encoding='utf-8'))['by_value']
         cls.indexes = {folder: json.loads((folder / 'index.json').read_text(encoding='utf-8'))
                        for folder in sorted(SUITES.iterdir())}
 
@@ -57,6 +58,9 @@ class Suites(unittest.TestCase):
                 parts = {document['name']: (document['derived_from'] or {}).get('part') for document in case['documents']}
                 for check in case['checks']:
                     own = FIELDS[check['kind']]
+                    if 'by_value' in check:
+                        self.assertEqual(check['kind'], 'evaluate')
+                        own = [*own[:-1], 'by_value', own[-1]]
                     self.assertEqual(list(check), ['id', 'kind', *own, *ENDS])
                     self.assertEqual(check['id'], f'{case["id"]}/{check["kind"]}')
                     self.assertTrue(check['profiles'])
@@ -80,6 +84,15 @@ class Suites(unittest.TestCase):
             found = {case['id']: check['errata'][0] for case in index['cases'] for check in case['checks'] if check['errata']}
             self.assertEqual(found, wanted)
             self.assertEqual({erratum['id'] for erratum in index['errata']}, set(wanted.values()))
+
+    def test_only_these_tests_are_compared_by_value(self):
+        for folder, index in self.indexes.items():
+            wanted = {case: entry['reason'].strip() for entry in self.by_value if entry['suite'] == folder.name for case in entry['cases']}
+            found = {case['id']: check['by_value'] for case in index['cases'] for check in case['checks'] if 'by_value' in check}
+            self.assertEqual(found, wanted)
+            if folder.name == 'w3c-shacl12':
+                self.assertEqual({case.removeprefix('node-expr-shnex-sparql-') for case in wanted},
+                                 {'ceil-example', 'divide-example', 'floor-example', 'round-example', 'seconds-example'})
 
     def test_the_licence_and_the_source_are_there(self):
         words = {'w3c': ('Copyright © {year} World Wide Web Consortium', 'By obtaining and/or copying this work'),

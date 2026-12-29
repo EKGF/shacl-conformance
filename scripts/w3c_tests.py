@@ -206,11 +206,17 @@ class Test:
         required = self.manifest.one(self.iri, MF + 'requires')
         return REQUIRES[required.value.removeprefix(SHT) if required else FOLDERS[self.part]]
 
-    def case(self, errata: dict[str, str]) -> dict:
+    def case(self, errata: dict[str, str], by_value: dict[str, str]) -> dict:
         questions = {'Validate': self.validation, 'Infer': self.derivation, 'EvalNodeExpr': self.evaluation}
         if self.type not in questions:
             raise DoesNotFit(f'sht:{self.type} asks for no report, no facts and no nodes')
         kind, fields = questions[self.type]()
+        if reason := by_value.get(self.id):
+            if kind != 'evaluate':
+                raise ValueError(f'{self.id} is compared by value, but has no nodes')
+            # The format has this field just before the nodes.
+            nodes = fields.pop('nodes')
+            fields |= {'by_value': reason, 'nodes': nodes}
         check = suite_files.check(self.id, kind, fields, self.profiles(), errata.get(self.id))
         status = self.manifest.one(self.iri, MF + 'status').value.removeprefix(SHT)
         label = self.manifest.one(self.iri, RDFS + 'label')
@@ -251,7 +257,7 @@ class Tests:
             if source.endswith('.ttl') and PAGES + source not in seen and '/sparql-rl/' not in source:
                 yield from of(PAGES + source, False)
 
-    def cases(self, errata: dict[str, str]) -> list[dict]:
+    def cases(self, errata: dict[str, str], by_value: dict[str, str]) -> list[dict]:
         found = []
         for test in self.entries():
             same = [other.name for other in self.tests if other.manifest.content == test.manifest.content]
@@ -259,11 +265,13 @@ class Tests:
                 self.left_out[test.name] = f'no manifest has it, and its file is an exact copy of {same[0]}'
                 continue
             try:
-                found.append(test.case(errata))
+                found.append(test.case(errata, by_value))
             except DoesNotFit as reason:
                 self.left_out[test.name] = str(reason)
                 continue
             self.tests.append(test)
         if unknown := errata.keys() - {test.id for test in self.tests}:
             raise ValueError(f'errata for unknown cases: {unknown}')
+        if unknown := by_value.keys() - {test.id for test in self.tests}:
+            raise ValueError(f'unknown cases that are compared by value: {unknown}')
         return found

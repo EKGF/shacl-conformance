@@ -1,0 +1,23 @@
+# Tests of the W3C whose expected nodes are compared by value and datatype, because no text names a spelling for them. This is about the
+# test, so it is the same for every product. scripts/update_w3c.py puts it into the index. The file of the W3C stays as it is.
+# Never for a test about the spelling itself, such as `str`, or `concat` of numbers. docs/w3c.md has the evidence at more length.
+
+[[by_value]]
+suite = "w3c-shacl12"
+cases = [
+    "node-expr-shnex-sparql-ceil-example",
+    "node-expr-shnex-sparql-divide-example",
+    "node-expr-shnex-sparql-floor-example",
+    "node-expr-shnex-sparql-round-example",
+]
+reason = """
+The test expects one spelling of a decimal, such as 4.0 for 4, and no text asks for it. SPARQL 1.2, section 17.1, says that results \
+"are mapped back to RDF literals the same way" as arguments are read. So it says which value and which datatype the result has, and no spelling."""
+
+[[by_value]]
+suite = "w3c-shacl12"
+cases = ["node-expr-shnex-sparql-seconds-example"]
+reason = """
+The test expects the decimal 00, and no text clearly asks for that spelling. SPARQL 1.2, section 17.1, says which value and which datatype \
+a result has, and no spelling. The text can also be read the other way: SECONDS "Returns the seconds part of the lexical form of arg", \
+and in 13:20:00 that part is 00."""

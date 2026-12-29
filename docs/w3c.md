@@ -83,6 +83,35 @@ The Working Group later removed both tests
 [not all processors need to support it](https://www.w3.org/TR/2017/REC-shacl-20170720/#sparql-constraints-prebound), and that those that don't must report a failure. So a failure is
 right too.
 
+## Results that are compared by value
+
+Five tests of node expressions expect one spelling of a decimal, and no text asks for it. There a result is right if it has the expected value and the
+expected datatype. `4` and `4.0` as `xsd:decimal` are both right, but `4` as `xsd:integer` is not. This is so for every product, and the reports say it. The reasons are
+in the index. All other tests of nodes ask for the same term.
+
+| Test | It expects | The other spelling |
+| --- | --- | --- |
+| `ceil-example` | `4.0` | `4` |
+| `floor-example` | `3.0` | `3` |
+| `round-example` | `4.0` | `4` |
+| `divide-example` | `42.0` | `42` |
+| `seconds-example` | `00` | `0` |
+
+- SPARQL 1.2 says about functions, in [17.1](https://www.w3.org/TR/sparql12-query/#operandDataTypes): "The returned typed values are mapped back to RDF literals the same way." So a result has
+  a value and a datatype. No spelling is named.
+- Where other texts name a spelling, it is another one. [XPath and XQuery Functions 3.1](https://www.w3.org/TR/xpath-functions-31/#casting-to-string), about a decimal as a string: "if there are no significant digits after
+  the decimal point, then the value is converted from an xs:decimal to an xs:integer". The canonical form of
+  [XML Schema 1.1](https://www.w3.org/TR/xmlschema11-2/#f-decimalCanmap) has no point then either. That gives `4`, `3`, `42` and `0`.
+- The examples of SPARQL do write `CEIL(10.5)` as `11.0`. Examples are not normative.
+- The format of the suite has a rule for comparing reports, and none for the results of `sht:EvalNodeExpr`.
+
+`seconds-example` can be read the other way too. SECONDS "Returns the seconds part of the lexical form of arg", and in `13:20:00` that part is `00`. The same section
+says that it corresponds to `fn:seconds-from-dateTime`, and that gives a number.
+
+Tests about the spelling itself, such as those of `str` and `concat`, are not compared this way.
+
+`sources/w3c-drafts/spelling-of-decimals.md` is a report for the W3C. Nobody has sent it.
+
 ## Mistakes that change no answer
 
 - **The rule for comparing reports**, and `conformance-disallows-001`: the rule removes `sh:conformanceDisallows` from the report of the

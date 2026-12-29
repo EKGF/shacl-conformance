@@ -20963,6 +20963,7 @@
           "focus": null,
           "scope": [],
           "ordered": true,
+          "by_value": "The test expects one spelling of a decimal, such as 4.0 for 4, and no text asks for it. SPARQL 1.2, section 17.1, says that results \"are mapped back to RDF literals the same way\" as arguments are read. So it says which value and which datatype the result has, and no spelling.",
           "nodes": "nodes",
           "profiles": [
             "shacl12-node-expr"
@@ -21743,6 +21744,7 @@
           "focus": null,
           "scope": [],
           "ordered": true,
+          "by_value": "The test expects one spelling of a decimal, such as 4.0 for 4, and no text asks for it. SPARQL 1.2, section 17.1, says that results \"are mapped back to RDF literals the same way\" as arguments are read. So it says which value and which datatype the result has, and no spelling.",
           "nodes": "nodes",
           "profiles": [
             "shacl12-node-expr"
@@ -22127,6 +22129,7 @@
           "focus": null,
           "scope": [],
           "ordered": true,
+          "by_value": "The test expects one spelling of a decimal, such as 4.0 for 4, and no text asks for it. SPARQL 1.2, section 17.1, says that results \"are mapped back to RDF literals the same way\" as arguments are read. So it says which value and which datatype the result has, and no spelling.",
           "nodes": "nodes",
           "profiles": [
             "shacl12-node-expr"
@@ -25131,6 +25134,7 @@
           "focus": null,
           "scope": [],
           "ordered": true,
+          "by_value": "The test expects one spelling of a decimal, such as 4.0 for 4, and no text asks for it. SPARQL 1.2, section 17.1, says that results \"are mapped back to RDF literals the same way\" as arguments are read. So it says which value and which datatype the result has, and no spelling.",
           "nodes": "nodes",
           "profiles": [
             "shacl12-node-expr"
@@ -25305,6 +25309,7 @@
           "focus": null,
           "scope": [],
           "ordered": true,
+          "by_value": "The test expects the decimal 00, and no text clearly asks for that spelling. SPARQL 1.2, section 17.1, says which value and which datatype a result has, and no spelling. The text can also be read the other way: SECONDS \"Returns the seconds part of the lexical form of arg\", and in 13:20:00 that part is 00.",
           "nodes": "nodes",
           "profiles": [
             "shacl12-node-expr"
