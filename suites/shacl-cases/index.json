@@ -1705,6 +1705,116 @@
       ]
     },
     {
+      "id": "pattern-flag-m-and-the-end-of-the-text",
+      "name": "pattern-flag-m-and-the-end-of-the-text",
+      "iri": null,
+      "title": "With m, $ is not at the end of the text if the last character is a line end",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/pattern-flag-m-and-the-end-of-the-text/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "ff400af74c4cd4d117e5cbc920229aadc8eb901da21e3c9fe937721d2aaf5cd0",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/pattern-flag-m-and-the-end-of-the-text/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b5858dba16fe97a342d251fc7b36359c5f57e19a52c81b4f8165d28847266ebf",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/pattern-flag-m-and-the-end-of-the-text/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0a57774aa0911e2704eb09743eeaabf703639a7845b8f857e7fed04926367456",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "pattern-flag-m-and-the-end-of-the-text/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "pattern-flag-m-and-the-start-of-a-line",
+      "name": "pattern-flag-m-and-the-start-of-a-line",
+      "iri": null,
+      "title": "With m, ^ is also behind a line end, but not behind one that is the last character",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/pattern-flag-m-and-the-start-of-a-line/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "429a32d771d1c2f0893d7cd743707a374406f8f6e9655b78fffe09a90df72100",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/pattern-flag-m-and-the-start-of-a-line/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "449d7efc03a714227077d8786bfa8ad00a7b8437e354d2fc795c213c808416cd",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/pattern-flag-m-and-the-start-of-a-line/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "fbe51536afbca9085bcd67954cb7545cd76c074532069e5b85ade68232b02ec0",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "pattern-flag-m-and-the-start-of-a-line/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-core",
+            "shacl12-core"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "pattern-flag-q",
       "name": "pattern-flag-q",
       "iri": null,
@@ -3471,6 +3581,62 @@
       ]
     },
     {
+      "id": "query-many-equal-solutions",
+      "name": "query-many-equal-solutions",
+      "iri": null,
+      "title": "Each solution is a result, also if there are 1,024 and all of them are equal",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/query-many-equal-solutions/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "13cef48df03b97e5765e6d60fc654f19dc4fbdd2f8df322852d5f8d59ba1112e",
+          "derived_from": null
+        },
+        {
+          "name": "shapes",
+          "path": "cases/query-many-equal-solutions/shapes.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5dc792ba94d4d8c39c114e6dac825b8a7f1f4c818f187973f7f4bd14f1ba0f3a",
+          "derived_from": null
+        },
+        {
+          "name": "report",
+          "path": "cases/query-many-equal-solutions/report.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "80e767b0c90e15d2b6cd2f7499aa3cc4cfe00d6eb67c27d1d6babfaff88b49f8",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "query-many-equal-solutions/violates",
+          "kind": "violates",
+          "data": "data",
+          "shapes": "shapes",
+          "disallowed_severities": null,
+          "report": "report",
+          "profiles": [
+            "shacl10-sparql",
+            "shacl12-sparql",
+            "shacl12-sparql-validation"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "query-parameter-in-a-bind",
       "name": "query-parameter-in-a-bind",
       "iri": null,
@@ -4057,6 +4223,59 @@
       "checks": [
         {
           "id": "rule-condition-and-severity/derive",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules",
+          "facts": "facts",
+          "profiles": [
+            "shacl12-inference-rules"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-condition-only-named",
+      "name": "rule-condition-only-named",
+      "iri": null,
+      "title": "A shape about which nothing is said is a condition that every target node meets",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-condition-only-named/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "93f7ecbcb0434fb81201557566e7af85349640934f247b03793a88ba80c85226",
+          "derived_from": null
+        },
+        {
+          "name": "rules",
+          "path": "cases/rule-condition-only-named/rules.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a0023a1bccb53d85dfb0fc86b367a36b4f10d1b21642a2ee659de71cec454aad",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-condition-only-named/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8e81a6351e3635974869bbd0df47dc4510ecc135751af8121b7c72953ba9df96",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-condition-only-named/derive",
           "kind": "derive",
           "data": "data",
           "rules": "rules",

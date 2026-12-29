@@ -217,6 +217,16 @@ first = ["note"]
 follows = ["rules:condition", "shacl:conformance-definition"]
 
 [[case]]
+id = "rule-condition-only-named"
+title = "A shape about which nothing is said is a condition that every target node meets"
+turtle = '''
+ex:Shape a sh:NodeShape ; sh:targetNode ex:a , ex:b ; sh:rule ex:Rule .
+ex:Rule a sh:SPARQLRule ; sh:condition ex:Nobody ; sh:construct "CONSTRUCT { $this a <http://example.org/Found> } WHERE {}" .
+'''
+facts = "ex:a a ex:Found . ex:b a ex:Found ."
+follows = ["rules:condition", "shacl:shapes", "shacl:conformance-definition"]
+
+[[case]]
 id = "rule-filter-with-this"
 title = "In a rule, $this has its value in a FILTER beside a pattern that does not name it"
 data = "ex:a ex:next ex:b . ex:c ex:next ex:d ."

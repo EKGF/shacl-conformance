@@ -154,14 +154,14 @@ async fn the_suite_for_shacl_12_is_whole() {
 #[tokio::test(flavor = "multi_thread")]
 async fn the_suite_with_our_own_cases_is_whole() {
     let suite = ShaclSuite::shacl_cases().unwrap();
-    is_whole(&suite, "shacl-cases", 143).await;
+    is_whole(&suite, "shacl-cases", 147).await;
     let expected: [(Part, &[(&str, usize)]); 6] = [
-        (Part::Core10, &[("conforms", 3), ("violates", 75)]),
-        (Part::Core12, &[("conforms", 6), ("violates", 89)]),
-        (Part::Sparql10, &[("violates", 15)]),
-        (Part::Sparql12, &[("violates", 16)]),
-        (Part::SparqlValidation12, &[("violates", 16)]),
-        (Part::InferenceRules12, &[("derive", 29)]),
+        (Part::Core10, &[("conforms", 3), ("violates", 77)]),
+        (Part::Core12, &[("conforms", 6), ("violates", 91)]),
+        (Part::Sparql10, &[("violates", 16)]),
+        (Part::Sparql12, &[("violates", 17)]),
+        (Part::SparqlValidation12, &[("violates", 17)]),
+        (Part::InferenceRules12, &[("derive", 30)]),
     ];
     for (part, numbers) in expected {
         has(&suite, part, numbers).await;

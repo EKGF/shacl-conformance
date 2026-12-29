@@ -175,7 +175,7 @@ class Queries(Case):
     def __init__(self, entry: dict) -> None:
         super().__init__(entry)
         self.data, focus = entry.pop('data').strip() + '\n', entry.pop('focus')
-        self.wrong, limit = entry.pop('wrong'), entry.pop('limit', None)
+        self.wrong, limit = entry.pop('wrong') * entry.pop('times', 1), entry.pop('limit', None)
         word = 'ask' if 'ask' in entry else 'select'
         text = str(ox.Literal(re.sub(r'\bex:([\w-]+)', r'<http://example.org/\1>', entry.pop(word))))
         uses = 'sh:sparql ex:Query' if limit is None else f'ex:limit {limit}'

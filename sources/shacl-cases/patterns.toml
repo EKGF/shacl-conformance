@@ -364,3 +364,21 @@ flags = "m"
 matches = ["", "\n", "a\n\nb", "a\n\n"]
 others = ["a", "a\n", "a\nb\n"]
 follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-m-and-the-start-of-a-line"
+title = "With m, ^ is also behind a line end, but not behind one that is the last character"
+pattern = 'a\n^'
+flags = "m"
+matches = ["a\nb", "a\n\n", "b\na\nb"]
+others = ["a\n", "b\na\n", "a"]
+follows = ["xpath:flags"]
+
+[[case]]
+id = "pattern-flag-m-and-the-end-of-the-text"
+title = "With m, $ is not at the end of the text if the last character is a line end"
+pattern = 'a\n$'
+flags = "m"
+matches = ["a\n\n", "a\n\nb"]
+others = ["a\n", "a", "a\nb"]
+follows = ["xpath:flags"]

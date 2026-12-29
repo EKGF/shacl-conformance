@@ -36,7 +36,7 @@ class Suites(unittest.TestCase):
         numbers = {folder.name: (len(index['cases']), sum(len(case['checks']) for case in index['cases']))
                    for folder, index in self.indexes.items()}
         self.assertEqual(numbers, {'w3c-shacl10': (121, 121), 'w3c-shacl12': (605, 605), 'w3c-shacl-compact': (32, 64),
-                                   'shacl-cases': (143, 143), 'dash-shacl': (13, 13)})
+                                   'shacl-cases': (147, 147), 'dash-shacl': (13, 13)})
 
     def test_every_file_is_named_and_has_its_checksum(self):
         for folder, index in self.indexes.items():

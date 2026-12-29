@@ -16,7 +16,7 @@ Your product depends on this crate, as a development dependency. This crate depe
 | `ShaclSuite::w3c_shacl10()` | 121 tests for SHACL 1.0 |
 | `ShaclSuite::w3c_shacl12()` | 605 tests for the drafts of SHACL 1.2 |
 | `ShaclSuite::w3c_compact_syntax()` | 32 texts in the compact syntax, each with the same shapes in Turtle |
-| `ShaclSuite::shacl_cases()` | 143 small cases of our own: patterns, comparison of values, lists, severity, queries, and rules |
+| `ShaclSuite::shacl_cases()` | 147 small cases of our own: patterns, comparison of values, lists, severity, queries, and rules |
 | `ShaclSuite::dash_shacl()` | 13 tests of the DASH library: nine for SHACL Advanced Features, and four for Core |
 
 `checks(part)` selects the checks for one part of SHACL, such as `Part::Core10` or `Part::InferenceRules12`. So a product that has only

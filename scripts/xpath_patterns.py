@@ -287,5 +287,9 @@ class Pattern:
 
     def end(self, text: str, state: State) -> Iterator[State]:
         at = state[0]
-        if at == len(text) or 'm' in self.flags and text[at] == '\n':
+        if at < len(text):
+            is_end = 'm' in self.flags and text[at] == '\n'
+        else:
+            is_end = not ('m' in self.flags and text.endswith('\n'))
+        if is_end:
             yield state
