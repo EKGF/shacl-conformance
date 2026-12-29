@@ -71,6 +71,10 @@ failed. [The tests of the W3C](https://ekgf.org/shacl-conformance/w3c/) says why
 
 ## Licence
 
-The code and our own cases: [MIT](https://github.com/EKGF/shacl-conformance/blob/main/LICENSE). The tests of the DASH library: Apache License
-2.0. The tests of the W3C and the files made from them: the W3C
-Software and Document License of 2023. See `NOTICE.txt` and `LICENSE.txt` in their folders in `suites/`.
+- **The code and our own cases:** [MIT](https://github.com/EKGF/shacl-conformance/blob/main/LICENSE).
+- **The texts: this page, `CONTRIBUTING.md` and the pages in `docs/`:** [CC BY-SA 4.0](https://github.com/EKGF/shacl-conformance/blob/main/LICENSE-CC-BY-SA-4.0.txt). The examples of code in them are MIT too, so
+  you can copy them into your product.
+- **The tests of the DASH library:** Apache License 2.0.
+- **The tests of the W3C and the files made from them:** the W3C Software and Document License of 2023.
+
+See `NOTICE.txt` and `LICENSE.txt` in the folders of these tests in `suites/`.
