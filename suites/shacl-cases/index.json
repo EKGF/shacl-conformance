@@ -3994,7 +3994,7 @@
           "media_type": "text/turtle",
           "base": null,
           "declared_encoding": null,
-          "sha256": "cea2e05aba1fe17d40add84840cc54fca6177eb6ff62335a3d52e1cdefe09c95",
+          "sha256": "bbde802dee7902e53bf5a9f600365f5523774b311bad159aaeb658cb2a493b9e",
           "derived_from": null
         },
         {
@@ -4003,7 +4003,7 @@
           "media_type": "application/n-quads",
           "base": null,
           "declared_encoding": null,
-          "sha256": "3ac3c1460265e4d56da2859e2bc9f6a1d08fdc7b3c586e36f3381f8dce80e486",
+          "sha256": "db320f7dba366adaa1c691d763d7767d5adf9d99e028141f459bda1e9a1374fd",
           "derived_from": null
         }
       ],

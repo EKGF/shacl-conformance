@@ -10,6 +10,6 @@ ex:Add a sh:SPARQLRule ; sh:construct """
 CONSTRUCT { ?a <http://example.org/next> ?c } WHERE { ?a <http://example.org/next> ?b . ?b <http://example.org/next> ?c }
 """ .
 ex:Read a sh:SPARQLRule ; sh:layer 1 ; sh:construct """
-CONSTRUCT { ?a <http://example.org/found> ?c }
-WHERE { GRAPH <urn:graph:base> { ?a <http://example.org/next> ?b } ?b <http://example.org/next> ?c }
+CONSTRUCT { ?b <http://example.org/beside> ?c }
+WHERE { GRAPH <urn:graph:base> { ?a <http://example.org/next> ?b } ?a <http://example.org/next> ?c }
 """ .

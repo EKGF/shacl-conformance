@@ -267,13 +267,13 @@ ex:Add a sh:SPARQLRule ; sh:construct """
 CONSTRUCT { ?a <http://example.org/next> ?c } WHERE { ?a <http://example.org/next> ?b . ?b <http://example.org/next> ?c }
 """ .
 ex:Read a sh:SPARQLRule ; sh:layer 1 ; sh:construct """
-CONSTRUCT { ?a <http://example.org/found> ?c }
-WHERE { GRAPH <urn:graph:base> { ?a <http://example.org/next> ?b } ?b <http://example.org/next> ?c }
+CONSTRUCT { ?b <http://example.org/beside> ?c }
+WHERE { GRAPH <urn:graph:base> { ?a <http://example.org/next> ?b } ?a <http://example.org/next> ?c }
 """ .
 '''
 facts = '''
 ex:a ex:next ex:c , ex:d . ex:b ex:next ex:d .
-ex:a ex:found ex:c , ex:d . ex:b ex:found ex:d .
+ex:b ex:beside ex:b , ex:c , ex:d . ex:c ex:beside ex:c , ex:d . ex:d ex:beside ex:d .
 '''
 follows = ["rules:SPARQLRule"]
 
