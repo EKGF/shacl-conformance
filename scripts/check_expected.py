@@ -198,7 +198,7 @@ def main() -> int:
     found, number = Counter(), 0
     for folder, is_first_version in (('data-shapes-test-suite', True), ('shacl12-test-suite', False)):
         tests = Tests(clone, folder, is_first_version)
-        tests.cases({})
+        tests.cases({}, {})
         for test in tests.tests:
             number += 1
             for oddity in set(odd(test, vocabulary)):
