@@ -152,7 +152,9 @@ checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
 
 [[package]]
 name = "conformance-core"
-version = "0.0.0"
+version = "0.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "798d72826014ed615a310a275514bd7f296828954879713b893fb8b4905fe22d"
 dependencies = [
  "conformance-profiles",
  "libtest-mimic",
@@ -170,6 +172,8 @@ dependencies = [
 [[package]]
 name = "conformance-profiles"
 version = "0.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7dee49640600d44bc7d43115d83cf35be37ecce453aac0f466cb854926547bec"
 
 [[package]]
 name = "const-oid"
