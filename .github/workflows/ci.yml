@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ startsWith(matrix.os, 'ubuntu') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","public-build"]') || matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -39,7 +39,7 @@ jobs:
       fail-fast: false
       matrix:
         python: ["3.11", "3.x"]
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","public-build"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     env:
       # An error for each file that is read or written without an encoding: Windows does not take UTF-8.
@@ -55,7 +55,7 @@ jobs:
       - run: python -B -m unittest discover -s scripts/tests
   suites:
     name: make the suites again, and check what they expect
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","public-build"]') || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -81,7 +81,7 @@ jobs:
       - run: uv run scripts/break_reports.py
   package:
     name: pack, and test the package
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","public-build"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
